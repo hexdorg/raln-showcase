@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Start here — mechanism lab</title><style>
+:root { color-scheme: light; --ink:#1f2933; --muted:#6b7280; --line:#d9dee5;
+  --blue:#2563eb; --amber:#b45309; --green:#15803d; --red:#b91c1c; --paper:#fbfbfa; }
+* { box-sizing: border-box; }
+body { margin:0; background:var(--paper); color:var(--ink);
+  font:15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif; }
+header, main, footer { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
+header { padding-top: 20px; }
+.banner { background:#111827; color:#fff; font:600 12px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace;
+  letter-spacing:.08em; padding:8px 12px; border-radius:4px; }
+h1 { font-size:28px; margin:18px 0 4px; }
+h2 { font-size:19px; margin:32px 0 10px; border-bottom:1px solid var(--line); padding-bottom:6px; }
+h3 { font-size:15px; margin:0 0 4px; }
+p { margin:6px 0; }
+a { color:var(--blue); text-decoration:none; }
+a:hover { text-decoration:underline; }
+.meta, .muted { color:var(--muted); font-size:13px; }
+.grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(320px,1fr)); gap:14px; }
+.card { background:#fff; border:1px solid var(--line); border-radius:8px; padding:14px; }
+.card-head { display:flex; align-items:baseline; gap:8px; }
+.rank { font:600 12px ui-monospace,Menlo,monospace; color:var(--muted); }
+.badge { margin-left:auto; font:600 11px ui-monospace,Menlo,monospace; padding:2px 7px;
+  border-radius:999px; border:1px solid var(--line); color:var(--muted); }
+.badge.implemented { color:var(--green); border-color:#bbf7d0; background:#f0fdf4; }
+.badge.planned { color:var(--amber); border-color:#fde68a; background:#fffbeb; }
+.badge.retired { color:var(--red); border-color:#fecaca; background:#fef2f2; }
+.claim { font-style:italic; }
+.panel { background:#fff; border:1px solid var(--line); border-radius:8px; padding:10px 12px; margin:10px 0; }
+.regime { margin:26px 0; }
+.control { font:12px ui-monospace,Menlo,monospace; color:var(--muted); margin-left:8px; }
+svg { width:100%; height:auto; display:block; }
+table { border-collapse:collapse; width:100%; background:#fff; border:1px solid var(--line); }
+.table-scroll { overflow-x:auto; -webkit-overflow-scrolling:touch; }
+.table-scroll th, .table-scroll td { white-space:nowrap; }
+th, td { text-align:left; padding:6px 9px; border-bottom:1px solid var(--line); font-size:13px; }
+th { background:#f3f4f6; font-weight:600; }
+td.num { font:13px ui-monospace,SFMono-Regular,Menlo,monospace; }
+td.masked { color:#9ca3af; }
+.warn { border-left:4px solid var(--red); background:#fef2f2; padding:10px 12px; margin:14px 0; }
+.note { border-left:4px solid var(--blue); background:#eff6ff; padding:10px 12px; margin:14px 0; }
+.film-head { display:flex; gap:12px; align-items:center; margin:12px 0; flex-wrap:wrap; }
+.film-head select { font:14px inherit; padding:6px 8px; border:1px solid var(--line); border-radius:6px; background:#fff; }
+.film-controls { display:flex; gap:12px; align-items:center; margin:10px 0 16px; flex-wrap:wrap; }
+.film-controls input[type=range] { flex:1; min-width:240px; max-width:520px; }
+.film-controls button { font:13px ui-monospace,SFMono-Regular,Menlo,monospace; padding:6px 12px; border:1px solid var(--line); border-radius:6px; background:#fff; cursor:pointer; }
+.film-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; }
+.film-grid canvas { width:100%; height:auto; border:1px solid var(--line); border-radius:6px; background:#fff; }
+@media (max-width:900px) { .film-grid { grid-template-columns:1fr; } .table-scroll table { min-width:900px; } }
+.glossary { display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:14px; margin:14px 0; }
+.gloss { border:1px solid var(--line); border-radius:8px; background:#fff; padding:12px 14px; }
+.gloss h3 { margin:0 0 6px; font-size:13px; }
+.gloss dl { margin:0; }
+.gloss dt { font-weight:600; margin-top:10px; }
+.gloss dt span { color:var(--muted); font-weight:400; }
+.gloss dd { margin:2px 0 0; color:#4b5563; font-size:12px; line-height:1.5; }
+.gloss .high-low { display:block; color:#6b7280; font-style:italic; margin-top:2px; }
+.gloss .misread { display:block; color:#9a3412; margin-top:2px; }
+.start-actions { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:12px; margin:14px 0; }
+.start-actions .card p { font-size:12px; }
+.start-list { columns:2; column-gap:24px; font-size:13px; }
+.start-list li { break-inside:avoid; margin:0 0 6px; }
+footer { color:var(--muted); font-size:12px; padding:28px 24px 40px; }
+</style></head>
+<body><div class="showcase-bar" style="background:#fbfbfa;border-bottom:1px solid #d9dee5"><div style="max-width:1100px;margin:0 auto;padding:10px 24px;display:flex;align-items:center;gap:14px;font:600 10px/1.4 ui-monospace,Menlo,monospace;letter-spacing:.08em;text-transform:uppercase"><a class="showcase-return" href="../index.html" style="color:#1f2933;text-decoration:none">RALN.</a><span style="color:#6b7280">Research appendix</span><a class="showcase-return" href="../index.html" style="margin-left:auto;color:#2563eb;text-decoration:none">← Showcase</a></div></div>
+<header>
+<div class="banner">INTERNAL RESEARCH INSTRUMENT — NOT EVIDENCE</div>
+<p class="meta"><a href="start.html">start here</a> · <a href="index.html">mechanism lab</a> · <a href="matrix.html">matrix</a> · <a href="film.html">films</a> · <a href="views.html">views</a> · <a href="alife.html">ecosystem</a> · <a href="alife-ab.html">A/B ensemble</a></p>
+<h1>Start here</h1>
+<p class="meta">A plain-English guide to the lineup, the terms, and the 21 numbers.</p>
+
+</header>
+<main>
+<section id="what">
+<h2>What this is</h2>
+<p class="note">A research instrument that compares candidate rules for
+attentional-liquidity shifts. It asks which mechanisms produce distinguishable
+dynamics — not what the market will do. It is display-only and not evidence.</p>
+</section>
+
+<section id="lineup">
+<h2>The lineup</h2>
+<div class="note">
+<p>Think of the lab as a lineup of nineteen suspects. Each suspect is a
+<strong>mechanism</strong> — a rule that could make attention move. We put each one in
+three situations (<strong>regimes</strong>: calm, critical, extreme), record a
+21-number <strong>fingerprint</strong> of what happened, and compare the fingerprints.</p>
+<p>Two suspects with the same fingerprint are <strong>redundant</strong>. A knob that does
+not change the fingerprint beyond the <strong>seed noise</strong> is a
+<strong>dead knob</strong>. A fingerprint indistinguishable from a deliberately boring
+baseline — a <strong>null</strong> — is not a finding.</p>
+</div>
+<p class="meta">The fingerprint is a description of one run. The lineup is a comparison;
+it is not a verdict about the world.</p>
+</section>
+
+<section id="read">
+<h2>How to read a mechanism page</h2>
+<ol>
+<li><strong>Read the plain-English block.</strong> It says what the mechanism models,
+what to watch for, and what not to conclude.</li>
+<li><strong>Look at the three regime panels.</strong> They are the same mechanism under
+the low, middle, and high setting of its control knob.</li>
+<li><strong>Read the fingerprint.</strong> The table gives the 21 numbers; the null
+section says whether the fingerprint is distinguishable from the baseline.</li>
+</ol>
+</section>
+
+<section id="terms">
+<h2>The terms you need</h2>
+<div class="glossary"><div class="gloss"><dl><dt id="term-mechanism">Mechanism</dt><dd>A candidate rule that could make attention move. It is a hypothesis about how a shift happens, not a claim that it happened in a real market.<span class="misread">Don’t conclude: A mechanism that fits the lab is not evidence about real retail.</span></dd><dt id="term-control-knob">Control knob <span>(Control parameter)</span></dt><dd>The one setting the experiment turns up and down to put a mechanism in a calm, critical, or extreme situation.<span class="high-low">Low is the quiescent regime; high is the runaway regime.</span><span class="misread">Don’t conclude: The knob is a comparison device, not a calibrated policy lever.</span></dd><dt id="term-regime">Regime</dt><dd>One setting of the control knob. The lab uses three: quiescent, critical, and runaway.<span class="high-low">Quiescent is calm, critical is near a transition, runaway is the extreme case.</span><span class="misread">Don’t conclude: The three regimes are chosen for comparison; they are not a forecast.</span></dd><dt id="term-signature">Signature <span>(Signature vector)</span></dt><dd>A 21-number fingerprint of one run: how much happened, how it moved, how fat the tails were, and how attention was arranged.<span class="misread">Don’t conclude: A fingerprint describes a trace; it is not a verdict or a probability.</span></dd><dt id="term-family">Family <span>(Signature family)</span></dt><dd>A group of statistics that answer the same kind of question: level, memory, tail, or structure.<span class="misread">Don’t conclude: Families are averaged with equal weight; no family is a headline.</span></dd><dt id="term-null">Null <span>(Discrimination null)</span></dt><dd>A deliberately boring baseline. N5 is a pure memory process; N6 is neutral drift. If a mechanism&#x27;s fingerprint falls inside a null&#x27;s seed band, it is not distinguishable from that baseline.<span class="misread">Don’t conclude: Passing a null does not make a mechanism true; it only means it is not the null.</span></dd><dt id="term-seed-band">Seed Band <span>(Seed-variation band)</span></dt><dd>The run-to-run spread of a fingerprint when only the random seed changes. It is the noise floor for comparison.<span class="high-low">A distance below the band is not meaningful; above it, it may be.</span><span class="misread">Don’t conclude: The band is not a confidence interval and the seeds are not a sample.</span></dd><dt id="term-dead-knob">Dead Knob</dt><dd>A control that does not change the fingerprint beyond the seed noise. The regimes look different, but the measurement cannot tell them apart.<span class="misread">Don’t conclude: A dead knob is a result, not a bug; it is reported, not quietly tuned.</span></dd><dt id="term-redundancy">Redundancy <span>(Redundant mechanism)</span></dt><dd>Two mechanisms whose fingerprints sit inside each other&#x27;s seed bands. The lab cannot tell them apart, so the more expensive one earns its place only if it predicts something the other cannot.<span class="misread">Don’t conclude: Redundancy is a statement about this signature, not about the world.</span></dd><dt id="term-activity-time">Activity Time</dt><dd>A clock that advances when something is happening, not when a calendar day passes. Quiet periods count for less.<span class="misread">Don’t conclude: Activity time makes runs comparable; it does not make them causal.</span></dd><dt id="term-one-seed">One Seed <span>(Single path)</span></dt><dd>One seed is one possible path, not an ensemble. The views page is where the seed fan and the 10–90% band live.<span class="misread">Don’t conclude: A single trace can look compelling and still be noise.</span></dd><dt id="term-evidence">Evidence <span>(Not evidence)</span></dt><dd>The lab is not evidence. It produces hypotheses and comparisons below the evidence line; a real claim needs a pre-registered moment and a new ADR.<span class="misread">Don’t conclude: Do not put a lab number in a committee result or a gate artifact.</span></dd><dt id="term-discrimination">Discrimination</dt><dd>The job of the lab: can two mechanisms be told apart by their fingerprints, or is the difference smaller than the seed noise?<span class="misread">Don’t conclude: Discrimination is not prediction and not significance testing.</span></dd><dt id="term-view-model">View vs model <span>(View versus model)</span></dt><dd>A view only redraws an existing run. A model has its own dynamics. The lab is a model; the atlas pages are views.<span class="misread">Don’t conclude: A second model cannot be presented as a view of the first.</span></dd></dl></div></div>
+</section>
+
+<section id="numbers">
+<h2>The 21 numbers</h2>
+<p class="meta">Each number answers one kind of question. The families are averaged with
+equal weight, so no single headline number decides a comparison. A masked value is
+undefined for that run, not zero.</p>
+<div class="glossary"><div class="gloss"><h3>Level</h3><dl><dt id="stat-activity-mean">activity mean <span>(Mean activity)</span></dt><dd>The average amount of activity in the run.<span class="high-low">High means a busy regime; low means a quiet one. It is a scale, not a score.</span><span class="misread">Don’t conclude: A high average is not automatically a crisis.</span></dd><dt id="stat-activity-cv">activity cv <span>(Coefficient of variation)</span></dt><dd>How uneven activity is: its standard deviation divided by its mean.<span class="high-low">High means bursty; low means steady.</span><span class="misread">Don’t conclude: Burstiness is not the same as a trend.</span></dd><dt id="stat-concentration-mean">concentration mean <span>(Herfindahl index)</span></dt><dd>How lopsided attention is on average. One divided by the number of units is perfectly spread; one means everything on one unit.<span class="high-low">High means a few units hold the attention; low means it is spread.</span><span class="misread">Don’t conclude: High concentration is not automatically bad — it is fragile.</span></dd><dt id="stat-concentration-vol">concentration vol <span>(Concentration volatility)</span></dt><dd>How much the lopsidedness moves over the run.<span class="high-low">High means the allocation keeps changing shape; low means it is stable.</span><span class="misread">Don’t conclude: A stable concentration can still hide units swapping underneath.</span></dd></dl></div><div class="gloss"><h3>Memory</h3><dl><dt id="stat-hurst-activity">hurst activity <span>(Hurst exponent (DFA))</span></dt><dd>A memory estimate. 0.5 is no memory; above 0.5 is persistent; below 0.5 is anti-persistent.<span class="high-low">Higher means shocks leave a longer shadow; lower means they alternate.</span><span class="misread">Don’t conclude: It is not identifiable on short episode windows; the lab returns masked below 64.</span></dd><dt id="stat-ac1-activity">ac1 activity <span>(Lag-1 autocorrelation)</span></dt><dd>The correlation between activity at one step and the next.<span class="high-low">High is momentum; near zero is memoryless; negative alternates.</span><span class="misread">Don’t conclude: One-step memory is not the same as long memory.</span></dd><dt id="stat-dwell-mean">dwell mean <span>(Mean dwell)</span></dt><dd>The average length of the dwell events recorded by the engine.<span class="high-low">High means sticky states; low means fleeting ones.</span><span class="misread">Don’t conclude: It describes recorded events, not every unit&#x27;s private state.</span></dd><dt id="stat-dwell-cv">dwell cv <span>(Dwell coefficient of variation)</span></dt><dd>How uneven the dwell times are.<span class="high-low">High means a mix of very short and very long stays.</span><span class="misread">Don’t conclude: A high average can hide a few very long events.</span></dd><dt id="stat-recovery-time">recovery time <span>(Half-recovery time)</span></dt><dd>How long it takes to recover half of a drawdown.<span class="high-low">High means slow recovery; low means quick.</span><span class="misread">Don’t conclude: A quick price recovery does not mean depth recovered.</span></dd><dt id="stat-median-crossing-rate">median crossing rate <span>(Median-crossing rate)</span></dt><dd>How often activity crosses its own median.<span class="high-low">High means flicker; low means long excursions.</span><span class="misread">Don’t conclude: A crossing rate is not a cycle length.</span></dd><dt id="stat-hysteresis-width">hysteresis width <span>(Hysteresis width)</span></dt><dd>How far the control must be pushed back before the state flips back. Wide means sticky; zero means reversible.<span class="high-low">High means exit and re-entry happen at different settings.</span><span class="misread">Don’t conclude: It is only meaningful when the run actually traces a loop.</span></dd></dl></div><div class="gloss"><h3>Tail</h3><dl><dt id="stat-tail-index">tail index <span>(Hill tail index)</span></dt><dd>How fat the return tail is, estimated from the largest moves.<span class="high-low">Low means a fatter tail; high means a thinner one.</span><span class="misread">Don’t conclude: It needs enough observations; otherwise it is masked.</span></dd><dt id="stat-jump-intensity">jump intensity <span>(Jump intensity)</span></dt><dd>The share of returns that are jumps beyond a robust threshold.<span class="high-low">High means a jumpier path.</span><span class="misread">Don’t conclude: A jump in one path can be a one-off, not a rate.</span></dd><dt id="stat-excess-kurtosis">excess kurtosis <span>(Excess kurtosis)</span></dt><dd>How much more peaked and fat-tailed the returns are than a normal distribution.<span class="high-low">High means more extreme moves than a bell curve would allow.</span><span class="misread">Don’t conclude: It says nothing about memory; a jumpy but independent series can have it.</span></dd><dt id="stat-avalanche-exponent">avalanche exponent <span>(Avalanche exponent)</span></dt><dd>The power-law slope of cascade sizes: how quickly big cascades become rare.<span class="high-low">Lower means more large cascades in the tail.</span><span class="misread">Don’t conclude: It needs at least 20 avalanches; otherwise it is masked.</span></dd></dl></div><div class="gloss"><h3>Structure</h3><dl><dt id="stat-share-turnover">share turnover <span>(Share turnover)</span></dt><dd>How much the attention vector moves per unit of activity time.<span class="high-low">High means fast reallocation.</span><span class="misread">Don’t conclude: Movement can be proportional rescaling, not a change of leader.</span></dd><dt id="stat-coherence">coherence <span>(Coherence)</span></dt><dd>How similarly the units move together.<span class="high-low">High means synchronized; low means independent.</span><span class="misread">Don’t conclude: Synchrony can be common cause, not contagion.</span></dd><dt id="stat-max-share">max share <span>(Maximum share)</span></dt><dd>The largest single-unit attention share reached at any point.<span class="high-low">High means at least one unit dominated for a while.</span><span class="misread">Don’t conclude: A maximum is not a typical level.</span></dd><dt id="stat-share-entropy">share entropy <span>(Normalized share entropy)</span></dt><dd>How evenly attention is spread. One is perfectly even; zero is all on one unit.<span class="high-low">High means spread; low means concentrated.</span><span class="misread">Don’t conclude: Entropy is the mirror of concentration, not an independent finding.</span></dd><dt id="stat-rank-rotation">rank rotation <span>(Rank rotation)</span></dt><dd>How often the ordering of units changes. Zero means the ranking never reorders; one means a complete reversal.<span class="high-low">High means churn in the leaderboard, even if total turnover is low.</span><span class="misread">Don’t conclude: It needs at least three units; otherwise it is masked.</span></dd><dt id="stat-dominant-persistence">dominant persistence <span>(Dominant-unit persistence)</span></dt><dd>How long the same unit stays the largest share, as a fraction of the run.<span class="high-low">High means a durable leader; low means leaders rotate.</span><span class="misread">Don’t conclude: It needs at least two units; otherwise it is masked.</span></dd></dl></div></div>
+</section>
+
+<section id="suspects">
+<h2>The nineteen suspects</h2>
+<p class="meta">Every mechanism has a page with its plain-English block, three regime
+panels, and its fingerprint.</p>
+<ul class="start-list"><li id="mechanism-regime-shifts"><a href="regime-shifts.html#plain">Regime shifts and hysteresis</a></li><li id="mechanism-homeostasis-kindling"><a href="homeostasis-kindling.html#plain">Homeostasis, kindling, and hormesis</a></li><li id="mechanism-imprinting"><a href="imprinting.html#plain">Immune imprinting (original antigenic sin)</a></li><li id="mechanism-coupled-networks"><a href="coupled-networks.html#plain">Interdependent networks</a></li><li id="mechanism-thundering-herd"><a href="thundering-herd.html#plain">Thundering herd and retry storms</a></li><li id="mechanism-volunteer-dilemma"><a href="volunteer-dilemma.html#plain">Volunteer&#x27;s dilemma in liquidity provision</a></li><li id="mechanism-slot-minority"><a href="slot-minority.html#plain">Attention slots and the minority game</a></li><li id="mechanism-higher-order"><a href="higher-order.html#plain">Higher-order interactions</a></li><li id="mechanism-barkhausen"><a href="barkhausen.html#plain">Barkhausen and crackling noise</a></li><li id="mechanism-dormancy-seedbank"><a href="dormancy-seedbank.html#plain">Dormancy and the seed bank</a></li><li id="mechanism-dormancy-return"><a href="dormancy-return.html#plain">Return laws of attention</a></li><li id="mechanism-thresholds-contagion"><a href="thresholds-contagion.html#plain">Threshold heterogeneity and complex contagion</a></li><li id="mechanism-network-signaling"><a href="network-signaling.html#plain">Network signalling and the landscape of fear</a></li><li id="mechanism-excitation-inhibition-delay"><a href="excitation-inhibition-delay.html#plain">Excitation, inhibition, and delay</a></li><li id="mechanism-stigmergy-physarum"><a href="stigmergy-physarum.html#plain">Stigmergy and adaptive transport networks</a></li><li id="mechanism-metapopulation-allee"><a href="metapopulation-allee.html#plain">Metapopulation, Allee effect, and rescue</a></li><li id="mechanism-disturbance-diversity"><a href="disturbance-diversity.html#plain">Disturbance regime and diversity</a></li><li id="mechanism-cultural-transmission"><a href="cultural-transmission.html#plain">Cultural transmission and trickle-down</a></li><li id="mechanism-consumer-resource-enrichment"><a href="consumer-resource-enrichment.html#plain">Consumer-resource dynamics and enrichment</a></li></ul>
+</section>
+
+<section id="next">
+<h2>Where to go next</h2>
+<div class="start-actions">
+<article class="card"><h3>Watch it move</h3><p>Particle films of the same runs, one
+trace per mechanism and regime.</p><p><a href="film.html">open films →</a></p></article>
+<article class="card"><h3>Compare the lineup</h3><p>The pairwise distance matrix, the
+seed bands, and the verdicts.</p><p><a href="matrix.html">open matrix →</a></p></article>
+<article class="card"><h3>See all seeds</h3><p>The seven views, including the ensemble
+band that shows how wide one seed's path really is.</p>
+<p><a href="views.html">open views →</a></p></article>
+<article class="card"><h3>The living world</h3><p>A 2D attention ecosystem where
+foragers evolve against patches.</p><p><a href="alife.html">open ecosystem →</a></p></article>
+<article class="card"><h3>Two algorithms, one shock</h3><p>The paired A/B ensemble across
+16 seeds, with median traces and bands.</p><p><a href="alife-ab.html">open A/B ensemble →</a></p></article>
+<article class="card"><h3>The evidence-model bridge</h3><p>Node-level attention versus
+traded volume in the observatory. Build it with
+<code>python -m raln.cli observatory build</code>.</p></article>
+</div>
+<p class="meta">The live A/B instrument is at
+<a href="../index.html#live">../index.html#live</a> after
+<code>make alife-live</code>.</p>
+</section>
+
+<section id="not">
+<h2>What this is not</h2>
+<div class="note">Not evidence, not a probability, and not a forecast. One seed is one
+path; the ensemble view is where the seed spread lives. A dead knob or a redundant pair
+is a result about the signature, not a bug to tune away. Nothing here enters a gate
+artifact or a committee result.</div>
+</section>
+</main>
+<footer>INTERNAL RESEARCH INSTRUMENT — NOT EVIDENCE · registry 4f800370d845 · signature 2 · code 0.1.0 · 504 runs · generated 2026-12-14 08:20 UTC<br>Not a view of the evidence model. Not a gate artifact. Not a probability.</footer>
+</body></html>
