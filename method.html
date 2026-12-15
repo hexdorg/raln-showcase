@@ -173,50 +173,7 @@
         <thead>
           <tr><th>Claim</th><th>Evidence</th><th>Tier</th><th>Status</th><th>Falsifier</th></tr>
         </thead>
-        <tbody>
-          <tr>
-            <th>Attention rotates before flow</th>
-            <td>Lab + observatory</td>
-            <td>B</td>
-            <td><span class="claim claim--partial">Partial</span></td>
-            <td>Attention and flow move together in observed episodes</td>
-          </tr>
-          <tr>
-            <th>The book breaches on exit cost at low liquidity</th>
-            <td>p7 replay</td>
-            <td>B</td>
-            <td><span class="claim claim--illustrative">Illustrative</span></td>
-            <td>A signed book passes the exit-cost test at the same liquidity</td>
-          </tr>
-          <tr>
-            <th>Threshold concentration raises yield but slows recovery</th>
-            <td>A/B ensemble</td>
-            <td>—</td>
-            <td><span class="claim claim--descriptive">Descriptive</span></td>
-            <td>The effect disappears across seeds or scenarios</td>
-          </tr>
-          <tr>
-            <th>Two mechanisms are dead knobs</th>
-            <td>Lab, 8 seeds</td>
-            <td>—</td>
-            <td><span class="claim claim--descriptive">Descriptive</span></td>
-            <td>More seeds or a different signature separates them</td>
-          </tr>
-          <tr>
-            <th>The model is calibrated</th>
-            <td>None</td>
-            <td>C</td>
-            <td><span class="claim claim--not">Not tested</span></td>
-            <td>Gate F pass and identification</td>
-          </tr>
-          <tr>
-            <th>The book is safe</th>
-            <td>None</td>
-            <td>C</td>
-            <td><span class="claim claim--not">Not claimed</span></td>
-            <td>A signed book passes every limit</td>
-          </tr>
-        </tbody>
+        <tbody><tr><th>Attention rotates before flow</th><td>Lab + observatory</td><td>B</td><td><span class="claim claim--partial">Partial</span></td><td>Attention and flow move together in observed episodes</td></tr><tr><th>The book breaches on exit cost at low liquidity</th><td>p7 replay</td><td>B</td><td><span class="claim claim--illustrative">Illustrative</span></td><td>A signed book passes the exit-cost test at the same liquidity</td></tr><tr><th>Threshold concentration raises yield but slows recovery</th><td>A/B ensemble</td><td>—</td><td><span class="claim claim--descriptive">Descriptive</span></td><td>The effect disappears across seeds or scenarios</td></tr><tr><th>Two mechanisms are dead knobs</th><td>Lab + 8 seeds</td><td>—</td><td><span class="claim claim--descriptive">Descriptive</span></td><td>More seeds or a different signature separates them</td></tr><tr><th>The model is calibrated</th><td>None</td><td>C</td><td><span class="claim claim--not">Not tested</span></td><td>Gate F pass and identification</td></tr><tr><th>The book is safe</th><td>None</td><td>C</td><td><span class="claim claim--not">Not claimed</span></td><td>A signed book passes every limit</td></tr></tbody>
       </table>
     </div>
   </section>
@@ -227,14 +184,16 @@
     <ol class="playbook">
       <li><b>Name the decision and its tier.</b> A Tier B decision can support a hedge discussion, a crowding limit, or a scenario-library entry. A capital decision is Tier C and is out of scope.</li>
       <li><b>Reproduce the evidence.</b> Rebuild the observatory and the fragility output; do not hand-edit the numbers in the brief.</li>
-      <li><b>Fill the decision log.</b> Record the options considered, the chosen option, the dissent, the trigger, and the review date.</li>
+      <li><b>Fill the decision log.</b> Record the options considered, the chosen option, the dissent, the trigger, and the review date with <code>python -m raln.decision append --file record.json</code>.</li>
       <li><b>Check the gates.</b> If Gate F is pending, the brief is not for delivery. A draft is still a draft.</li>
       <li><b>Get the owner and validator.</b> The model owner owns the decision; the validator owns the evidence. Neither signs for the other.</li>
-      <li><b>Set the review.</b> A trigger, a date, and a falsifier. A decision without a review is a hope.</li>
+      <li><b>Set the review.</b> A trigger, a date, and a falsifier. Run <code>python -m raln.decision check</code> to evaluate the triggers and flag overdue reviews.</li>
     </ol>
     <pre class="command-block"><code>python -m raln.cli observatory build
 python -m raln.cli explore fragdist --max-evaluations 2000 --markdown
 python -m raln.cli report tier-b --draft --prim runs/prim.json
+python -m showcase.decision validate
+python -m raln.decision check
 make showcase</code></pre>
     <div class="table-wrap">
       <table class="log-table">
@@ -263,7 +222,7 @@ make showcase</code></pre>
 <footer class="method-footer">
   <p><b>RALN</b> · Method and data readiness</p>
   <p>Research instrument · fixtures and synthetic runs · not evidence · not investment advice.</p>
-  <p>Built 2026-12-14 from commit 614f4fe · registry 4f800370d845 · signature 2.</p>
+  <p>Built 2026-12-15 from commit 08ad681 · registry 4f800370d845 · signature 2.</p>
 </footer>
 </body>
 </html>

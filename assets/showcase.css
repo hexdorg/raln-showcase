@@ -1189,6 +1189,7 @@ figcaption {
   color: var(--muted);
 }
 .claim--partial { color: var(--amber); border-color: var(--amber); background: #fdf6e7; }
+.claim--supported { color: #166534; border-color: #166534; background: #f0fdf4; }
 .claim--illustrative { color: var(--signal); border-color: var(--signal); background: var(--signal-soft); }
 .claim--descriptive { color: var(--blue); border-color: var(--blue); background: #f4f7ff; }
 .claim--not { color: var(--signal); border-color: var(--signal); background: var(--signal-soft); }
