@@ -1,77 +1,416 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Discrimination matrix — mechanism lab</title><style>
-:root { color-scheme: light; --ink:#1f2933; --muted:#6b7280; --line:#d9dee5;
-  --blue:#2563eb; --amber:#b45309; --green:#15803d; --red:#b91c1c; --paper:#fbfbfa; }
-* { box-sizing: border-box; }
-body { margin:0; background:var(--paper); color:var(--ink);
-  font:15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif; }
-header, main, footer { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
-header { padding-top: 20px; }
-.banner { background:#111827; color:#fff; font:600 12px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace;
-  letter-spacing:.08em; padding:8px 12px; border-radius:4px; }
-h1 { font-size:28px; margin:18px 0 4px; }
-h2 { font-size:19px; margin:32px 0 10px; border-bottom:1px solid var(--line); padding-bottom:6px; }
-h3 { font-size:15px; margin:0 0 4px; }
-p { margin:6px 0; }
-a { color:var(--blue); text-decoration:none; }
-a:hover { text-decoration:underline; }
-.meta, .muted { color:var(--muted); font-size:13px; }
-.grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(320px,1fr)); gap:14px; }
-.card { background:#fff; border:1px solid var(--line); border-radius:8px; padding:14px; }
-.card-head { display:flex; align-items:baseline; gap:8px; }
-.rank { font:600 12px ui-monospace,Menlo,monospace; color:var(--muted); }
-.badge { margin-left:auto; font:600 11px ui-monospace,Menlo,monospace; padding:2px 7px;
-  border-radius:999px; border:1px solid var(--line); color:var(--muted); }
-.badge.implemented { color:var(--green); border-color:#bbf7d0; background:#f0fdf4; }
-.badge.planned { color:var(--amber); border-color:#fde68a; background:#fffbeb; }
-.badge.retired { color:var(--red); border-color:#fecaca; background:#fef2f2; }
-.claim { font-style:italic; }
-.panel { background:#fff; border:1px solid var(--line); border-radius:8px; padding:10px 12px; margin:10px 0; }
-.regime { margin:26px 0; }
-.control { font:12px ui-monospace,Menlo,monospace; color:var(--muted); margin-left:8px; }
-svg { width:100%; height:auto; display:block; }
-table { border-collapse:collapse; width:100%; background:#fff; border:1px solid var(--line); }
-.table-scroll { overflow-x:auto; -webkit-overflow-scrolling:touch; }
-.table-scroll th, .table-scroll td { white-space:nowrap; }
-th, td { text-align:left; padding:6px 9px; border-bottom:1px solid var(--line); font-size:13px; }
-th { background:#f3f4f6; font-weight:600; }
-td.num { font:13px ui-monospace,SFMono-Regular,Menlo,monospace; }
-td.masked { color:#9ca3af; }
-.warn { border-left:4px solid var(--red); background:#fef2f2; padding:10px 12px; margin:14px 0; }
-.note { border-left:4px solid var(--blue); background:#eff6ff; padding:10px 12px; margin:14px 0; }
-.film-head { display:flex; gap:12px; align-items:center; margin:12px 0; flex-wrap:wrap; }
-.film-head select { font:14px inherit; padding:6px 8px; border:1px solid var(--line); border-radius:6px; background:#fff; }
-.film-controls { display:flex; gap:12px; align-items:center; margin:10px 0 16px; flex-wrap:wrap; }
-.film-controls input[type=range] { flex:1; min-width:240px; max-width:520px; }
-.film-controls button { font:13px ui-monospace,SFMono-Regular,Menlo,monospace; padding:6px 12px; border:1px solid var(--line); border-radius:6px; background:#fff; cursor:pointer; }
-.film-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; }
-.film-grid canvas { width:100%; height:auto; border:1px solid var(--line); border-radius:6px; background:#fff; }
-@media (max-width:900px) { .film-grid { grid-template-columns:1fr; } .table-scroll table { min-width:900px; } }
-.glossary { display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:14px; margin:14px 0; }
-.gloss { border:1px solid var(--line); border-radius:8px; background:#fff; padding:12px 14px; }
-.gloss h3 { margin:0 0 6px; font-size:13px; }
-.gloss dl { margin:0; }
-.gloss dt { font-weight:600; margin-top:10px; }
-.gloss dt span { color:var(--muted); font-weight:400; }
-.gloss dd { margin:2px 0 0; color:#4b5563; font-size:12px; line-height:1.5; }
-.gloss .high-low { display:block; color:#6b7280; font-style:italic; margin-top:2px; }
-.gloss .misread { display:block; color:#9a3412; margin-top:2px; }
-.start-actions { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:12px; margin:14px 0; }
-.start-actions .card p { font-size:12px; }
-.start-list { columns:2; column-gap:24px; font-size:13px; }
-.start-list li { break-inside:avoid; margin:0 0 6px; }
-footer { color:var(--muted); font-size:12px; padding:28px 24px 40px; }
-</style></head>
-<body><div class="showcase-bar" style="background:#fbfbfa;border-bottom:1px solid #d9dee5"><div style="max-width:1100px;margin:0 auto;padding:10px 24px;display:flex;align-items:center;gap:14px;font:600 10px/1.4 ui-monospace,Menlo,monospace;letter-spacing:.08em;text-transform:uppercase"><a class="showcase-return" href="../index.html" style="color:#1f2933;text-decoration:none">RALN.</a><span style="color:#6b7280">Research appendix</span><a class="showcase-return" href="../index.html" style="margin-left:auto;color:#2563eb;text-decoration:none">← Showcase</a></div></div>
-<header>
-<div class="banner">INTERNAL RESEARCH INSTRUMENT — NOT EVIDENCE</div>
-<p class="meta"><a href="start.html">start here</a> · <a href="index.html">mechanism lab</a> · <a href="matrix.html">matrix</a> · <a href="film.html">films</a> · <a href="views.html">views</a> · <a href="alife.html">ecosystem</a> · <a href="alife-ab.html">A/B ensemble</a></p>
-<h1>Discrimination matrix</h1>
-<p class="meta">Pairwise distances, seed bands, and verdicts.</p>
+<title>Discrimination matrix — mechanism lab</title><style>:root {
+  --paper: #f7f4ee;
+  --paper-deep: #f1ece2;
+  --paper-card: #fffdf8;
+  --ink: #101318;
+  --ink-soft: #252a33;
+  --muted: #5e6570;
+  --muted-soft: #7d838d;
+  --line: #d9d1c1;
+  --line-strong: #bdb3a0;
+  --signal: #c2410c;
+  --signal-bright: #ff7a45;
+  --signal-soft: #f6e2d7;
+  --blue: #2f6bff;
+  --blue-soft: #dce6ff;
+  --amber: #b45309;
+  --amber-bright: #f5a524;
+  --dark: #0b1220;
+  --dark-2: #0e1728;
+  --dark-3: #101a2b;
+  --dark-line: #22304a;
+  --dark-ink: #e9eef6;
+  --dark-muted: #9aaac2;
+  --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+  --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --max: 1240px;
+  --gutter: clamp(20px, 4vw, 48px);
+}
 
+* { box-sizing: border-box; }
+html { background: var(--paper); -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--paper); color: var(--ink);
+  font: 17px/1.65 var(--sans); -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility; overflow-x: hidden; }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: 560px; z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(900px 420px at 14% -12%, rgb(246 226 215 / 75%), transparent 70%),
+    radial-gradient(760px 400px at 88% -18%, rgb(220 230 255 / 60%), transparent 70%); }
+::selection { background: var(--signal); color: var(--paper); }
+:focus-visible { outline: 2px solid var(--signal-bright); outline-offset: 3px; }
+a { color: inherit; text-decoration: none; }
+a:hover { color: var(--signal); }
+h1, h2, h3, h4, p, ul, ol, dl, dd, dt, figure { margin: 0; }
+p { margin: 0 0 14px; max-width: 72ch; }
+ul, ol { margin: 0 0 14px; padding-left: 1.15em; max-width: 72ch; }
+li { margin: 0 0 6px; }
+code { font: 0.86em var(--mono); background: var(--paper-deep); padding: 1px 5px;
+  border-radius: 2px; }
+svg { display: block; max-width: 100%; height: auto; }
+
+header, main, footer { max-width: var(--max); margin: 0 auto; padding: 0 var(--gutter); }
+
+/* Header ------------------------------------------------------------------ */
+
+.site-head { display: flex; align-items: center; gap: 26px; flex-wrap: wrap;
+  padding: 20px 0 16px; border-bottom: 1px solid var(--line); }
+.wordmark { font: 700 18px/1 var(--sans); letter-spacing: .1em; white-space: nowrap; }
+.wordmark span { color: var(--signal); }
+.site-nav { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; }
+.site-nav a { font: 600 10.5px/1 var(--mono); letter-spacing: .13em; text-transform: uppercase;
+  color: var(--muted); padding: 6px 0; border-bottom: 1px solid transparent; }
+.site-nav a:hover { color: var(--signal); }
+.site-nav a[aria-current="page"] { color: var(--ink); border-bottom-color: var(--signal); }
+.status-chip { margin-left: auto; font: 600 9.5px/1 var(--mono); letter-spacing: .12em;
+  text-transform: uppercase; color: var(--muted); border: 1px solid var(--line-strong);
+  border-radius: 999px; padding: 8px 11px; white-space: nowrap; }
+
+.page-head { padding: clamp(34px, 5vw, 58px) 0 30px; }
+.eyebrow { font: 600 10.5px/1.4 var(--mono); letter-spacing: .16em; text-transform: uppercase;
+  color: var(--signal); }
+.page-head h1 { margin-top: 16px; font: 400 clamp(34px, 4.6vw, 54px)/1.04 var(--serif);
+  letter-spacing: -.015em; text-wrap: balance; }
+.lede { margin-top: 18px; font: 400 clamp(19px, 1.5vw, 22px)/1.5 var(--serif);
+  color: var(--muted); max-width: 62ch; text-wrap: pretty; }
+.page-head .micro { margin-top: 18px; }
+
+h2 { margin: 48px 0 18px; padding-top: 14px; border-top: 1px solid var(--ink);
+  font: 600 11px/1.4 var(--mono); letter-spacing: .14em; text-transform: uppercase;
+  color: var(--ink); }
+h3 { font: 600 10.5px/1.4 var(--mono); letter-spacing: .11em; text-transform: uppercase;
+  color: var(--muted); margin-bottom: 8px; }
+
+.micro, .meta, .muted { font: 400 12px/1.55 var(--mono); color: var(--muted); }
+.micro { font-size: 10.5px; letter-spacing: .08em; text-transform: uppercase; }
+.claim { font: italic 400 17px/1.5 var(--serif); color: var(--ink-soft); max-width: 62ch; }
+.caveat { margin-top: 22px; padding-left: 14px; border-left: 2px solid var(--signal);
+  font: 400 12.5px/1.6 var(--mono); color: var(--muted); max-width: 74ch; }
+.textlink { display: inline-block; font: 600 11px/1.4 var(--mono); letter-spacing: .06em;
+  text-transform: uppercase; color: var(--signal); border-bottom: 1px solid currentColor;
+  padding-bottom: 3px; }
+.textlink:hover { color: var(--ink); }
+
+.note { margin: 18px 0; padding-left: 14px; border-left: 2px solid var(--signal);
+  font: 400 13px/1.65 var(--sans); color: var(--ink-soft); max-width: 74ch; }
+.note p { margin-bottom: 8px; }
+.warn { margin: 18px 0; padding: 12px 14px; border-left: 2px solid #b91c1c;
+  background: rgb(185 28 28 / 5%); font: 400 12.5px/1.6 var(--mono); color: var(--ink-soft); }
+
+/* Stat rows --------------------------------------------------------------- */
+
+.statrow { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 22px; margin-top: 34px; padding-top: 20px; border-top: 1px solid var(--line); }
+.statrow div { min-width: 0; }
+.statrow dt { font: 600 9.5px/1.4 var(--mono); letter-spacing: .11em; text-transform: uppercase;
+  color: var(--muted); margin-bottom: 8px; }
+.statrow dd { font: 500 clamp(26px, 2.4vw, 34px)/1 var(--mono); letter-spacing: -.04em;
+  color: var(--ink); font-variant-numeric: tabular-nums; }
+.statrow small { display: block; margin-top: 8px; font: 400 11.5px/1.45 var(--mono);
+  color: var(--muted); }
+
+/* Signature map ----------------------------------------------------------- */
+
+.map { margin-top: 40px; border: 1px solid var(--line); background: var(--paper-card);
+  border-radius: 2px; padding: clamp(18px, 2.4vw, 30px); }
+.map__head { display: flex; align-items: baseline; justify-content: space-between;
+  gap: 12px 24px; flex-wrap: wrap; }
+.map__legend { display: flex; gap: 16px; flex-wrap: wrap; }
+.map__legend span { display: inline-flex; align-items: center; gap: 7px;
+  font: 600 9.5px/1 var(--mono); letter-spacing: .11em; text-transform: uppercase;
+  color: var(--muted); }
+.map__legend i { width: 8px; height: 8px; border-radius: 50%; background: var(--ink); }
+.map__legend i.point--memoryless { background: var(--blue); }
+.map__legend i.point--short { background: var(--amber-bright); }
+.map__legend i.point--long { background: var(--signal); }
+.map__legend i.point--structural { background: var(--ink); }
+.map__legend i.is-null { background: transparent; box-shadow: inset 0 0 0 1.5px var(--muted); }
+.map svg { margin-top: 14px; width: 100%; }
+.map .grid-line { stroke: var(--line); stroke-width: 1; }
+.map .point { fill: var(--ink); }
+.map .point--memoryless { fill: var(--blue); }
+.map .point--short { fill: var(--amber-bright); }
+.map .point--long { fill: var(--signal); }
+.map .point--structural { fill: var(--ink); }
+.map .point--null { fill: var(--paper-card); stroke: var(--muted); stroke-width: 1.5; }
+.map .label { font: 500 11px var(--mono); fill: var(--ink-soft); }
+.map .label--null { fill: var(--muted); }
+.map .halo { fill: none; stroke: var(--line); stroke-width: 1; }
+
+/* Lineup ------------------------------------------------------------------ */
+
+.lineup-group { margin-top: 46px; }
+.lineup-group__head { display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap;
+  padding-top: 14px; border-top: 1px solid var(--ink); }
+.lineup-group__head h2 { margin: 0; padding: 0; border: 0; }
+.lineup-group__head p { font: 400 12.5px/1.5 var(--mono); color: var(--muted); margin: 0; }
+
+.mech-row { position: relative; display: grid;
+  grid-template-columns: 34px minmax(0, 1.7fr) minmax(0, 1fr) 170px 104px;
+  gap: 22px; align-items: center; padding: 18px 0; border-bottom: 1px solid var(--line);
+  margin-inline: calc(var(--gutter) * -1); padding-inline: var(--gutter);
+  transition: background-color .15s ease; }
+.mech-row:hover { background: rgb(16 19 24 / 3.5%); }
+.mech-rank { font: 500 11px/1 var(--mono); color: var(--muted-soft);
+  font-variant-numeric: tabular-nums; }
+.mech-name strong { display: block; font: 600 17px/1.3 var(--sans); letter-spacing: -.01em; }
+.mech-name .mech-link::after { content: ""; position: absolute; inset: 0; }
+.mech-claim { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;
+  overflow: hidden; margin-top: 5px; font: italic 400 14px/1.5 var(--serif); color: var(--muted); }
+.mech-meta { display: flex; flex-direction: column; gap: 7px; align-items: flex-start; }
+.mech-control { font: 400 11px/1.5 var(--mono); color: var(--muted); }
+.mech-spark { color: var(--signal); }
+.mech-spark svg { width: 100%; height: auto; overflow: visible; }
+.mech-plain { position: relative; z-index: 1; justify-self: end; font: 600 10px/1.4 var(--mono);
+  letter-spacing: .08em; text-transform: uppercase; color: var(--muted); white-space: nowrap; }
+.mech-plain:hover { color: var(--signal); }
+
+.badge { display: inline-block; border: 1px solid var(--line-strong); border-radius: 999px;
+  padding: 4px 8px; font: 600 8.5px/1 var(--mono); letter-spacing: .08em;
+  text-transform: uppercase; color: var(--muted); white-space: nowrap; }
+.badge.implemented { color: #166534; border-color: rgb(22 101 52 / 30%);
+  background: rgb(22 101 52 / 6%); }
+.badge.planned { color: var(--amber); border-color: rgb(180 83 9 / 30%);
+  background: rgb(180 83 9 / 6%); }
+.badge.retired { color: #9a3412; border-color: rgb(154 52 18 / 30%);
+  background: rgb(154 52 18 / 6%); }
+
+/* Mechanism page ---------------------------------------------------------- */
+
+.plain-block { margin-top: 18px; padding: 4px 0 22px; border-bottom: 1px solid var(--line);
+  display: grid; gap: 14px; max-width: 74ch; }
+.plain-block p { font: 400 14.5px/1.65 var(--sans); color: var(--ink-soft); margin: 0; }
+.plain-block strong { display: block; margin-bottom: 4px; font: 600 9.5px/1.4 var(--mono);
+  letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+
+.null-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.null-chip { display: inline-flex; align-items: baseline; gap: 8px; border: 1px solid var(--line);
+  background: var(--paper-card); border-radius: 999px; padding: 7px 12px;
+  font: 400 11.5px/1.4 var(--mono); color: var(--muted); }
+.null-chip b { font-weight: 600; color: var(--ink); }
+.null-chip .state { font-weight: 600; letter-spacing: .06em; text-transform: uppercase;
+  font-size: 9.5px; }
+.null-chip.is-distinct .state { color: #166534; }
+.null-chip.is-inside .state { color: var(--signal); }
+
+.regime-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.regime-card { border: 1px solid var(--line); background: var(--paper-card); border-radius: 2px;
+  padding: 16px; display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.regime-label { font: 600 9.5px/1.4 var(--mono); letter-spacing: .14em;
+  text-transform: uppercase; color: var(--signal); }
+.regime-value { margin-top: 4px; font: 500 22px/1.2 var(--mono); letter-spacing: -.02em;
+  color: var(--ink); font-variant-numeric: tabular-nums; }
+.regime-value span { display: block; margin-bottom: 6px; font: 600 9.5px/1.4 var(--mono);
+  letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+
+.trace { color: var(--signal); }
+.trace--concentration { color: var(--ink-soft); }
+.trace--returns { color: var(--blue); }
+.trace figcaption { font: 600 8.5px/1.4 var(--mono); letter-spacing: .12em;
+  text-transform: uppercase; color: var(--muted); margin-bottom: 4px; }
+.trace svg, .mech-spark svg { width: 100%; height: auto; overflow: visible; }
+.trace polyline, .mech-spark polyline { fill: none; stroke: currentColor; stroke-width: 1.5;
+  stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+.trace .trace-area, .mech-spark .trace-area { stroke: none; fill: url(#fill-signal); }
+.trace--concentration .trace-area { fill: url(#fill-ink); }
+.trace--returns .trace-area { fill: url(#fill-blue); }
+.trace .trace-base, .mech-spark .trace-base { stroke: var(--line); stroke-width: 1;
+  vector-effect: non-scaling-stroke; }
+
+.detail-stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px;
+  background: var(--line); border: 1px solid var(--line); }
+.detail-stats div { background: var(--paper); padding: 10px 12px; min-width: 0; }
+.detail-stats dt { font: 600 8.5px/1.4 var(--mono); letter-spacing: .08em;
+  text-transform: uppercase; color: var(--muted); }
+.detail-stats dd { margin-top: 4px; font: 500 15px/1 var(--mono); color: var(--ink);
+  font-variant-numeric: tabular-nums; }
+
+.data-table { border-top: 1px solid var(--line); padding-top: 12px; }
+.data-table summary { cursor: pointer; font: 600 10px/1.5 var(--mono); letter-spacing: .08em;
+  text-transform: uppercase; color: var(--muted); }
+.data-table summary:hover { color: var(--signal); }
+.data-table[open] summary { color: var(--ink); }
+.data-table table { width: 100%; border-collapse: collapse; margin-top: 12px; border: 0;
+  background: transparent; }
+.data-table th, .data-table td { text-align: left; padding: 5px 4px; border-bottom: 1px solid var(--line);
+  font: 400 11px/1.4 var(--mono); }
+.data-table th { font-weight: 600; color: var(--muted); font-size: 9px; letter-spacing: .1em;
+  text-transform: uppercase; }
+.data-table td.num { text-align: right; font-variant-numeric: tabular-nums; }
+.data-table td.masked { color: var(--muted-soft); }
+.data-table a { border-bottom: 1px solid var(--line-strong); }
+
+/* Discrimination matrix ---------------------------------------------------- */
+
+.matrix-scale { display: flex; align-items: center; gap: 12px; margin: 22px 0 10px;
+  flex-wrap: wrap; }
+.matrix-scale__bar { flex: 1 1 220px; max-width: 320px; height: 10px;
+  border: 1px solid var(--line); }
+.matrix { width: auto; border: 0; background: transparent; }
+.matrix th, .matrix td { padding: 5px 4px; font: 400 10.5px/1.3 var(--mono);
+  text-align: right; border: 0; white-space: nowrap; text-transform: none;
+  letter-spacing: 0; }
+.matrix thead th { font-size: 9px; letter-spacing: .06em; color: var(--muted);
+  font-weight: 600; padding-bottom: 8px; }
+.matrix tbody th { position: sticky; left: 0; z-index: 1; text-align: left;
+  padding-right: 12px; font-weight: 600; color: var(--ink); background: var(--paper-card); }
+.matrix tbody td { border: 1px solid var(--paper-card); font-variant-numeric: tabular-nums; }
+.matrix tbody td.muted { color: var(--muted-soft); }
+.matrix-legend { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 6px 22px; margin-top: 20px; }
+.matrix-legend div { display: flex; gap: 10px; align-items: baseline; min-width: 0; }
+.matrix-legend dt { font: 600 10.5px/1.4 var(--mono); color: var(--signal); }
+.matrix-legend dd { margin: 0; font: 400 12px/1.45 var(--sans); color: var(--ink-soft); }
+
+/* Tables, cards, panels --------------------------------------------------- */
+
+table { border-collapse: collapse; width: 100%; background: var(--paper-card);
+  border: 1px solid var(--line); }
+th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line);
+  font-size: 12.5px; }
+th { background: transparent; font: 600 9.5px/1.4 var(--mono); letter-spacing: .1em;
+  text-transform: uppercase; color: var(--muted); border-bottom: 1px solid var(--line-strong); }
+td.num { font: 12px var(--mono); font-variant-numeric: tabular-nums; }
+td.masked { color: var(--muted-soft); }
+.table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: thin;
+  border: 1px solid var(--line); background: var(--paper-card); }
+.table-scroll table { border: 0; }
+.table-scroll th, .table-scroll td { white-space: nowrap; }
+
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 14px; }
+.card, .panel { background: var(--paper-card); border: 1px solid var(--line); border-radius: 2px;
+  padding: 16px; }
+.panel { margin: 12px 0; }
+.card-head { display: flex; align-items: baseline; gap: 8px; }
+.rank { font: 600 11px var(--mono); color: var(--muted-soft); }
+.regime { margin: 26px 0; }
+.control { font: 400 11px var(--mono); color: var(--muted); margin-left: 10px;
+  text-transform: none; letter-spacing: 0; }
+
+.glossary { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px;
+  margin: 14px 0; }
+.gloss { border: 1px solid var(--line); border-radius: 2px; background: var(--paper-card);
+  padding: 14px 16px; }
+.gloss h3 { margin-bottom: 8px; }
+.gloss dl { margin: 0; }
+.gloss dt { font-weight: 600; margin-top: 12px; font-size: 13px; }
+.gloss dt span { color: var(--muted); font-weight: 400; }
+.gloss dd { margin: 3px 0 0; color: var(--ink-soft); font-size: 12.5px; line-height: 1.55; }
+.gloss .high-low { display: block; color: var(--muted); font-style: italic; margin-top: 3px; }
+.gloss .misread { display: block; color: var(--signal); margin-top: 3px; }
+
+.start-actions { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px;
+  margin: 14px 0; }
+.start-actions .card p { font-size: 13px; }
+.start-list { columns: 2; column-gap: 28px; font-size: 13.5px; }
+.start-list li { break-inside: avoid; margin: 0 0 8px; }
+.start-list .mech-rank { display: inline-block; min-width: 42px; }
+
+/* View layer --------------------------------------------------------------- */
+
+.view-tabs { display: inline-flex; gap: 2px; padding: 3px; border: 1px solid var(--line);
+  border-radius: 2px; background: var(--paper-deep); flex-wrap: wrap; margin: 18px 0 14px; }
+.view-tabs button { border: 0; background: transparent; color: var(--muted); border-radius: 2px;
+  padding: 8px 12px; font: 600 10px/1 var(--mono); letter-spacing: .06em; text-transform: uppercase;
+  cursor: pointer; }
+.view-tabs button:hover { color: var(--ink); }
+.view-tabs button.active { background: var(--ink); color: var(--paper); }
+.view-controls { display: flex; gap: 12px; align-items: center; margin: 10px 0 16px; flex-wrap: wrap; }
+.view-controls label { font: 600 10px/1 var(--mono); letter-spacing: .12em; text-transform: uppercase;
+  color: var(--muted); }
+.view-panel { display: none; }
+.view-panel.active { display: block; }
+.view-note { color: var(--muted); font: 400 13px/1.6 var(--sans); margin: 0 0 12px; max-width: 74ch; }
+.view-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.view-grid canvas, .view-wide canvas { width: 100%; height: auto; border: 1px solid var(--line);
+  border-radius: 2px; background: var(--paper-card); }
+.view-wide { margin: 10px 0 20px; }
+@media (max-width: 900px) { .view-grid { grid-template-columns: 1fr; } }
+
+/* Static ecosystem page ---------------------------------------------------- */
+
+body:not(.live) .alife-head label, body:not(.live) .alife-controls label,
+body:not(.live) .ab-controls label { font: 600 10px/1 var(--mono); letter-spacing: .12em;
+  text-transform: uppercase; color: var(--muted); }
+body:not(.live) .alife-head select { font: 600 13px var(--sans); padding: 9px 12px;
+  border: 1px solid var(--line-strong); border-radius: 2px; background: var(--paper-card);
+  color: var(--ink); }
+body:not(.live) .alife-controls button, body:not(.live) .alife-controls select,
+body:not(.live) .ab-controls button, body:not(.live) .ab-controls select {
+  font: 600 10.5px/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; padding: 10px 14px;
+  border: 1px solid var(--line-strong); border-radius: 999px; background: var(--paper-card);
+  color: var(--ink); cursor: pointer; }
+body:not(.live) .alife-controls input[type=range] { accent-color: var(--signal); }
+body:not(.live) .alife-world canvas, body:not(.live) .ab-world canvas { border-radius: 2px;
+  background: var(--paper-card); }
+body:not(.live) .ab-card, body:not(.live) .ab-algo, body:not(.live) .ab-read,
+body:not(.live) .ab-drawer, body:not(.live) .ab-timeline, body:not(.live) .investor-lens {
+  border-radius: 2px; background: var(--paper-card); }
+body:not(.live) .ab-read { border-left-color: var(--signal); }
+body:not(.live) .ab-badge { background: var(--ink); }
+body:not(.live) .ab-h2 { font: 600 11px/1.4 var(--mono); letter-spacing: .14em;
+  text-transform: uppercase; color: var(--ink); margin: 30px 0 10px; }
+
+/* Film -------------------------------------------------------------------- */
+
+.film-head { display: flex; gap: 14px; align-items: center; margin: 14px 0; flex-wrap: wrap; }
+.film-head label, .film-controls span { font: 600 10px/1 var(--mono); letter-spacing: .12em;
+  text-transform: uppercase; color: var(--muted); }
+.film-head select, .view-controls select { font: 600 13px var(--sans); padding: 9px 12px;
+  border: 1px solid var(--line-strong); border-radius: 2px; background: var(--paper-card);
+  color: var(--ink); }
+.film-controls { display: flex; gap: 14px; align-items: center; margin: 12px 0 18px;
+  flex-wrap: wrap; }
+.film-controls input[type=range] { flex: 1; min-width: 240px; max-width: 520px;
+  accent-color: var(--signal); }
+.film-controls button { font: 600 10.5px/1 var(--mono); letter-spacing: .1em;
+  text-transform: uppercase; padding: 10px 14px; border: 1px solid var(--line-strong);
+  border-radius: 999px; background: var(--paper-card); color: var(--ink); cursor: pointer; }
+.film-controls button:hover { border-color: var(--signal); color: var(--signal); }
+.film-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.film-grid canvas { width: 100%; height: auto; border: 1px solid var(--line); border-radius: 2px;
+  background: var(--paper-card); }
+
+footer { color: var(--muted); font: 400 11px/1.7 var(--mono); padding: 34px var(--gutter) 56px;
+  margin-top: 56px; border-top: 1px solid var(--line); max-width: var(--max); }
+
+@media (max-width: 1080px) {
+  .mech-row { grid-template-columns: 30px minmax(0, 1fr) 150px; }
+  .mech-meta, .mech-plain { grid-column: 2 / -1; justify-self: start; }
+  .mech-spark { grid-column: 3; grid-row: 1; }
+}
+@media (max-width: 900px) {
+  .regime-grid, .film-grid { grid-template-columns: 1fr; }
+  .table-scroll table { min-width: 900px; }
+  .site-nav { gap: 14px; }
+  .status-chip { margin-left: 0; }
+}
+@media (max-width: 560px) {
+  .mech-row { grid-template-columns: 26px minmax(0, 1fr); gap: 12px; }
+  .mech-spark { grid-column: 1 / -1; grid-row: auto; }
+  .start-list { columns: 1; }
+}
+@media (prefers-reduced-motion: reduce) { .mech-row { transition: none; } }
+</style></head>
+<body><div class="showcase-bar" style="background:#f7f4ee;border-bottom:1px solid #d9d1c1"><div style="max-width:1240px;margin:0 auto;padding:12px clamp(20px, 4vw, 48px);display:flex;align-items:center;gap:14px;font:600 10px/1.4 ui-monospace,Menlo,monospace;letter-spacing:.08em;text-transform:uppercase"><a class="showcase-return" href="../index.html" style="color:#101318;text-decoration:none">RALN.</a><span style="color:#5e6570">Research appendix</span><a class="showcase-return" href="../index.html" style="margin-left:auto;color:#c2410c;text-decoration:none">← Showcase</a></div></div>
+<svg width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute"><linearGradient id="fill-signal" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c2410c" stop-opacity="0.24"/><stop offset="1" stop-color="#c2410c" stop-opacity="0"/></linearGradient><linearGradient id="fill-ink" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#252a33" stop-opacity="0.14"/><stop offset="1" stop-color="#252a33" stop-opacity="0"/></linearGradient><linearGradient id="fill-blue" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2f6bff" stop-opacity="0.20"/><stop offset="1" stop-color="#2f6bff" stop-opacity="0"/></linearGradient></svg>
+<header class="site-head">
+<a class="wordmark" href="index.html">RALN<span>.</span></a>
+<nav class="site-nav" aria-label="Atlas sections"><a href="start.html">start here</a><a href="index.html">mechanism lab</a><a href="matrix.html" aria-current="page">matrix</a><a href="film.html">films</a><a href="views.html">views</a><a href="alife.html">ecosystem</a><a href="alife-ab.html">A/B ensemble</a></nav>
+<span class="status-chip">INTERNAL RESEARCH INSTRUMENT — NOT EVIDENCE</span>
 </header>
-<main><div class="note">Family-balanced distance: statistics are rank-normalized across the pooled runs, averaged within family, then averaged across families. The seed band is the 95th percentile of within-regime, between-seed distances. A verdict is a description at the current seed count, not a significance test. <a href="start.html#lineup">How the lineup works →</a> · <a href="start.html#numbers">What the numbers mean →</a></div><div class="table-scroll" tabindex="0" role="region" aria-label="Discrimination matrix; scroll horizontally"><table><thead><tr><th></th><th>M10</th><th>M19</th><th>M04</th><th>M18</th><th>M17</th><th>M11b</th><th>M11</th><th>M14</th><th>M09</th><th>M02</th><th>M03</th><th>M16</th><th>N5</th><th>M13</th><th>N6</th><th>M01</th><th>M08</th><th>M15</th><th>M12</th><th>M05</th><th>M07</th></tr></thead><tbody><tr><th>M10</th><td class="num muted">—</td><td class="num">0.176</td><td class="num">0.360</td><td class="num">0.245</td><td class="num">0.286</td><td class="num">0.301</td><td class="num">0.290</td><td class="num">0.204</td><td class="num">0.411</td><td class="num">0.227</td><td class="num">0.312</td><td class="num">0.214</td><td class="num">0.237</td><td class="num">0.466</td><td class="num">0.345</td><td class="num">0.193</td><td class="num">0.343</td><td class="num">0.238</td><td class="num">0.234</td><td class="num">0.134</td><td class="num">0.226</td></tr><tr><th>M19</th><td class="num">0.176</td><td class="num muted">—</td><td class="num">0.383</td><td class="num">0.345</td><td class="num">0.341</td><td class="num">0.350</td><td class="num">0.165</td><td class="num">0.211</td><td class="num">0.361</td><td class="num">0.340</td><td class="num">0.373</td><td class="num">0.316</td><td class="num">0.367</td><td class="num">0.495</td><td class="num">0.448</td><td class="num">0.216</td><td class="num">0.414</td><td class="num">0.228</td><td class="num">0.325</td><td class="num">0.239</td><td class="num">0.337</td></tr><tr><th>M04</th><td class="num">0.360</td><td class="num">0.383</td><td class="num muted">—</td><td class="num">0.247</td><td class="num">0.403</td><td class="num">0.513</td><td class="num">0.437</td><td class="num">0.393</td><td class="num">0.211</td><td class="num">0.296</td><td class="num">0.350</td><td class="num">0.324</td><td class="num">0.297</td><td class="num">0.192</td><td class="num">0.503</td><td class="num">0.386</td><td class="num">0.455</td><td class="num">0.124</td><td class="num">0.471</td><td class="num">0.369</td><td class="num">0.466</td></tr><tr><th>M18</th><td class="num">0.245</td><td class="num">0.345</td><td class="num">0.247</td><td class="num muted">—</td><td class="num">0.295</td><td class="num">0.359</td><td class="num">0.404</td><td class="num">0.297</td><td class="num">0.422</td><td class="num">0.167</td><td class="num">0.294</td><td class="num">0.184</td><td class="num">0.091</td><td class="num">0.435</td><td class="num">0.436</td><td class="num">0.289</td><td class="num">0.389</td><td class="num">0.212</td><td class="num">0.331</td><td class="num">0.253</td><td class="num">0.292</td></tr><tr><th>M17</th><td class="num">0.286</td><td class="num">0.341</td><td class="num">0.403</td><td class="num">0.295</td><td class="num muted">—</td><td class="num">0.281</td><td class="num">0.432</td><td class="num">0.246</td><td class="num">0.400</td><td class="num">0.276</td><td class="num">0.135</td><td class="num">0.165</td><td class="num">0.342</td><td class="num">0.367</td><td class="num">0.167</td><td class="num">0.339</td><td class="num">0.130</td><td class="num">0.300</td><td class="num">0.090</td><td class="num">0.324</td><td class="num">0.156</td></tr><tr><th>M11b</th><td class="num">0.301</td><td class="num">0.350</td><td class="num">0.513</td><td class="num">0.359</td><td class="num">0.281</td><td class="num muted">—</td><td class="num">0.412</td><td class="num">0.297</td><td class="num">0.557</td><td class="num">0.278</td><td class="num">0.307</td><td class="num">0.322</td><td class="num">0.272</td><td class="num">0.606</td><td class="num">0.311</td><td class="num">0.244</td><td class="num">0.263</td><td class="num">0.457</td><td class="num">0.235</td><td class="num">0.362</td><td class="num">0.172</td></tr><tr><th>M11</th><td class="num">0.290</td><td class="num">0.165</td><td class="num">0.437</td><td class="num">0.404</td><td class="num">0.432</td><td class="num">0.412</td><td class="num muted">—</td><td class="num">0.245</td><td class="num">0.280</td><td class="num">0.358</td><td class="num">0.449</td><td class="num">0.436</td><td class="num">0.392</td><td class="num">0.427</td><td class="num">0.478</td><td class="num">0.279</td><td class="num">0.506</td><td class="num">0.323</td><td class="num">0.421</td><td class="num">0.299</td><td class="num">0.437</td></tr><tr><th>M14</th><td class="num">0.204</td><td class="num">0.211</td><td class="num">0.393</td><td class="num">0.297</td><td class="num">0.246</td><td class="num">0.297</td><td class="num">0.245</td><td class="num muted">—</td><td class="num">0.416</td><td class="num">0.242</td><td class="num">0.241</td><td class="num">0.293</td><td class="num">0.302</td><td class="num">0.445</td><td class="num">0.349</td><td class="num">0.195</td><td class="num">0.335</td><td class="num">0.346</td><td class="num">0.277</td><td class="num">0.277</td><td class="num">0.295</td></tr><tr><th>M09</th><td class="num">0.411</td><td class="num">0.361</td><td class="num">0.211</td><td class="num">0.422</td><td class="num">0.400</td><td class="num">0.557</td><td class="num">0.280</td><td class="num">0.416</td><td class="num muted">—</td><td class="num">0.485</td><td class="num">0.395</td><td class="num">0.476</td><td class="num">0.434</td><td class="num">0.063</td><td class="num">0.372</td><td class="num">0.551</td><td class="num">0.471</td><td class="num">0.265</td><td class="num">0.425</td><td class="num">0.442</td><td class="num">0.506</td></tr><tr><th>M02</th><td class="num">0.227</td><td class="num">0.340</td><td class="num">0.296</td><td class="num">0.167</td><td class="num">0.276</td><td class="num">0.278</td><td class="num">0.358</td><td class="num">0.242</td><td class="num">0.485</td><td class="num muted">—</td><td class="num">0.242</td><td class="num">0.226</td><td class="num">0.154</td><td class="num">0.480</td><td class="num">0.375</td><td class="num">0.196</td><td class="num">0.350</td><td class="num">0.240</td><td class="num">0.292</td><td class="num">0.277</td><td class="num">0.264</td></tr><tr><th>M03</th><td class="num">0.312</td><td class="num">0.373</td><td class="num">0.350</td><td class="num">0.294</td><td class="num">0.135</td><td class="num">0.307</td><td class="num">0.449</td><td class="num">0.241</td><td class="num">0.395</td><td class="num">0.242</td><td class="num muted">—</td><td class="num">0.217</td><td class="num">0.332</td><td class="num">0.369</td><td class="num">0.175</td><td class="num">0.370</td><td class="num">0.214</td><td class="num">0.277</td><td class="num">0.195</td><td class="num">0.368</td><td class="num">0.222</td></tr><tr><th>M16</th><td class="num">0.214</td><td class="num">0.316</td><td class="num">0.324</td><td class="num">0.184</td><td class="num">0.165</td><td class="num">0.322</td><td class="num">0.436</td><td class="num">0.293</td><td class="num">0.476</td><td class="num">0.226</td><td class="num">0.217</td><td class="num muted">—</td><td class="num">0.258</td><td class="num">0.404</td><td class="num">0.272</td><td class="num">0.271</td><td class="num">0.215</td><td class="num">0.231</td><td class="num">0.189</td><td class="num">0.187</td><td class="num">0.173</td></tr><tr><th>N5</th><td class="num">0.237</td><td class="num">0.367</td><td class="num">0.297</td><td class="num">0.091</td><td class="num">0.342</td><td class="num">0.272</td><td class="num">0.392</td><td class="num">0.302</td><td class="num">0.434</td><td class="num">0.154</td><td class="num">0.332</td><td class="num">0.258</td><td class="num muted">—</td><td class="num">0.477</td><td class="num">0.413</td><td class="num">0.294</td><td class="num">0.392</td><td class="num">0.245</td><td class="num">0.325</td><td class="num">0.250</td><td class="num">0.239</td></tr><tr><th>M13</th><td class="num">0.466</td><td class="num">0.495</td><td class="num">0.192</td><td class="num">0.435</td><td class="num">0.367</td><td class="num">0.606</td><td class="num">0.427</td><td class="num">0.445</td><td class="num">0.063</td><td class="num">0.480</td><td class="num">0.369</td><td class="num">0.404</td><td class="num">0.477</td><td class="num muted">—</td><td class="num">0.359</td><td class="num">0.581</td><td class="num">0.377</td><td class="num">0.226</td><td class="num">0.426</td><td class="num">0.475</td><td class="num">0.486</td></tr><tr><th>N6</th><td class="num">0.345</td><td class="num">0.448</td><td class="num">0.503</td><td class="num">0.436</td><td class="num">0.167</td><td class="num">0.311</td><td class="num">0.478</td><td class="num">0.349</td><td class="num">0.372</td><td class="num">0.375</td><td class="num">0.175</td><td class="num">0.272</td><td class="num">0.413</td><td class="num">0.359</td><td class="num muted">—</td><td class="num">0.460</td><td class="num">0.152</td><td class="num">0.407</td><td class="num">0.131</td><td class="num">0.386</td><td class="num">0.207</td></tr><tr><th>M01</th><td class="num">0.193</td><td class="num">0.216</td><td class="num">0.386</td><td class="num">0.289</td><td class="num">0.339</td><td class="num">0.244</td><td class="num">0.279</td><td class="num">0.195</td><td class="num">0.551</td><td class="num">0.196</td><td class="num">0.370</td><td class="num">0.271</td><td class="num">0.294</td><td class="num">0.581</td><td class="num">0.460</td><td class="num muted">—</td><td class="num">0.405</td><td class="num">0.335</td><td class="num">0.344</td><td class="num">0.240</td><td class="num">0.294</td></tr><tr><th>M08</th><td class="num">0.343</td><td class="num">0.414</td><td class="num">0.455</td><td class="num">0.389</td><td class="num">0.130</td><td class="num">0.263</td><td class="num">0.506</td><td class="num">0.335</td><td class="num">0.471</td><td class="num">0.350</td><td class="num">0.214</td><td class="num">0.215</td><td class="num">0.392</td><td class="num">0.377</td><td class="num">0.152</td><td class="num">0.405</td><td class="num muted">—</td><td class="num">0.361</td><td class="num">0.110</td><td class="num">0.373</td><td class="num">0.175</td></tr><tr><th>M15</th><td class="num">0.238</td><td class="num">0.228</td><td class="num">0.124</td><td class="num">0.212</td><td class="num">0.300</td><td class="num">0.457</td><td class="num">0.323</td><td class="num">0.346</td><td class="num">0.265</td><td class="num">0.240</td><td class="num">0.277</td><td class="num">0.231</td><td class="num">0.245</td><td class="num">0.226</td><td class="num">0.407</td><td class="num">0.335</td><td class="num">0.361</td><td class="num muted">—</td><td class="num">0.361</td><td class="num">0.277</td><td class="num">0.392</td></tr><tr><th>M12</th><td class="num">0.234</td><td class="num">0.325</td><td class="num">0.471</td><td class="num">0.331</td><td class="num">0.090</td><td class="num">0.235</td><td class="num">0.421</td><td class="num">0.277</td><td class="num">0.425</td><td class="num">0.292</td><td class="num">0.195</td><td class="num">0.189</td><td class="num">0.325</td><td class="num">0.426</td><td class="num">0.131</td><td class="num">0.344</td><td class="num">0.110</td><td class="num">0.361</td><td class="num muted">—</td><td class="num">0.297</td><td class="num">0.098</td></tr><tr><th>M05</th><td class="num">0.134</td><td class="num">0.239</td><td class="num">0.369</td><td class="num">0.253</td><td class="num">0.324</td><td class="num">0.362</td><td class="num">0.299</td><td class="num">0.277</td><td class="num">0.442</td><td class="num">0.277</td><td class="num">0.368</td><td class="num">0.187</td><td class="num">0.250</td><td class="num">0.475</td><td class="num">0.386</td><td class="num">0.240</td><td class="num">0.373</td><td class="num">0.277</td><td class="num">0.297</td><td class="num muted">—</td><td class="num">0.277</td></tr><tr><th>M07</th><td class="num">0.226</td><td class="num">0.337</td><td class="num">0.466</td><td class="num">0.292</td><td class="num">0.156</td><td class="num">0.172</td><td class="num">0.437</td><td class="num">0.295</td><td class="num">0.506</td><td class="num">0.264</td><td class="num">0.222</td><td class="num">0.173</td><td class="num">0.239</td><td class="num">0.486</td><td class="num">0.207</td><td class="num">0.294</td><td class="num">0.175</td><td class="num">0.392</td><td class="num">0.098</td><td class="num">0.277</td><td class="num muted">—</td></tr></tbody></table></div><p class="meta"><strong>M10</strong> Barkhausen and crackling noise · <strong>M19</strong> Consumer-resource dynamics and enrichment · <strong>M04</strong> Interdependent networks · <strong>M18</strong> Cultural transmission and trickle-down · <strong>M17</strong> Disturbance regime and diversity · <strong>M11b</strong> Return laws of attention · <strong>M11</strong> Dormancy and the seed bank · <strong>M14</strong> Excitation, inhibition, and delay · <strong>M09</strong> Higher-order interactions · <strong>M02</strong> Homeostasis, kindling, and hormesis · <strong>M03</strong> Immune imprinting (original antigenic sin) · <strong>M16</strong> Metapopulation, Allee effect, and rescue · <strong>N5</strong> Fractional-Gaussian long memory (trading time) · <strong>M13</strong> Network signalling and the landscape of fear · <strong>N6</strong> Neutral drift (ecology) · <strong>M01</strong> Regime shifts and hysteresis · <strong>M08</strong> Attention slots and the minority game · <strong>M15</strong> Stigmergy and adaptive transport networks · <strong>M12</strong> Threshold heterogeneity and complex contagion · <strong>M05</strong> Thundering herd and retry storms · <strong>M07</strong> Volunteer&#x27;s dilemma in liquidity provision</p><h2>Verdicts</h2><ul><li><strong>dead knob</strong> M18 — largest regime distance 0.010, seed band 0.114</li><li><strong>dead knob</strong> M11b — largest regime distance 0.056, seed band 0.076</li></ul></main>
-<footer>INTERNAL RESEARCH INSTRUMENT — NOT EVIDENCE · registry 4f800370d845 · signature 2 · code 0.1.0 · 504 runs · generated 2026-12-14 08:20 UTC<br>Not a view of the evidence model. Not a gate artifact. Not a probability.</footer>
+<main>
+<div class="page-head">
+<p class="eyebrow">Pairwise comparison</p>
+<h1>Discrimination matrix</h1>
+<p class="lede">Pairwise distances, seed bands, and verdicts.</p>
+
+</div>
+<div class="note">Family-balanced distance: statistics are rank-normalized across the pooled runs, averaged within family, then averaged across families. The seed band is the 95th percentile of within-regime, between-seed distances. A verdict is a description at the current seed count, not a significance test. <a href="start.html#lineup">How the lineup works →</a> · <a href="start.html#numbers">What the numbers mean →</a></div><div class="matrix-scale"><span class="micro">near</span><span class="matrix-scale__bar" style="background:linear-gradient(90deg, rgba(194, 65, 12, 0.070), rgba(194, 65, 12, 0.800))"></span><span class="micro">far · largest distance 0.606</span></div><div class="table-scroll" tabindex="0" role="region" aria-label="Discrimination matrix; scroll horizontally"><table class="matrix"><thead><tr><th></th><th>M11b</th><th>M07</th><th>M01</th><th>M12</th><th>M08</th><th>M16</th><th>M02</th><th>M17</th><th>N6</th><th>M10</th><th>M14</th><th>M05</th><th>N5</th><th>M03</th><th>M18</th><th>M19</th><th>M11</th><th>M15</th><th>M04</th><th>M13</th><th>M09</th></tr></thead><tbody><tr><th>M11b</th><td class="muted">—</td><td style="background:rgba(194, 65, 12, 0.167);color:#101318">0.172</td><td style="background:rgba(194, 65, 12, 0.241);color:#101318">0.244</td><td style="background:rgba(194, 65, 12, 0.231);color:#101318">0.235</td><td style="background:rgba(194, 65, 12, 0.262);color:#101318">0.263</td><td style="background:rgba(194, 65, 12, 0.335);color:#101318">0.322</td><td style="background:rgba(194, 65, 12, 0.280);color:#101318">0.278</td><td style="background:rgba(194, 65, 12, 0.283);color:#101318">0.281</td><td style="background:rgba(194, 65, 12, 0.321);color:#101318">0.311</td><td style="background:rgba(194, 65, 12, 0.308);color:#101318">0.301</td><td style="background:rgba(194, 65, 12, 0.304);color:#101318">0.297</td><td style="background:rgba(194, 65, 12, 0.391);color:#101318">0.362</td><td style="background:rgba(194, 65, 12, 0.272);color:#101318">0.272</td><td style="background:rgba(194, 65, 12, 0.315);color:#101318">0.307</td><td style="background:rgba(194, 65, 12, 0.387);color:#101318">0.359</td><td style="background:rgba(194, 65, 12, 0.373);color:#101318">0.350</td><td style="background:rgba(194, 65, 12, 0.464);color:#101318">0.412</td><td style="background:rgba(194, 65, 12, 0.535);color:#f7f4ee">0.457</td><td style="background:rgba(194, 65, 12, 0.629);color:#f7f4ee">0.513</td><td style="background:rgba(194, 65, 12, 0.800);color:#f7f4ee">0.606</td><td style="background:rgba(194, 65, 12, 0.709);color:#f7f4ee">0.557</td></tr><tr><th>M07</th><td style="background:rgba(194, 65, 12, 0.167);color:#101318">0.172</td><td class="muted">—</td><td style="background:rgba(194, 65, 12, 0.300);color:#101318">0.294</td><td style="background:rgba(194, 65, 12, 0.110);color:#101318">0.098</td><td style="background:rgba(194, 65, 12, 0.170);color:#101318">0.175</td><td style="background:rgba(194, 65, 12, 0.168);color:#101318">0.173</td><td style="background:rgba(194, 65, 12, 0.263);color:#101318">0.264</td><td style="background:rgba(194, 65, 12, 0.153);color:#101318">0.156</td><td style="background:rgba(194, 65, 12, 0.201);color:#101318">0.207</td><td style="background:rgba(194, 65, 12, 0.220);color:#101318">0.226</td><td style="background:rgba(194, 65, 12, 0.301);color:#101318">0.295</td><td style="background:rgba(194, 65, 12, 0.278);color:#101318">0.277</td><td style="background:rgba(194, 65, 12, 0.234);color:#101318">0.239</td><td style="background:rgba(194, 65, 12, 0.216);color:#101318">0.222</td><td style="background:rgba(194, 65, 12, 0.297);color:#101318">0.292</td><td style="background:rgba(194, 65, 12, 0.355);color:#101318">0.337</td><td style="background:rgba(194, 65, 12, 0.503);color:#101318">0.437</td><td style="background:rgba(194, 65, 12, 0.433);color:#101318">0.392</td><td style="background:rgba(194, 65, 12, 0.549);color:#f7f4ee">0.466</td><td style="background:rgba(194, 65, 12, 0.583);color:#f7f4ee">0.486</td><td style="background:rgba(194, 65, 12, 0.617);color:#f7f4ee">0.506</td></tr><tr><th>M01</th><td style="background:rgba(194, 65, 12, 0.241);color:#101318">0.244</td><td style="background:rgba(194, 65, 12, 0.300);color:#101318">0.294</td><td class="muted">—</td><td style="background:rgba(194, 65, 12, 0.365);color:#101318">0.344</td><td style="background:rgba(194, 65, 12, 0.453);color:#101318">0.405</td><td style="background:rgba(194, 65, 12, 0.271);color:#101318">0.271</td><td style="background:rgba(194, 65, 12, 0.190);color:#101318">0.196</td><td style="background:rgba(194, 65, 12, 0.359);color:#101318">0.339</td><td style="background:rgba(194, 65, 12, 0.540);color:#f7f4ee">0.460</td><td style="background:rgba(194, 65, 12, 0.187);color:#101318">0.193</td><td style="background:rgba(194, 65, 12, 0.189);color:#101318">0.195</td><td style="background:rgba(194, 65, 12, 0.235);color:#101318">0.240</td><td style="background:rgba(194, 65, 12, 0.300);color:#101318">0.294</td><td style="background:rgba(194, 65, 12, 0.402);color:#101318">0.370</td><td style="background:rgba(194, 65, 12, 0.293);color:#101318">0.289</td><td style="background:rgba(194, 65, 12, 0.210);color:#101318">0.216</td><td style="background:rgba(194, 65, 12, 0.281);color:#101318">0.279</td><td style="background:rgba(194, 65, 12, 0.352);color:#101318">0.335</td><td style="background:rgba(194, 65, 12, 0.425);color:#101318">0.386</td><td style="background:rgba(194, 65, 12, 0.753);color:#f7f4ee">0.581</td><td style="background:rgba(194, 65, 12, 0.697);color:#f7f4ee">0.551</td></tr><tr><th>M12</th><td style="background:rgba(194, 65, 12, 0.231);color:#101318">0.235</td><td style="background:rgba(194, 65, 12, 0.110);color:#101318">0.098</td><td style="background:rgba(194, 65, 12, 0.365);color:#101318">0.344</td><td class="muted">—</td><td style="background:rgba(194, 65, 12, 0.118);color:#101318">0.110</td><td style="background:rgba(194, 65, 12, 0.183);color:#101318">0.189</td><td style="background:rgba(194, 65, 12, 0.297);color:#101318">0.292</td><td style="background:rgba(194, 65, 12, 0.104);color:#101318">0.090</td><td style="background:rgba(194, 65, 12, 0.133);color:#101318">0.131</td><td style="background:rgba(194, 65, 12, 0.229);color:#101318">0.234</td><td style="background:rgba(194, 65, 12, 0.279);color:#101318">0.277</td><td style="background:rgba(194, 65, 12, 0.304);color:#101318">0.297</td><td style="background:rgba(194, 65, 12, 0.339);color:#101318">0.325</td><td style="background:rgba(194, 65, 12, 0.189);color:#101318">0.195</td><td style="background:rgba(194, 65, 12, 0.347);color:#101318">0.331</td><td style="background:rgba(194, 65, 12, 0.339);color:#101318">0.325</td><td style="background:rgba(194, 65, 12, 0.478);color:#101318">0.421</td><td style="background:rgba(194, 65, 12, 0.389);color:#101318">0.361</td><td style="background:rgba(194, 65, 12, 0.558);color:#f7f4ee">0.471</td><td style="background:rgba(194, 65, 12, 0.486);color:#101318">0.426</td><td style="background:rgba(194, 65, 12, 0.484);color:#101318">0.425</td></tr><tr><th>M08</th><td style="background:rgba(194, 65, 12, 0.262);color:#101318">0.263</td><td style="background:rgba(194, 65, 12, 0.170);color:#101318">0.175</td><td style="background:rgba(194, 65, 12, 0.453);color:#101318">0.405</td><td style="background:rgba(194, 65, 12, 0.118);color:#101318">0.110</td><td class="muted">—</td><td style="background:rgba(194, 65, 12, 0.209);color:#101318">0.215</td><td style="background:rgba(194, 65, 12, 0.373);color:#101318">0.350</td><td style="background:rgba(194, 65, 12, 0.132);color:#101318">0.130</td><td style="background:rgba(194, 65, 12, 0.150);color:#101318">0.152</td><td style="background:rgba(194, 65, 12, 0.364);color:#101318">0.343</td><td style="background:rgba(194, 65, 12, 0.353);color:#101318">0.335</td><td style="background:rgba(194, 65, 12, 0.406);color:#101318">0.373</td><td style="background:rgba(194, 65, 12, 0.434);color:#101318">0.392</td><td style="background:rgba(194, 65, 12, 0.208);color:#101318">0.214</td><td style="background:rgba(194, 65, 12, 0.430);color:#101318">0.389</td><td style="background:rgba(194, 65, 12, 0.466);color:#101318">0.414</td><td style="background:rgba(194, 65, 12, 0.617);color:#f7f4ee">0.506</td><td style="background:rgba(194, 65, 12, 0.389);color:#101318">0.361</td><td style="background:rgba(194, 65, 12, 0.531);color:#f7f4ee">0.455</td><td style="background:rgba(194, 65, 12, 0.412);color:#101318">0.377</td><td style="background:rgba(194, 65, 12, 0.558);color:#f7f4ee">0.471</td></tr><tr><th>M16</th><td style="background:rgba(194, 65, 12, 0.335);color:#101318">0.322</td><td style="background:rgba(194, 65, 12, 0.168);color:#101318">0.173</td><td style="background:rgba(194, 65, 12, 0.271);color:#101318">0.271</td><td style="background:rgba(194, 65, 12, 0.183);color:#101318">0.189</td><td style="background:rgba(194, 65, 12, 0.209);color:#101318">0.215</td><td class="muted">—</td><td style="background:rgba(194, 65, 12, 0.221);color:#101318">0.226</td><td style="background:rgba(194, 65, 12, 0.161);color:#101318">0.165</td><td style="background:rgba(194, 65, 12, 0.273);color:#101318">0.272</td><td style="background:rgba(194, 65, 12, 0.208);color:#101318">0.214</td><td style="background:rgba(194, 65, 12, 0.298);color:#101318">0.293</td><td style="background:rgba(194, 65, 12, 0.181);color:#101318">0.187</td><td style="background:rgba(194, 65, 12, 0.257);color:#101318">0.258</td><td style="background:rgba(194, 65, 12, 0.212);color:#101318">0.217</td><td style="background:rgba(194, 65, 12, 0.178);color:#101318">0.184</td><td style="background:rgba(194, 65, 12, 0.328);color:#101318">0.316</td><td style="background:rgba(194, 65, 12, 0.501);color:#101318">0.436</td><td style="background:rgba(194, 65, 12, 0.227);color:#101318">0.231</td><td style="background:rgba(194, 65, 12, 0.339);color:#101318">0.324</td><td style="background:rgba(194, 65, 12, 0.452);color:#101318">0.404</td><td style="background:rgba(194, 65, 12, 0.567);color:#f7f4ee">0.476</td></tr><tr><th>M02</th><td style="background:rgba(194, 65, 12, 0.280);color:#101318">0.278</td><td style="background:rgba(194, 65, 12, 0.263);color:#101318">0.264</td><td style="background:rgba(194, 65, 12, 0.190);color:#101318">0.196</td><td style="background:rgba(194, 65, 12, 0.297);color:#101318">0.292</td><td style="background:rgba(194, 65, 12, 0.373);color:#101318">0.350</td><td style="background:rgba(194, 65, 12, 0.221);color:#101318">0.226</td><td class="muted">—</td><td style="background:rgba(194, 65, 12, 0.278);color:#101318">0.276</td><td style="background:rgba(194, 65, 12, 0.409);color:#101318">0.375</td><td style="background:rgba(194, 65, 12, 0.222);color:#101318">0.227</td><td style="background:rgba(194, 65, 12, 0.238);color:#101318">0.242</td><td style="background:rgba(194, 65, 12, 0.279);color:#101318">0.277</td><td style="background:rgba(194, 65, 12, 0.152);color:#101318">0.154</td><td style="background:rgba(194, 65, 12, 0.238);color:#101318">0.242</td><td style="background:rgba(194, 65, 12, 0.163);color:#101318">0.167</td><td style="background:rgba(194, 65, 12, 0.359);color:#101318">0.340</td><td style="background:rgba(194, 65, 12, 0.384);color:#101318">0.358</td><td style="background:rgba(194, 65, 12, 0.236);color:#101318">0.240</td><td style="background:rgba(194, 65, 12, 0.303);color:#101318">0.296</td><td style="background:rgba(194, 65, 12, 0.572);color:#f7f4ee">0.480</td><td style="background:rgba(194, 65, 12, 0.581);color:#f7f4ee">0.485</td></tr><tr><th>M17</th><td style="background:rgba(194, 65, 12, 0.283);color:#101318">0.281</td><td style="background:rgba(194, 65, 12, 0.153);color:#101318">0.156</td><td style="background:rgba(194, 65, 12, 0.359);color:#101318">0.339</td><td style="background:rgba(194, 65, 12, 0.104);color:#101318">0.090</td><td style="background:rgba(194, 65, 12, 0.132);color:#101318">0.130</td><td style="background:rgba(194, 65, 12, 0.161);color:#101318">0.165</td><td style="background:rgba(194, 65, 12, 0.278);color:#101318">0.276</td><td class="muted">—</td><td style="background:rgba(194, 65, 12, 0.162);color:#101318">0.167</td><td style="background:rgba(194, 65, 12, 0.290);color:#101318">0.286</td><td style="background:rgba(194, 65, 12, 0.242);color:#101318">0.246</td><td style="background:rgba(194, 65, 12, 0.339);color:#101318">0.324</td><td style="background:rgba(194, 65, 12, 0.362);color:#101318">0.342</td><td style="background:rgba(194, 65, 12, 0.136);color:#101318">0.135</td><td style="background:rgba(194, 65, 12, 0.300);color:#101318">0.295</td><td style="background:rgba(194, 65, 12, 0.362);color:#101318">0.341</td><td style="background:rgba(194, 65, 12, 0.494);color:#101318">0.432</td><td style="background:rgba(194, 65, 12, 0.307);color:#101318">0.300</td><td style="background:rgba(194, 65, 12, 0.451);color:#101318">0.403</td><td style="background:rgba(194, 65, 12, 0.397);color:#101318">0.367</td><td style="background:rgba(194, 65, 12, 0.446);color:#101318">0.400</td></tr><tr><th>N6</th><td style="background:rgba(194, 65, 12, 0.321);color:#101318">0.311</td><td style="background:rgba(194, 65, 12, 0.201);color:#101318">0.207</td><td style="background:rgba(194, 65, 12, 0.540);color:#f7f4ee">0.460</td><td style="background:rgba(194, 65, 12, 0.133);color:#101318">0.131</td><td style="background:rgba(194, 65, 12, 0.150);color:#101318">0.152</td><td style="background:rgba(194, 65, 12, 0.273);color:#101318">0.272</td><td style="background:rgba(194, 65, 12, 0.409);color:#101318">0.375</td><td style="background:rgba(194, 65, 12, 0.162);color:#101318">0.167</td><td class="muted">—</td><td style="background:rgba(194, 65, 12, 0.366);color:#101318">0.345</td><td style="background:rgba(194, 65, 12, 0.372);color:#101318">0.349</td><td style="background:rgba(194, 65, 12, 0.424);color:#101318">0.386</td><td style="background:rgba(194, 65, 12, 0.466);color:#101318">0.413</td><td style="background:rgba(194, 65, 12, 0.170);color:#101318">0.175</td><td style="background:rgba(194, 65, 12, 0.502);color:#101318">0.436</td><td style="background:rgba(194, 65, 12, 0.520);color:#f7f4ee">0.448</td><td style="background:rgba(194, 65, 12, 0.569);color:#f7f4ee">0.478</td><td style="background:rgba(194, 65, 12, 0.456);color:#101318">0.407</td><td style="background:rgba(194, 65, 12, 0.611);color:#f7f4ee">0.503</td><td style="background:rgba(194, 65, 12, 0.386);color:#101318">0.359</td><td style="background:rgba(194, 65, 12, 0.404);color:#101318">0.372</td></tr><tr><th>M10</th><td style="background:rgba(194, 65, 12, 0.308);color:#101318">0.301</td><td style="background:rgba(194, 65, 12, 0.220);color:#101318">0.226</td><td style="background:rgba(194, 65, 12, 0.187);color:#101318">0.193</td><td style="background:rgba(194, 65, 12, 0.229);color:#101318">0.234</td><td style="background:rgba(194, 65, 12, 0.364);color:#101318">0.343</td><td style="background:rgba(194, 65, 12, 0.208);color:#101318">0.214</td><td style="background:rgba(194, 65, 12, 0.222);color:#101318">0.227</td><td style="background:rgba(194, 65, 12, 0.290);color:#101318">0.286</td><td style="background:rgba(194, 65, 12, 0.366);color:#101318">0.345</td><td class="muted">—</td><td style="background:rgba(194, 65, 12, 0.198);color:#101318">0.204</td><td style="background:rgba(194, 65, 12, 0.135);color:#101318">0.134</td><td style="background:rgba(194, 65, 12, 0.233);color:#101318">0.237</td><td style="background:rgba(194, 65, 12, 0.322);color:#101318">0.312</td><td style="background:rgba(194, 65, 12, 0.242);color:#101318">0.245</td><td style="background:rgba(194, 65, 12, 0.171);color:#101318">0.176</td><td style="background:rgba(194, 65, 12, 0.294);color:#101318">0.290</td><td style="background:rgba(194, 65, 12, 0.234);color:#101318">0.238</td><td style="background:rgba(194, 65, 12, 0.388);color:#101318">0.360</td><td style="background:rgba(194, 65, 12, 0.550);color:#f7f4ee">0.466</td><td style="background:rgba(194, 65, 12, 0.462);color:#101318">0.411</td></tr><tr><th>M14</th><td style="background:rgba(194, 65, 12, 0.304);color:#101318">0.297</td><td style="background:rgba(194, 65, 12, 0.301);color:#101318">0.295</td><td style="background:rgba(194, 65, 12, 0.189);color:#101318">0.195</td><td style="background:rgba(194, 65, 12, 0.279);color:#101318">0.277</td><td style="background:rgba(194, 65, 12, 0.353);color:#101318">0.335</td><td style="background:rgba(194, 65, 12, 0.298);color:#101318">0.293</td><td style="background:rgba(194, 65, 12, 0.238);color:#101318">0.242</td><td style="background:rgba(194, 65, 12, 0.242);color:#101318">0.246</td><td style="background:rgba(194, 65, 12, 0.372);color:#101318">0.349</td><td style="background:rgba(194, 65, 12, 0.198);color:#101318">0.204</td><td class="muted">—</td><td style="background:rgba(194, 65, 12, 0.279);color:#101318">0.277</td><td style="background:rgba(194, 65, 12, 0.310);color:#101318">0.302</td><td style="background:rgba(194, 65, 12, 0.237);color:#101318">0.241</td><td style="background:rgba(194, 65, 12, 0.303);color:#101318">0.297</td><td style="background:rgba(194, 65, 12, 0.205);color:#101318">0.211</td><td style="background:rgba(194, 65, 12, 0.241);color:#101318">0.245</td><td style="background:rgba(194, 65, 12, 0.368);color:#101318">0.346</td><td style="background:rgba(194, 65, 12, 0.435);color:#101318">0.393</td><td style="background:rgba(194, 65, 12, 0.515);color:#f7f4ee">0.445</td><td style="background:rgba(194, 65, 12, 0.471);color:#101318">0.416</td></tr><tr><th>M05</th><td style="background:rgba(194, 65, 12, 0.391);color:#101318">0.362</td><td style="background:rgba(194, 65, 12, 0.278);color:#101318">0.277</td><td style="background:rgba(194, 65, 12, 0.235);color:#101318">0.240</td><td style="background:rgba(194, 65, 12, 0.304);color:#101318">0.297</td><td style="background:rgba(194, 65, 12, 0.406);color:#101318">0.373</td><td style="background:rgba(194, 65, 12, 0.181);color:#101318">0.187</td><td style="background:rgba(194, 65, 12, 0.279);color:#101318">0.277</td><td style="background:rgba(194, 65, 12, 0.339);color:#101318">0.324</td><td style="background:rgba(194, 65, 12, 0.424);color:#101318">0.386</td><td style="background:rgba(194, 65, 12, 0.135);color:#101318">0.134</td><td style="background:rgba(194, 65, 12, 0.279);color:#101318">0.277</td><td class="muted">—</td><td style="background:rgba(194, 65, 12, 0.247);color:#101318">0.250</td><td style="background:rgba(194, 65, 12, 0.398);color:#101318">0.368</td><td style="background:rgba(194, 65, 12, 0.251);color:#101318">0.253</td><td style="background:rgba(194, 65, 12, 0.234);color:#101318">0.239</td><td style="background:rgba(194, 65, 12, 0.305);color:#101318">0.299</td><td style="background:rgba(194, 65, 12, 0.279);color:#101318">0.277</td><td style="background:rgba(194, 65, 12, 0.401);color:#101318">0.369</td><td style="background:rgba(194, 65, 12, 0.564);color:#f7f4ee">0.475</td><td style="background:rgba(194, 65, 12, 0.511);color:#f7f4ee">0.442</td></tr><tr><th>N5</th><td style="background:rgba(194, 65, 12, 0.272);color:#101318">0.272</td><td style="background:rgba(194, 65, 12, 0.234);color:#101318">0.239</td><td style="background:rgba(194, 65, 12, 0.300);color:#101318">0.294</td><td style="background:rgba(194, 65, 12, 0.339);color:#101318">0.325</td><td style="background:rgba(194, 65, 12, 0.434);color:#101318">0.392</td><td style="background:rgba(194, 65, 12, 0.257);color:#101318">0.258</td><td style="background:rgba(194, 65, 12, 0.152);color:#101318">0.154</td><td style="background:rgba(194, 65, 12, 0.362);color:#101318">0.342</td><td style="background:rgba(194, 65, 12, 0.466);color:#101318">0.413</td><td style="background:rgba(194, 65, 12, 0.233);color:#101318">0.237</td><td style="background:rgba(194, 65, 12, 0.310);color:#101318">0.302</td><td style="background:rgba(194, 65, 12, 0.247);color:#101318">0.250</td><td class="muted">—</td><td style="background:rgba(194, 65, 12, 0.349);color:#101318">0.332</td><td style="background:rgba(194, 65, 12, 0.105);color:#101318">0.091</td><td style="background:rgba(194, 65, 12, 0.398);color:#101318">0.367</td><td style="background:rgba(194, 65, 12, 0.433);color:#101318">0.392</td><td style="background:rgba(194, 65, 12, 0.241);color:#101318">0.245</td><td style="background:rgba(194, 65, 12, 0.304);color:#101318">0.297</td><td style="background:rgba(194, 65, 12, 0.568);color:#f7f4ee">0.477</td><td style="background:rgba(194, 65, 12, 0.499);color:#101318">0.434</td></tr><tr><th>M03</th><td style="background:rgba(194, 65, 12, 0.315);color:#101318">0.307</td><td style="background:rgba(194, 65, 12, 0.216);color:#101318">0.222</td><td style="background:rgba(194, 65, 12, 0.402);color:#101318">0.370</td><td style="background:rgba(194, 65, 12, 0.189);color:#101318">0.195</td><td style="background:rgba(194, 65, 12, 0.208);color:#101318">0.214</td><td style="background:rgba(194, 65, 12, 0.212);color:#101318">0.217</td><td style="background:rgba(194, 65, 12, 0.238);color:#101318">0.242</td><td style="background:rgba(194, 65, 12, 0.136);color:#101318">0.135</td><td style="background:rgba(194, 65, 12, 0.170);color:#101318">0.175</td><td style="background:rgba(194, 65, 12, 0.322);color:#101318">0.312</td><td style="background:rgba(194, 65, 12, 0.237);color:#101318">0.241</td><td style="background:rgba(194, 65, 12, 0.398);color:#101318">0.368</td><td style="background:rgba(194, 65, 12, 0.349);color:#101318">0.332</td><td class="muted">—</td><td style="background:rgba(194, 65, 12, 0.299);color:#101318">0.294</td><td style="background:rgba(194, 65, 12, 0.406);color:#101318">0.373</td><td style="background:rgba(194, 65, 12, 0.522);color:#f7f4ee">0.449</td><td style="background:rgba(194, 65, 12, 0.279);color:#101318">0.277</td><td style="background:rgba(194, 65, 12, 0.374);color:#101318">0.350</td><td style="background:rgba(194, 65, 12, 0.401);color:#101318">0.369</td><td style="background:rgba(194, 65, 12, 0.438);color:#101318">0.395</td></tr><tr><th>M18</th><td style="background:rgba(194, 65, 12, 0.387);color:#101318">0.359</td><td style="background:rgba(194, 65, 12, 0.297);color:#101318">0.292</td><td style="background:rgba(194, 65, 12, 0.293);color:#101318">0.289</td><td style="background:rgba(194, 65, 12, 0.347);color:#101318">0.331</td><td style="background:rgba(194, 65, 12, 0.430);color:#101318">0.389</td><td style="background:rgba(194, 65, 12, 0.178);color:#101318">0.184</td><td style="background:rgba(194, 65, 12, 0.163);color:#101318">0.167</td><td style="background:rgba(194, 65, 12, 0.300);color:#101318">0.295</td><td style="background:rgba(194, 65, 12, 0.502);color:#101318">0.436</td><td style="background:rgba(194, 65, 12, 0.242);color:#101318">0.245</td><td style="background:rgba(194, 65, 12, 0.303);color:#101318">0.297</td><td style="background:rgba(194, 65, 12, 0.251);color:#101318">0.253</td><td style="background:rgba(194, 65, 12, 0.105);color:#101318">0.091</td><td style="background:rgba(194, 65, 12, 0.299);color:#101318">0.294</td><td class="muted">—</td><td style="background:rgba(194, 65, 12, 0.367);color:#101318">0.345</td><td style="background:rgba(194, 65, 12, 0.452);color:#101318">0.404</td><td style="background:rgba(194, 65, 12, 0.206);color:#101318">0.212</td><td style="background:rgba(194, 65, 12, 0.243);color:#101318">0.247</td><td style="background:rgba(194, 65, 12, 0.500);color:#101318">0.435</td><td style="background:rgba(194, 65, 12, 0.479);color:#101318">0.422</td></tr><tr><th>M19</th><td style="background:rgba(194, 65, 12, 0.373);color:#101318">0.350</td><td style="background:rgba(194, 65, 12, 0.355);color:#101318">0.337</td><td style="background:rgba(194, 65, 12, 0.210);color:#101318">0.216</td><td style="background:rgba(194, 65, 12, 0.339);color:#101318">0.325</td><td style="background:rgba(194, 65, 12, 0.466);color:#101318">0.414</td><td style="background:rgba(194, 65, 12, 0.328);color:#101318">0.316</td><td style="background:rgba(194, 65, 12, 0.359);color:#101318">0.340</td><td style="background:rgba(194, 65, 12, 0.362);color:#101318">0.341</td><td style="background:rgba(194, 65, 12, 0.520);color:#f7f4ee">0.448</td><td style="background:rgba(194, 65, 12, 0.171);color:#101318">0.176</td><td style="background:rgba(194, 65, 12, 0.205);color:#101318">0.211</td><td style="background:rgba(194, 65, 12, 0.234);color:#101318">0.239</td><td style="background:rgba(194, 65, 12, 0.398);color:#101318">0.367</td><td style="background:rgba(194, 65, 12, 0.406);color:#101318">0.373</td><td style="background:rgba(194, 65, 12, 0.367);color:#101318">0.345</td><td class="muted">—</td><td style="background:rgba(194, 65, 12, 0.161);color:#101318">0.165</td><td style="background:rgba(194, 65, 12, 0.223);color:#101318">0.228</td><td style="background:rgba(194, 65, 12, 0.420);color:#101318">0.383</td><td style="background:rgba(194, 65, 12, 0.599);color:#f7f4ee">0.495</td><td style="background:rgba(194, 65, 12, 0.389);color:#101318">0.361</td></tr><tr><th>M11</th><td style="background:rgba(194, 65, 12, 0.464);color:#101318">0.412</td><td style="background:rgba(194, 65, 12, 0.503);color:#101318">0.437</td><td style="background:rgba(194, 65, 12, 0.281);color:#101318">0.279</td><td style="background:rgba(194, 65, 12, 0.478);color:#101318">0.421</td><td style="background:rgba(194, 65, 12, 0.617);color:#f7f4ee">0.506</td><td style="background:rgba(194, 65, 12, 0.501);color:#101318">0.436</td><td style="background:rgba(194, 65, 12, 0.384);color:#101318">0.358</td><td style="background:rgba(194, 65, 12, 0.494);color:#101318">0.432</td><td style="background:rgba(194, 65, 12, 0.569);color:#f7f4ee">0.478</td><td style="background:rgba(194, 65, 12, 0.294);color:#101318">0.290</td><td style="background:rgba(194, 65, 12, 0.241);color:#101318">0.245</td><td style="background:rgba(194, 65, 12, 0.305);color:#101318">0.299</td><td style="background:rgba(194, 65, 12, 0.433);color:#101318">0.392</td><td style="background:rgba(194, 65, 12, 0.522);color:#f7f4ee">0.449</td><td style="background:rgba(194, 65, 12, 0.452);color:#101318">0.404</td><td style="background:rgba(194, 65, 12, 0.161);color:#101318">0.165</td><td class="muted">—</td><td style="background:rgba(194, 65, 12, 0.337);color:#101318">0.323</td><td style="background:rgba(194, 65, 12, 0.502);color:#101318">0.437</td><td style="background:rgba(194, 65, 12, 0.486);color:#101318">0.427</td><td style="background:rgba(194, 65, 12, 0.282);color:#101318">0.280</td></tr><tr><th>M15</th><td style="background:rgba(194, 65, 12, 0.535);color:#f7f4ee">0.457</td><td style="background:rgba(194, 65, 12, 0.433);color:#101318">0.392</td><td style="background:rgba(194, 65, 12, 0.352);color:#101318">0.335</td><td style="background:rgba(194, 65, 12, 0.389);color:#101318">0.361</td><td style="background:rgba(194, 65, 12, 0.389);color:#101318">0.361</td><td style="background:rgba(194, 65, 12, 0.227);color:#101318">0.231</td><td style="background:rgba(194, 65, 12, 0.236);color:#101318">0.240</td><td style="background:rgba(194, 65, 12, 0.307);color:#101318">0.300</td><td style="background:rgba(194, 65, 12, 0.456);color:#101318">0.407</td><td style="background:rgba(194, 65, 12, 0.234);color:#101318">0.238</td><td style="background:rgba(194, 65, 12, 0.368);color:#101318">0.346</td><td style="background:rgba(194, 65, 12, 0.279);color:#101318">0.277</td><td style="background:rgba(194, 65, 12, 0.241);color:#101318">0.245</td><td style="background:rgba(194, 65, 12, 0.279);color:#101318">0.277</td><td style="background:rgba(194, 65, 12, 0.206);color:#101318">0.212</td><td style="background:rgba(194, 65, 12, 0.223);color:#101318">0.228</td><td style="background:rgba(194, 65, 12, 0.337);color:#101318">0.323</td><td class="muted">—</td><td style="background:rgba(194, 65, 12, 0.128);color:#101318">0.124</td><td style="background:rgba(194, 65, 12, 0.220);color:#101318">0.226</td><td style="background:rgba(194, 65, 12, 0.265);color:#101318">0.265</td></tr><tr><th>M04</th><td style="background:rgba(194, 65, 12, 0.629);color:#f7f4ee">0.513</td><td style="background:rgba(194, 65, 12, 0.549);color:#f7f4ee">0.466</td><td style="background:rgba(194, 65, 12, 0.425);color:#101318">0.386</td><td style="background:rgba(194, 65, 12, 0.558);color:#f7f4ee">0.471</td><td style="background:rgba(194, 65, 12, 0.531);color:#f7f4ee">0.455</td><td style="background:rgba(194, 65, 12, 0.339);color:#101318">0.324</td><td style="background:rgba(194, 65, 12, 0.303);color:#101318">0.296</td><td style="background:rgba(194, 65, 12, 0.451);color:#101318">0.403</td><td style="background:rgba(194, 65, 12, 0.611);color:#f7f4ee">0.503</td><td style="background:rgba(194, 65, 12, 0.388);color:#101318">0.360</td><td style="background:rgba(194, 65, 12, 0.435);color:#101318">0.393</td><td style="background:rgba(194, 65, 12, 0.401);color:#101318">0.369</td><td style="background:rgba(194, 65, 12, 0.304);color:#101318">0.297</td><td style="background:rgba(194, 65, 12, 0.374);color:#101318">0.350</td><td style="background:rgba(194, 65, 12, 0.243);color:#101318">0.247</td><td style="background:rgba(194, 65, 12, 0.420);color:#101318">0.383</td><td style="background:rgba(194, 65, 12, 0.502);color:#101318">0.437</td><td style="background:rgba(194, 65, 12, 0.128);color:#101318">0.124</td><td class="muted">—</td><td style="background:rgba(194, 65, 12, 0.186);color:#101318">0.192</td><td style="background:rgba(194, 65, 12, 0.205);color:#101318">0.211</td></tr><tr><th>M13</th><td style="background:rgba(194, 65, 12, 0.800);color:#f7f4ee">0.606</td><td style="background:rgba(194, 65, 12, 0.583);color:#f7f4ee">0.486</td><td style="background:rgba(194, 65, 12, 0.753);color:#f7f4ee">0.581</td><td style="background:rgba(194, 65, 12, 0.486);color:#101318">0.426</td><td style="background:rgba(194, 65, 12, 0.412);color:#101318">0.377</td><td style="background:rgba(194, 65, 12, 0.452);color:#101318">0.404</td><td style="background:rgba(194, 65, 12, 0.572);color:#f7f4ee">0.480</td><td style="background:rgba(194, 65, 12, 0.397);color:#101318">0.367</td><td style="background:rgba(194, 65, 12, 0.386);color:#101318">0.359</td><td style="background:rgba(194, 65, 12, 0.550);color:#f7f4ee">0.466</td><td style="background:rgba(194, 65, 12, 0.515);color:#f7f4ee">0.445</td><td style="background:rgba(194, 65, 12, 0.564);color:#f7f4ee">0.475</td><td style="background:rgba(194, 65, 12, 0.568);color:#f7f4ee">0.477</td><td style="background:rgba(194, 65, 12, 0.401);color:#101318">0.369</td><td style="background:rgba(194, 65, 12, 0.500);color:#101318">0.435</td><td style="background:rgba(194, 65, 12, 0.599);color:#f7f4ee">0.495</td><td style="background:rgba(194, 65, 12, 0.486);color:#101318">0.427</td><td style="background:rgba(194, 65, 12, 0.220);color:#101318">0.226</td><td style="background:rgba(194, 65, 12, 0.186);color:#101318">0.192</td><td class="muted">—</td><td style="background:rgba(194, 65, 12, 0.089);color:#101318">0.063</td></tr><tr><th>M09</th><td style="background:rgba(194, 65, 12, 0.709);color:#f7f4ee">0.557</td><td style="background:rgba(194, 65, 12, 0.617);color:#f7f4ee">0.506</td><td style="background:rgba(194, 65, 12, 0.697);color:#f7f4ee">0.551</td><td style="background:rgba(194, 65, 12, 0.484);color:#101318">0.425</td><td style="background:rgba(194, 65, 12, 0.558);color:#f7f4ee">0.471</td><td style="background:rgba(194, 65, 12, 0.567);color:#f7f4ee">0.476</td><td style="background:rgba(194, 65, 12, 0.581);color:#f7f4ee">0.485</td><td style="background:rgba(194, 65, 12, 0.446);color:#101318">0.400</td><td style="background:rgba(194, 65, 12, 0.404);color:#101318">0.372</td><td style="background:rgba(194, 65, 12, 0.462);color:#101318">0.411</td><td style="background:rgba(194, 65, 12, 0.471);color:#101318">0.416</td><td style="background:rgba(194, 65, 12, 0.511);color:#f7f4ee">0.442</td><td style="background:rgba(194, 65, 12, 0.499);color:#101318">0.434</td><td style="background:rgba(194, 65, 12, 0.438);color:#101318">0.395</td><td style="background:rgba(194, 65, 12, 0.479);color:#101318">0.422</td><td style="background:rgba(194, 65, 12, 0.389);color:#101318">0.361</td><td style="background:rgba(194, 65, 12, 0.282);color:#101318">0.280</td><td style="background:rgba(194, 65, 12, 0.265);color:#101318">0.265</td><td style="background:rgba(194, 65, 12, 0.205);color:#101318">0.211</td><td style="background:rgba(194, 65, 12, 0.089);color:#101318">0.063</td><td class="muted">—</td></tr></tbody></table></div><p class="meta">Rows and columns are ordered along the first axis of the same distances, so a block of pale cells is a group of mechanisms with similar fingerprints. The order is a display choice; no value is changed.</p><dl class="matrix-legend"><div><dt>M10</dt><dd>Barkhausen and crackling noise</dd></div><div><dt>M19</dt><dd>Consumer-resource dynamics and enrichment</dd></div><div><dt>M04</dt><dd>Interdependent networks</dd></div><div><dt>M18</dt><dd>Cultural transmission and trickle-down</dd></div><div><dt>M17</dt><dd>Disturbance regime and diversity</dd></div><div><dt>M11b</dt><dd>Return laws of attention</dd></div><div><dt>M11</dt><dd>Dormancy and the seed bank</dd></div><div><dt>M14</dt><dd>Excitation, inhibition, and delay</dd></div><div><dt>M09</dt><dd>Higher-order interactions</dd></div><div><dt>M02</dt><dd>Homeostasis, kindling, and hormesis</dd></div><div><dt>M03</dt><dd>Immune imprinting (original antigenic sin)</dd></div><div><dt>M16</dt><dd>Metapopulation, Allee effect, and rescue</dd></div><div><dt>N5</dt><dd>Fractional-Gaussian long memory (trading time)</dd></div><div><dt>M13</dt><dd>Network signalling and the landscape of fear</dd></div><div><dt>N6</dt><dd>Neutral drift (ecology)</dd></div><div><dt>M01</dt><dd>Regime shifts and hysteresis</dd></div><div><dt>M08</dt><dd>Attention slots and the minority game</dd></div><div><dt>M15</dt><dd>Stigmergy and adaptive transport networks</dd></div><div><dt>M12</dt><dd>Threshold heterogeneity and complex contagion</dd></div><div><dt>M05</dt><dd>Thundering herd and retry storms</dd></div><div><dt>M07</dt><dd>Volunteer&#x27;s dilemma in liquidity provision</dd></div></dl><h2>Verdicts</h2><ul><li><strong>dead knob</strong> M18 — largest regime distance 0.010, seed band 0.114</li><li><strong>dead knob</strong> M11b — largest regime distance 0.056, seed band 0.076</li></ul>
+</main>
+<footer>INTERNAL RESEARCH INSTRUMENT — NOT EVIDENCE · registry 4f800370d845 · signature 2 · code 0.1.0 · 504 runs · generated 2026-12-16 01:32 UTC<br>Not a view of the evidence model. Not a gate artifact. Not a probability.</footer>
 </body></html>
