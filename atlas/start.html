@@ -330,7 +330,7 @@ td.masked { color: var(--muted-soft); }
 .family-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 0 46px; align-items: start; margin: 0; }
 
-.start-actions { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+.start-actions { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 12px; margin: 14px 0; }
 .start-actions .card p { font-size: 13px; }
 
@@ -381,6 +381,55 @@ td.masked { color: var(--muted-soft); }
 .suspect .mech-rank { font: 500 10.5px/1.4 var(--mono); color: var(--muted-soft); }
 .suspect a { font: 600 14px/1.45 var(--sans); color: var(--ink); }
 .suspect a:hover { color: var(--signal); }
+
+/* Sandbox ---------------------------------------------------------------- */
+
+.knob-bar { display: flex; flex-wrap: wrap; gap: 14px 28px; align-items: flex-end;
+  margin: 22px 0 16px; padding: 14px 0; border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line); }
+.knob-field { display: flex; flex-direction: column; gap: 7px; max-width: 100%; }
+.knob-field select { font: 600 13px var(--sans); padding: 9px 12px; border: 1px solid var(--line-strong);
+  border-radius: 2px; background: var(--paper-card); color: var(--ink); min-width: 230px; }
+.segmented { display: inline-flex; gap: 2px; padding: 3px; border: 1px solid var(--line);
+  border-radius: 999px; background: var(--paper-deep); }
+.segmented button { border: 0; background: transparent; color: var(--muted); border-radius: 999px;
+  padding: 7px 12px; font: 600 10px/1 var(--mono); letter-spacing: .03em; cursor: pointer; }
+.segmented button:hover { color: var(--ink); }
+.segmented button.is-active { background: var(--ink); color: var(--paper); }
+.knob-control { margin: 8px 0 6px; }
+.knob-head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; }
+.knob-value { font: 500 clamp(20px, 2vw, 28px)/1 var(--mono); letter-spacing: -.02em;
+  color: var(--ink); font-variant-numeric: tabular-nums; }
+.knob-control input[type=range] { width: 100%; margin: 14px 0 4px; accent-color: var(--signal); }
+.knob-scale { display: flex; justify-content: space-between; }
+.knob-regimes { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+.knob-regimes button { font: 600 10px/1.2 var(--mono); letter-spacing: .08em; text-transform: uppercase;
+  padding: 7px 10px; border: 1px solid var(--line-strong); border-radius: 999px;
+  background: var(--paper-card); color: var(--muted); cursor: pointer; }
+.knob-regimes button:hover { border-color: var(--signal); color: var(--signal); }
+.knob-regimes button.is-active { border-color: var(--ink); color: var(--ink);
+  background: var(--paper-deep); }
+.knob-traces { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px;
+  margin: 22px 0 18px; }
+.knob-traces .trace { margin: 0; }
+.knob-traces canvas { width: 100%; height: auto; border: 1px solid var(--line); border-radius: 2px;
+  background: var(--paper-card); display: block; }
+.knob-all { margin: 16px 0 8px; }
+
+.sb-form { display: flex; flex-wrap: wrap; gap: 14px 22px; align-items: flex-end;
+  margin: 22px 0 16px; padding: 14px 0; border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line); }
+.sb-form label { display: flex; flex-direction: column; gap: 7px; max-width: 100%; }
+.sb-form select, .knob-field select { max-width: 100%; }
+.sb-form input[type=number], .sb-form select { font: 600 13px var(--sans); padding: 9px 11px;
+  border: 1px solid var(--line-strong); border-radius: 2px; background: var(--paper-card);
+  color: var(--ink); }
+.sb-form input[type=number] { width: 86px; }
+.sb-run { font: 600 10.5px/1 var(--mono); letter-spacing: .1em; text-transform: uppercase;
+  padding: 11px 16px; border: 1px solid var(--ink); border-radius: 999px; background: var(--ink);
+  color: var(--paper); cursor: pointer; }
+.sb-run:hover { background: var(--signal); border-color: var(--signal); }
+.sb-run:disabled { opacity: .55; cursor: wait; }
 
 /* View layer --------------------------------------------------------------- */
 
@@ -456,7 +505,8 @@ footer { color: var(--muted); font: 400 11px/1.7 var(--mono); padding: 34px var(
   .mech-spark { grid-column: 3; grid-row: 1; }
 }
 @media (max-width: 900px) {
-  .regime-grid, .film-grid, .gloss-groups { grid-template-columns: 1fr; }
+  .regime-grid, .film-grid, .gloss-groups, .knob-traces { grid-template-columns: 1fr; }
+  .start-actions { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .suspect-grid { grid-template-columns: 1fr; }
   .how-steps { grid-template-columns: 1fr 1fr; gap: 20px 0; }
   .how-step, .how-step + .how-step { padding: 0; border-left: 0; }
@@ -466,7 +516,9 @@ footer { color: var(--muted); font: 400 11px/1.7 var(--mono); padding: 34px var(
   .status-chip { margin-left: 0; }
 }
 @media (max-width: 560px) {
-  .family-list, .gloss-groups, .how-steps, .suspect-grid { grid-template-columns: 1fr; }
+  .family-list, .gloss-groups, .how-steps, .suspect-grid, .start-actions { grid-template-columns: 1fr; }
+  .sb-form label, .knob-field { width: 100%; }
+  .sb-form select, .knob-field select { width: 100%; min-width: 0; }
   .how-steps { gap: 20px; }
   .how-step:nth-child(even) { padding-left: 0; border-left: 0; }
   .mech-row { grid-template-columns: 26px minmax(0, 1fr); gap: 12px; }
@@ -478,7 +530,7 @@ footer { color: var(--muted); font: 400 11px/1.7 var(--mono); padding: 34px var(
 <svg width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute"><linearGradient id="fill-signal" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c2410c" stop-opacity="0.24"/><stop offset="1" stop-color="#c2410c" stop-opacity="0"/></linearGradient><linearGradient id="fill-ink" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#252a33" stop-opacity="0.14"/><stop offset="1" stop-color="#252a33" stop-opacity="0"/></linearGradient><linearGradient id="fill-blue" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2f6bff" stop-opacity="0.20"/><stop offset="1" stop-color="#2f6bff" stop-opacity="0"/></linearGradient></svg>
 <header class="site-head" id="top">
 <a class="wordmark" href="index.html">RALN<span>.</span></a>
-<nav class="site-nav" aria-label="Atlas sections"><a href="start.html" aria-current="page">start here</a><a href="glossary.html">glossary</a><a href="index.html">mechanism lab</a><a href="matrix.html">matrix</a><a href="film.html">films</a><a href="views.html">views</a><a href="alife.html">ecosystem</a><a href="alife-ab.html">A/B ensemble</a></nav>
+<nav class="site-nav" aria-label="Atlas sections"><a href="start.html" aria-current="page">start here</a><a href="glossary.html">glossary</a><a href="index.html">mechanism lab</a><a href="matrix.html">matrix</a><a href="film.html">films</a><a href="views.html">views</a><a href="sandbox.html">sandbox</a><a href="alife.html">ecosystem</a><a href="alife-ab.html">A/B ensemble</a></nav>
 <span class="status-chip">INTERNAL RESEARCH INSTRUMENT — NOT EVIDENCE</span>
 </header>
 <main>
@@ -586,6 +638,8 @@ band that shows how wide one seed's path really is.</p>
 foragers evolve against patches.</p><p><a class="textlink" href="alife.html">open ecosystem →</a></p></article>
 <article class="card"><h3>Two algorithms, one shock</h3><p>The paired A/B ensemble across
 16 seeds, with median traces and bands.</p><p><a class="textlink" href="alife-ab.html">open A/B ensemble →</a></p></article>
+<article class="card"><h3>Turn the knob</h3><p>Take one mechanism, drag its control knob, and
+watch the traces and fingerprint move.</p><p><a class="textlink" href="sandbox.html">open sandbox →</a></p></article>
 </div>
 <p class="meta">The live A/B instrument is at
 <a href="../index.html#live">../index.html#live</a> after
@@ -603,5 +657,5 @@ artifact or a committee result.</div>
 </section>
 
 </main>
-<footer>INTERNAL RESEARCH INSTRUMENT — NOT EVIDENCE · registry 4f800370d845 · signature 2 · code 0.1.0 · 504 runs · generated 2026-12-16 07:02 UTC<br>Not a view of the evidence model. Not a gate artifact. Not a probability.</footer>
+<footer>INTERNAL RESEARCH INSTRUMENT — NOT EVIDENCE · registry 4f800370d845 · signature 2 · code 0.1.0 · 504 runs · generated 2026-12-16 13:01 UTC<br>Not a view of the evidence model. Not a gate artifact. Not a probability.</footer>
 </body></html>
