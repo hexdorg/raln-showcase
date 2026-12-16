@@ -40,7 +40,7 @@
     <p class="lede">The current evidence is synthetic. This page maps the path to field data, the claims the evidence can and cannot support, and the commands that reproduce the decision brief.</p>
     <div class="method-status">
       <span>Fixtures</span>
-      <span>Gate F pending</span>
+      <span>falsification gate pending</span>
       <span>Not decision-ready</span>
     </div>
   </section>
@@ -49,7 +49,7 @@
     <div class="method-kicker"><span>01</span> Data readiness</div>
     <h2>From fixtures to field data.</h2>
     <p class="method-verdict">Not decision-ready for a capital action. The first real milestone is a <b>signed book</b> plus two or three observed episodes, not a larger dataset.</p>
-    <p class="method-note">Readiness is a status, not a probability. The current outputs are Tier B inputs: they can support a hedge discussion, a crowding limit, or a scenario-library entry. They cannot support a capital decision until Gate F passes and the book is signed.</p>
+    <p class="method-note">Readiness is a status, not a probability. The current outputs are Tier B inputs: they can support a hedge discussion, a crowding limit, or a scenario-library entry. They cannot support a capital decision until falsification-gate passes and the book is signed.</p>
 
     <div class="table-wrap">
       <table class="readiness-table">
@@ -123,27 +123,27 @@
     <h2>The smallest real-data slice, then three gates.</h2>
     <div class="slice-box">
       <p class="micro">Minimum viable real-data slice</p>
-      <p>Two years of daily prices and liquidity for four nodes, attention proxies over the same window, a signed book, and three to five observed episodes. That is the smallest dataset that could attempt Gate F. It is not a Tier C dataset, and it does not include intraday order flow.</p>
+      <p>Two years of daily prices and liquidity for four nodes, attention proxies over the same window, a signed book, and three to five observed episodes. That is the smallest dataset that could attempt the falsification gate. It is not a Tier C dataset, and it does not include intraday order flow.</p>
       <p class="method-note">If the slice cannot be assembled, the model stays a research instrument. That is a valid outcome, not a failure of the data project.</p>
     </div>
     <div class="stage-grid">
       <article class="stage-card">
         <p class="micro">Stage 0 · now</p>
         <h3>Fixtures and synthetic runs</h3>
-        <p>Deterministic kernel, lab, observatory, and fixture book. Gate F is pending; delivery is refused.</p>
+        <p>Deterministic kernel, lab, observatory, and fixture book. The falsification gate is pending; delivery is refused.</p>
         <p class="stage-gate">Exit: a signed book and a data contract.</p>
       </article>
       <article class="stage-card">
         <p class="micro">Stage 1 · public proxies</p>
         <h3>Pageviews, prices, ETF holdings</h3>
-        <p>Paper book, public attention proxies, daily prices and spreads. Run Gate F on two or three observed episodes. Expect data-quality failures; document them.</p>
+        <p>Paper book, public attention proxies, daily prices and spreads. run the falsification gate on two or three observed episodes. Expect data-quality failures; document them.</p>
         <p class="stage-gate">Kill if the proxies add no incremental information over price and volume.</p>
       </article>
       <article class="stage-card">
         <p class="micro">Stage 2 · vendor data</p>
         <h3>Consolidated tape, retail flow proxy, 13F</h3>
-        <p>Signed book, vendor contracts, re-calibration, and a pre-registered Gate F. This is the first stage that can support a Tier B decision.</p>
-        <p class="stage-gate">Kill if Gate F fails on three observed episodes.</p>
+        <p>Signed book, vendor contracts, re-calibration, and a pre-registered falsification gate. This is the first stage that can support a Tier B decision.</p>
+        <p class="stage-gate">Kill if the falsification gate fails on three observed episodes.</p>
       </article>
       <article class="stage-card">
         <p class="micro">Stage 3 · proprietary</p>
@@ -173,7 +173,7 @@
         <thead>
           <tr><th>Claim</th><th>Evidence</th><th>Tier</th><th>Status</th><th>Falsifier</th></tr>
         </thead>
-        <tbody><tr><th>Attention rotates before flow</th><td>Lab + observatory</td><td>B</td><td><span class="claim claim--partial">Partial</span></td><td>Attention and flow move together in observed episodes</td></tr><tr><th>The book breaches on exit cost at low liquidity</th><td>p7 replay</td><td>B</td><td><span class="claim claim--illustrative">Illustrative</span></td><td>A signed book passes the exit-cost test at the same liquidity</td></tr><tr><th>Threshold concentration raises yield but slows recovery</th><td>A/B ensemble</td><td>—</td><td><span class="claim claim--descriptive">Descriptive</span></td><td>The effect disappears across seeds or scenarios</td></tr><tr><th>Two mechanisms are dead knobs</th><td>Lab + 8 seeds</td><td>—</td><td><span class="claim claim--descriptive">Descriptive</span></td><td>More seeds or a different signature separates them</td></tr><tr><th>The model is calibrated</th><td>None</td><td>C</td><td><span class="claim claim--not">Not tested</span></td><td>Gate F pass and identification</td></tr><tr><th>The book is safe</th><td>None</td><td>C</td><td><span class="claim claim--not">Not claimed</span></td><td>A signed book passes every limit</td></tr></tbody>
+        <tbody><tr><th>Attention rotates before flow</th><td>Lab + observatory</td><td>B</td><td><span class="claim claim--partial">Partial</span></td><td>Attention and flow move together in observed episodes</td></tr><tr><th>The book breaches on exit cost at low liquidity</th><td>p7 replay</td><td>B</td><td><span class="claim claim--illustrative">Illustrative</span></td><td>A signed book passes the exit-cost test at the same liquidity</td></tr><tr><th>Threshold concentration raises yield but slows recovery</th><td>A/B ensemble</td><td>—</td><td><span class="claim claim--descriptive">Descriptive</span></td><td>The effect disappears across seeds or scenarios</td></tr><tr><th>Two mechanisms are dead knobs</th><td>Lab + 8 seeds</td><td>—</td><td><span class="claim claim--descriptive">Descriptive</span></td><td>More seeds or a different signature separates them</td></tr><tr><th>The model is calibrated</th><td>None</td><td>C</td><td><span class="claim claim--not">Not tested</span></td><td>falsification-gate pass and identification</td></tr><tr><th>The book is safe</th><td>None</td><td>C</td><td><span class="claim claim--not">Not claimed</span></td><td>A signed book passes every limit</td></tr></tbody>
       </table>
     </div>
   </section>
@@ -185,7 +185,7 @@
       <li><b>Name the decision and its tier.</b> A Tier B decision can support a hedge discussion, a crowding limit, or a scenario-library entry. A capital decision is Tier C and is out of scope.</li>
       <li><b>Reproduce the evidence.</b> Rebuild the observatory and the fragility output; do not hand-edit the numbers in the brief.</li>
       <li><b>Fill the decision log.</b> Record the options considered, the chosen option, the dissent, the trigger, and the review date with <code>python -m raln.decision append --file record.json</code>.</li>
-      <li><b>Check the gates.</b> If Gate F is pending, the brief is not for delivery. A draft is still a draft.</li>
+      <li><b>Check the gates.</b> If the falsification gate is pending, the brief is not for delivery. A draft is still a draft.</li>
       <li><b>Get the owner and validator.</b> The model owner owns the decision; the validator owns the evidence. Neither signs for the other.</li>
       <li><b>Set the review.</b> A trigger, a date, and a falsifier. Run <code>python -m raln.decision check</code> to evaluate the triggers and flag overdue reviews.</li>
     </ol>
@@ -222,7 +222,7 @@ make showcase</code></pre>
 <footer class="method-footer">
   <p><b>RALN</b> · Method and data readiness</p>
   <p>Research instrument · fixtures and synthetic runs · not evidence · not investment advice.</p>
-  <p>Built 2026-12-16 from commit b04a992 · registry 4f800370d845 · signature 2.</p>
+  <p>Built 2026-12-16 from commit 9e9981d · registry 4f800370d845 · signature 2.</p>
 </footer>
 </body>
 </html>

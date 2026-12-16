@@ -291,24 +291,96 @@ td.masked { color: var(--muted-soft); }
 .control { font: 400 11px var(--mono); color: var(--muted); margin-left: 10px;
   text-transform: none; letter-spacing: 0; }
 
-.glossary { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px;
-  margin: 14px 0; }
-.gloss { border: 1px solid var(--line); border-radius: 2px; background: var(--paper-card);
-  padding: 14px 16px; }
-.gloss h3 { margin-bottom: 8px; }
-.gloss dl { margin: 0; }
-.gloss dt { font-weight: 600; margin-top: 12px; font-size: 13px; }
-.gloss dt span { color: var(--muted); font-weight: 400; }
-.gloss dd { margin: 3px 0 0; color: var(--ink-soft); font-size: 12.5px; line-height: 1.55; }
-.gloss .high-low { display: block; color: var(--muted); font-style: italic; margin-top: 3px; }
-.gloss .misread { display: block; color: var(--signal); margin-top: 3px; }
+.gloss-jump { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 18px;
+  margin: 24px 0 4px; padding: 12px 0; border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line); }
+.gloss-jump .micro { font-size: 9px; letter-spacing: .12em; margin-left: 8px; }
+.gloss-jump .micro:first-child { margin-left: 0; }
+.gloss-jump a { font: 600 11px/1.4 var(--mono); letter-spacing: .02em; color: var(--ink);
+  border-bottom: 1px solid var(--line-strong); padding-bottom: 2px; }
+.gloss-jump a:hover { color: var(--signal); border-color: var(--signal); }
 
-.start-actions { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px;
-  margin: 14px 0; }
+.gloss-groups { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px 56px; align-items: start; margin-top: 6px; }
+.gloss-group { min-width: 0; }
+.gloss-group > h3 { margin: 0; padding: 12px 0 4px; border-top: 1px solid var(--ink);
+  font: 600 10.5px/1.4 var(--mono); letter-spacing: .14em; text-transform: uppercase;
+  color: var(--ink); }
+.gloss-group dl { margin: 0; }
+.gloss-entry { padding: 14px 0 15px; border-bottom: 1px solid var(--line);
+  scroll-margin-top: 24px; }
+.gloss-entry:last-child { border-bottom: 0; }
+.gloss-entry dt { font: 600 13.5px/1.45 var(--sans); color: var(--ink); }
+.gloss-entry dt span { font: 400 13px var(--sans); color: var(--muted); }
+.gloss-entry dd { margin: 4px 0 0; color: var(--ink-soft); font: 400 13px/1.6 var(--sans); }
+.gloss-entry .high-low { display: block; color: var(--muted); font-style: italic; margin-top: 3px; }
+.gloss-entry .misread { display: block; color: var(--muted); margin-top: 4px; }
+.gloss-entry .misread b { font-weight: 600; color: var(--ink-soft); }
+.gloss-entry:target { background: var(--signal-soft); outline: 6px solid var(--signal-soft); }
+
+.family-block { margin-top: 30px; }
+.family-head { display: flex; align-items: baseline; gap: 12px; padding: 12px 0 4px;
+  border-top: 1px solid var(--ink); }
+.family-head h3 { margin: 0; font: 600 10.5px/1.4 var(--mono); letter-spacing: .14em;
+  text-transform: uppercase; color: var(--ink); }
+.family-head .micro { margin-left: auto; font-size: 9px; }
+.family-head .to-top { font: 600 9.5px/1.4 var(--mono); letter-spacing: .08em;
+  text-transform: uppercase; color: var(--muted); }
+.family-head .to-top:hover { color: var(--signal); }
+.family-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 46px; align-items: start; margin: 0; }
+
+.start-actions { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 12px; margin: 14px 0; }
 .start-actions .card p { font-size: 13px; }
-.start-list { columns: 2; column-gap: 28px; font-size: 13.5px; }
-.start-list li { break-inside: avoid; margin: 0 0 8px; }
-.start-list .mech-rank { display: inline-block; min-width: 42px; }
+
+.toc { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 22px; margin-top: 26px;
+  padding: 14px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.toc a { font: 600 10.5px/1.4 var(--mono); letter-spacing: .1em; text-transform: uppercase;
+  color: var(--muted); }
+.toc a:hover { color: var(--signal); }
+.toc a.toc-ref { margin-left: auto; color: var(--signal); border-bottom: 1px solid currentColor;
+  padding-bottom: 2px; }
+
+.how { margin: 18px 0 8px; border: 1px solid var(--line); background: var(--paper-card);
+  border-radius: 2px; padding: clamp(18px, 2.4vw, 30px); }
+.how-steps { display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.45fr) minmax(0, 1fr) minmax(0, 1fr); gap: 0;
+  list-style: none; margin: 0; padding: 0; }
+.how-step { min-width: 0; margin: 0; padding: 0 20px 0 0; }
+.how-step + .how-step { padding-left: 20px; border-left: 1px solid var(--line); }
+.how-num { display: block; font: 600 10px/1 var(--mono); letter-spacing: .12em;
+  color: var(--signal); margin-bottom: 10px; }
+.how-step h3 { margin: 0 0 6px; font: 600 10px/1.4 var(--mono); letter-spacing: .12em;
+  text-transform: uppercase; color: var(--ink); }
+.how-step p { margin: 0 0 8px; font: 400 12.5px/1.55 var(--sans); color: var(--ink-soft);
+  max-width: none; }
+.how-step p b { color: var(--ink); }
+.how-step .micro { font-size: 9.5px; }
+.how-regimes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px;
+  margin-bottom: 8px; }
+.how-regime { border: 1px solid var(--line); background: var(--paper); padding: 6px;
+  min-width: 0; }
+.how-regime .regime-label { font-size: 8px; letter-spacing: .08em; }
+.how-val { margin: 3px 0 4px; font: 500 12px/1.1 var(--mono); color: var(--ink); }
+.how-spark { display: block; color: var(--signal); }
+.how-spark svg { width: 100%; height: auto; }
+.how-facts { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 10px; margin: 0 0 8px; }
+.how-facts div { border-top: 1px solid var(--line); padding-top: 5px; min-width: 0; }
+.how-facts dt { font: 600 8px/1.3 var(--mono); letter-spacing: .08em; text-transform: uppercase;
+  color: var(--muted); }
+.how-facts dd { margin-top: 3px; font: 500 12px/1.1 var(--mono); color: var(--ink); }
+.how .null-chips { flex-direction: column; align-items: stretch; margin-top: 0; }
+.how .null-chip { flex-wrap: wrap; border-radius: 2px; font-size: 10.5px; padding: 6px 8px; }
+.how figcaption { margin-top: 20px; }
+
+.suspect-grid { list-style: none; padding: 0; margin: 18px 0 0; display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 48px; }
+.suspect { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 8px;
+  align-items: baseline; margin: 0; padding: 9px 0; border-bottom: 1px solid var(--line); }
+.suspect .mech-rank { font: 500 10.5px/1.4 var(--mono); color: var(--muted-soft); }
+.suspect a { font: 600 14px/1.45 var(--sans); color: var(--ink); }
+.suspect a:hover { color: var(--signal); }
 
 /* View layer --------------------------------------------------------------- */
 
@@ -384,38 +456,82 @@ footer { color: var(--muted); font: 400 11px/1.7 var(--mono); padding: 34px var(
   .mech-spark { grid-column: 3; grid-row: 1; }
 }
 @media (max-width: 900px) {
-  .regime-grid, .film-grid { grid-template-columns: 1fr; }
+  .regime-grid, .film-grid, .gloss-groups { grid-template-columns: 1fr; }
+  .suspect-grid { grid-template-columns: 1fr; }
+  .how-steps { grid-template-columns: 1fr 1fr; gap: 20px 0; }
+  .how-step, .how-step + .how-step { padding: 0; border-left: 0; }
+  .how-step:nth-child(even) { padding-left: 20px; border-left: 1px solid var(--line); }
   .table-scroll table { min-width: 900px; }
   .site-nav { gap: 14px; }
   .status-chip { margin-left: 0; }
 }
 @media (max-width: 560px) {
+  .family-list, .gloss-groups, .how-steps, .suspect-grid { grid-template-columns: 1fr; }
+  .how-steps { gap: 20px; }
+  .how-step:nth-child(even) { padding-left: 0; border-left: 0; }
   .mech-row { grid-template-columns: 26px minmax(0, 1fr); gap: 12px; }
   .mech-spark { grid-column: 1 / -1; grid-row: auto; }
-  .start-list { columns: 1; }
 }
 @media (prefers-reduced-motion: reduce) { .mech-row { transition: none; } }
 </style></head>
 <body><div class="showcase-bar" style="background:#f7f4ee;border-bottom:1px solid #d9d1c1"><div style="max-width:1240px;margin:0 auto;padding:12px clamp(20px, 4vw, 48px);display:flex;align-items:center;gap:14px;font:600 10px/1.4 ui-monospace,Menlo,monospace;letter-spacing:.08em;text-transform:uppercase"><a class="showcase-return" href="../index.html" style="color:#101318;text-decoration:none">RALN.</a><span style="color:#5e6570">Research appendix</span><a class="showcase-return" href="../index.html" style="margin-left:auto;color:#c2410c;text-decoration:none">← Showcase</a></div></div>
 <svg width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute"><linearGradient id="fill-signal" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c2410c" stop-opacity="0.24"/><stop offset="1" stop-color="#c2410c" stop-opacity="0"/></linearGradient><linearGradient id="fill-ink" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#252a33" stop-opacity="0.14"/><stop offset="1" stop-color="#252a33" stop-opacity="0"/></linearGradient><linearGradient id="fill-blue" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2f6bff" stop-opacity="0.20"/><stop offset="1" stop-color="#2f6bff" stop-opacity="0"/></linearGradient></svg>
-<header class="site-head">
+<header class="site-head" id="top">
 <a class="wordmark" href="index.html">RALN<span>.</span></a>
-<nav class="site-nav" aria-label="Atlas sections"><a href="start.html" aria-current="page">start here</a><a href="index.html">mechanism lab</a><a href="matrix.html">matrix</a><a href="film.html">films</a><a href="views.html">views</a><a href="alife.html">ecosystem</a><a href="alife-ab.html">A/B ensemble</a></nav>
+<nav class="site-nav" aria-label="Atlas sections"><a href="start.html" aria-current="page">start here</a><a href="glossary.html">glossary</a><a href="index.html">mechanism lab</a><a href="matrix.html">matrix</a><a href="film.html">films</a><a href="views.html">views</a><a href="alife.html">ecosystem</a><a href="alife-ab.html">A/B ensemble</a></nav>
 <span class="status-chip">INTERNAL RESEARCH INSTRUMENT — NOT EVIDENCE</span>
 </header>
 <main>
 <div class="page-head">
 <p class="eyebrow">Orientation</p>
 <h1>Start here</h1>
-<p class="lede">A plain-English guide to the lineup, the terms, and the 21 numbers.</p>
+<p class="lede">A plain-English guide to the lineup, how to read a page, and where the reference lives.</p>
 
 </div>
+
+<nav class="toc" aria-label="On this page">
+<a href="#what">The idea</a>
+<a href="#how">How it works</a>
+<a href="#lineup">The lineup</a>
+<a href="#read">How to read a page</a>
+<a href="#suspects">The suspects</a>
+<a href="#next">Where to go next</a>
+<a class="toc-ref" href="glossary.html">Glossary · terms and the 21 numbers →</a>
+</nav>
 
 <section id="what">
 <h2>What this is</h2>
 <p class="note">A research instrument that compares candidate rules for
 attentional-liquidity shifts. It asks which mechanisms produce distinguishable
 dynamics — not what the market will do. It is display-only and not evidence.</p>
+</section>
+
+<section id="how">
+<h2>How it works</h2>
+
+<figure class="how">
+<ol class="how-steps">
+<li class="how-step"><span class="how-num">01</span>
+<h3>A mechanism</h3>
+<p><b>M01 Regime shifts and hysteresis</b> — A slow control crosses a fold; noise flips the state; exit and re-entry occur at different control values.</p>
+<p class="micro"><a href="regime-shifts.html">open its page →</a></p></li>
+<li class="how-step"><span class="how-num">02</span>
+<h3>Three regimes</h3>
+<div class="how-regimes"><div class="how-regime"><p class="regime-label">quiescent</p><p class="how-val">1.400</p><span class="how-spark trace"><svg viewBox="0 0 140 26" role="img" aria-label="trace"><polygon class="trace-area" points="2,24 2.0,14.9 2.5,17.0 3.1,20.4 3.6,20.6 4.1,20.7 4.7,20.0 5.2,20.3 5.7,20.3 6.3,20.2 6.8,19.9 7.3,20.4 7.9,20.2 8.4,20.4 8.9,20.2 9.5,20.2 10.0,20.5 10.5,20.4 11.1,20.1 11.6,20.6 12.1,20.4 12.7,20.5 13.2,20.3 13.7,20.4 14.3,20.4 14.8,20.4 15.3,20.5 15.9,20.2 16.4,20.1 16.9,20.4 17.5,19.6 18.0,19.8 18.5,20.5 19.1,20.4 19.6,20.1 20.1,20.4 20.7,20.6 21.2,20.3 21.7,19.7 22.3,21.0 22.8,20.4 23.3,20.7 23.9,20.8 24.4,20.0 24.9,20.0 25.5,20.6 26.0,20.2 26.5,20.4 27.1,20.3 27.6,20.8 28.1,20.5 28.7,19.8 29.2,20.4 29.7,20.2 30.3,20.0 30.8,20.4 31.3,20.1 31.9,20.9 32.4,20.0 32.9,20.6 33.5,19.8 34.0,20.6 34.5,20.2 35.1,20.2 35.6,20.6 36.1,19.9 36.7,20.5 37.2,20.4 37.7,20.2 38.3,20.6 38.8,20.5 39.3,20.4 39.9,20.3 40.4,20.8 40.9,20.6 41.5,20.4 42.0,19.9 42.5,21.0 43.1,19.4 43.6,20.4 44.1,19.8 44.7,20.7 45.2,20.3 45.7,20.0 46.3,20.5 46.8,20.4 47.3,20.2 47.9,20.1 48.4,20.2 48.9,20.9 49.5,19.9 50.0,20.3 50.5,20.6 51.1,20.2 51.6,20.6 52.1,18.9 52.7,20.4 53.2,20.1 53.7,19.7 54.3,20.7 54.8,20.6 55.3,20.5 55.9,20.0 56.4,20.3 56.9,20.3 57.5,20.4 58.0,19.8 58.5,18.9 59.1,19.7 59.6,19.3 60.1,19.8 60.7,18.7 61.2,19.4 61.7,17.9 62.3,17.4 62.8,16.9 63.3,16.5 63.9,14.7 64.4,12.8 64.9,11.0 65.5,8.2 66.0,5.6 66.5,4.7 67.1,5.0 67.6,9.6 68.1,13.9 68.7,17.7 69.2,20.0 69.7,19.8 70.3,20.2 70.8,20.4 71.3,20.2 71.9,20.1 72.4,19.6 72.9,20.7 73.5,19.9 74.0,20.5 74.5,20.0 75.1,20.8 75.6,20.9 76.1,20.2 76.7,20.7 77.2,20.5 77.7,20.4 78.3,20.4 78.8,20.3 79.3,20.5 79.9,20.0 80.4,20.5 80.9,20.2 81.5,20.3 82.0,19.9 82.5,20.8 83.1,20.4 83.6,20.4 84.1,19.9 84.7,20.2 85.2,20.3 85.7,19.9 86.3,20.3 86.8,20.3 87.3,20.6 87.9,19.8 88.4,20.0 88.9,20.8 89.5,20.4 90.0,20.4 90.5,20.2 91.1,19.9 91.6,20.2 92.1,19.6 92.7,20.5 93.2,20.5 93.7,20.3 94.3,20.1 94.8,19.9 95.3,20.5 95.9,20.1 96.4,20.8 96.9,20.2 97.5,20.4 98.0,20.7 98.5,20.2 99.1,19.6 99.6,20.6 100.1,20.7 100.7,20.8 101.2,20.5 101.7,20.2 102.3,20.6 102.8,20.6 103.3,20.3 103.9,20.3 104.4,20.9 104.9,20.8 105.5,19.9 106.0,20.3 106.5,20.5 107.1,20.6 107.6,19.6 108.1,20.3 108.7,20.1 109.2,19.6 109.7,20.1 110.3,20.0 110.8,20.7 111.3,20.0 111.9,20.0 112.4,20.1 112.9,20.0 113.5,20.4 114.0,19.8 114.5,20.0 115.1,20.7 115.6,19.9 116.1,20.6 116.7,20.8 117.2,20.2 117.7,20.8 118.3,20.5 118.8,20.6 119.3,19.9 119.9,20.1 120.4,20.3 120.9,19.8 121.5,19.9 122.0,19.9 122.5,19.8 123.1,21.0 123.6,20.5 124.1,20.2 124.7,20.1 125.2,20.1 125.7,19.5 126.3,19.8 126.8,19.3 127.3,18.7 127.9,19.0 128.4,19.1 128.9,18.7 129.5,17.4 130.0,17.9 130.5,17.9 131.1,14.5 131.6,13.8 132.1,12.5 132.7,9.3 133.2,6.5 133.7,4.7 134.3,4.0 134.8,6.7 135.3,10.5 135.9,16.3 136.4,18.9 136.9,20.2 137.5,19.5 138.0,20.7 138.0,24"/><polyline points="2.0,14.9 2.5,17.0 3.1,20.4 3.6,20.6 4.1,20.7 4.7,20.0 5.2,20.3 5.7,20.3 6.3,20.2 6.8,19.9 7.3,20.4 7.9,20.2 8.4,20.4 8.9,20.2 9.5,20.2 10.0,20.5 10.5,20.4 11.1,20.1 11.6,20.6 12.1,20.4 12.7,20.5 13.2,20.3 13.7,20.4 14.3,20.4 14.8,20.4 15.3,20.5 15.9,20.2 16.4,20.1 16.9,20.4 17.5,19.6 18.0,19.8 18.5,20.5 19.1,20.4 19.6,20.1 20.1,20.4 20.7,20.6 21.2,20.3 21.7,19.7 22.3,21.0 22.8,20.4 23.3,20.7 23.9,20.8 24.4,20.0 24.9,20.0 25.5,20.6 26.0,20.2 26.5,20.4 27.1,20.3 27.6,20.8 28.1,20.5 28.7,19.8 29.2,20.4 29.7,20.2 30.3,20.0 30.8,20.4 31.3,20.1 31.9,20.9 32.4,20.0 32.9,20.6 33.5,19.8 34.0,20.6 34.5,20.2 35.1,20.2 35.6,20.6 36.1,19.9 36.7,20.5 37.2,20.4 37.7,20.2 38.3,20.6 38.8,20.5 39.3,20.4 39.9,20.3 40.4,20.8 40.9,20.6 41.5,20.4 42.0,19.9 42.5,21.0 43.1,19.4 43.6,20.4 44.1,19.8 44.7,20.7 45.2,20.3 45.7,20.0 46.3,20.5 46.8,20.4 47.3,20.2 47.9,20.1 48.4,20.2 48.9,20.9 49.5,19.9 50.0,20.3 50.5,20.6 51.1,20.2 51.6,20.6 52.1,18.9 52.7,20.4 53.2,20.1 53.7,19.7 54.3,20.7 54.8,20.6 55.3,20.5 55.9,20.0 56.4,20.3 56.9,20.3 57.5,20.4 58.0,19.8 58.5,18.9 59.1,19.7 59.6,19.3 60.1,19.8 60.7,18.7 61.2,19.4 61.7,17.9 62.3,17.4 62.8,16.9 63.3,16.5 63.9,14.7 64.4,12.8 64.9,11.0 65.5,8.2 66.0,5.6 66.5,4.7 67.1,5.0 67.6,9.6 68.1,13.9 68.7,17.7 69.2,20.0 69.7,19.8 70.3,20.2 70.8,20.4 71.3,20.2 71.9,20.1 72.4,19.6 72.9,20.7 73.5,19.9 74.0,20.5 74.5,20.0 75.1,20.8 75.6,20.9 76.1,20.2 76.7,20.7 77.2,20.5 77.7,20.4 78.3,20.4 78.8,20.3 79.3,20.5 79.9,20.0 80.4,20.5 80.9,20.2 81.5,20.3 82.0,19.9 82.5,20.8 83.1,20.4 83.6,20.4 84.1,19.9 84.7,20.2 85.2,20.3 85.7,19.9 86.3,20.3 86.8,20.3 87.3,20.6 87.9,19.8 88.4,20.0 88.9,20.8 89.5,20.4 90.0,20.4 90.5,20.2 91.1,19.9 91.6,20.2 92.1,19.6 92.7,20.5 93.2,20.5 93.7,20.3 94.3,20.1 94.8,19.9 95.3,20.5 95.9,20.1 96.4,20.8 96.9,20.2 97.5,20.4 98.0,20.7 98.5,20.2 99.1,19.6 99.6,20.6 100.1,20.7 100.7,20.8 101.2,20.5 101.7,20.2 102.3,20.6 102.8,20.6 103.3,20.3 103.9,20.3 104.4,20.9 104.9,20.8 105.5,19.9 106.0,20.3 106.5,20.5 107.1,20.6 107.6,19.6 108.1,20.3 108.7,20.1 109.2,19.6 109.7,20.1 110.3,20.0 110.8,20.7 111.3,20.0 111.9,20.0 112.4,20.1 112.9,20.0 113.5,20.4 114.0,19.8 114.5,20.0 115.1,20.7 115.6,19.9 116.1,20.6 116.7,20.8 117.2,20.2 117.7,20.8 118.3,20.5 118.8,20.6 119.3,19.9 119.9,20.1 120.4,20.3 120.9,19.8 121.5,19.9 122.0,19.9 122.5,19.8 123.1,21.0 123.6,20.5 124.1,20.2 124.7,20.1 125.2,20.1 125.7,19.5 126.3,19.8 126.8,19.3 127.3,18.7 127.9,19.0 128.4,19.1 128.9,18.7 129.5,17.4 130.0,17.9 130.5,17.9 131.1,14.5 131.6,13.8 132.1,12.5 132.7,9.3 133.2,6.5 133.7,4.7 134.3,4.0 134.8,6.7 135.3,10.5 135.9,16.3 136.4,18.9 136.9,20.2 137.5,19.5 138.0,20.7"/><line class="trace-base" x1="0" y1="24" x2="140" y2="24"/></svg></span></div><div class="how-regime"><p class="regime-label">critical</p><p class="how-val">1.000</p><span class="how-spark trace"><svg viewBox="0 0 140 26" role="img" aria-label="trace"><polygon class="trace-area" points="2,24 2.0,11.5 2.5,14.1 3.1,19.4 3.6,20.0 4.1,20.6 4.7,19.7 5.2,20.0 5.7,20.0 6.3,19.9 6.8,19.5 7.3,20.1 7.9,19.9 8.4,20.1 8.9,19.9 9.5,19.9 10.0,20.3 10.5,20.1 11.1,19.7 11.6,20.4 12.1,20.2 12.7,20.2 13.2,19.9 13.7,20.1 14.3,20.1 14.8,20.1 15.3,20.2 15.9,19.9 16.4,19.7 16.9,20.2 17.5,19.1 18.0,19.3 18.5,20.2 19.1,20.2 19.6,19.7 20.1,20.1 20.7,20.3 21.2,19.9 21.7,19.1 22.3,20.8 22.8,20.0 23.3,20.5 23.9,20.6 24.4,19.6 24.9,19.6 25.5,20.3 26.0,19.9 26.5,20.1 27.1,19.9 27.6,20.6 28.1,20.1 28.7,19.4 29.2,20.2 29.7,19.9 30.3,19.6 30.8,20.0 31.3,19.6 31.9,20.8 32.4,19.6 32.9,20.4 33.5,19.4 34.0,20.4 34.5,19.9 35.1,19.9 35.6,20.2 36.1,19.5 36.7,20.2 37.2,20.0 37.7,19.9 38.3,20.2 38.8,20.2 39.3,20.0 39.9,19.9 40.4,20.6 40.9,20.5 41.5,20.2 42.0,19.4 42.5,20.8 43.1,18.7 43.6,20.1 44.1,19.0 44.7,20.7 45.2,19.7 45.7,19.6 46.3,20.0 46.8,19.8 47.3,19.6 47.9,19.5 48.4,19.5 48.9,20.1 49.5,19.1 50.0,19.3 50.5,20.0 51.1,20.1 51.6,19.6 52.1,17.2 52.7,18.4 53.2,18.7 53.7,18.2 54.3,17.9 54.8,18.1 55.3,16.7 55.9,15.3 56.4,14.8 56.9,13.5 57.5,12.0 58.0,9.5 58.5,6.3 59.1,5.9 59.6,4.8 60.1,7.0 60.7,8.9 61.2,13.9 61.7,15.5 62.3,17.9 62.8,19.6 63.3,20.5 63.9,19.7 64.4,20.0 64.9,20.0 65.5,20.4 66.0,19.9 66.5,20.8 67.1,19.0 67.6,20.3 68.1,20.1 68.7,20.3 69.2,21.0 69.7,19.8 70.3,20.0 70.8,20.2 71.3,19.9 71.9,19.8 72.4,19.1 72.9,20.5 73.5,19.4 74.0,20.3 74.5,19.6 75.1,20.6 75.6,20.7 76.1,19.9 76.7,20.4 77.2,20.3 77.7,20.0 78.3,20.1 78.8,19.9 79.3,20.3 79.9,19.6 80.4,20.2 80.9,19.8 81.5,20.1 82.0,19.5 82.5,20.6 83.1,20.1 83.6,20.1 84.1,19.5 84.7,19.8 85.2,20.0 85.7,19.4 86.3,20.0 86.8,20.0 87.3,20.4 87.9,19.4 88.4,19.6 88.9,20.6 89.5,20.1 90.0,20.1 90.5,19.8 91.1,19.6 91.6,19.9 92.1,19.1 92.7,20.3 93.2,20.3 93.7,19.9 94.3,19.7 94.8,19.5 95.3,20.3 95.9,19.7 96.4,20.7 96.9,19.8 97.5,20.2 98.0,20.5 98.5,19.8 99.1,19.1 99.6,20.3 100.1,20.4 100.7,20.6 101.2,20.3 101.7,19.9 102.3,20.3 102.8,20.3 103.3,20.0 103.9,20.0 104.4,20.8 104.9,20.7 105.5,19.3 106.0,20.0 106.5,20.3 107.1,20.3 107.6,19.2 108.1,19.9 108.7,19.7 109.2,19.0 109.7,19.6 110.3,19.3 110.8,20.4 111.3,19.6 111.9,19.6 112.4,19.5 112.9,19.5 113.5,19.7 114.0,19.0 114.5,19.2 115.1,19.9 115.6,19.3 116.1,20.1 116.7,20.1 117.2,19.3 117.7,20.2 118.3,19.7 118.8,19.8 119.3,19.1 119.9,18.6 120.4,18.4 120.9,18.1 121.5,18.1 122.0,18.4 122.5,16.9 123.1,17.8 123.6,16.0 124.1,15.7 124.7,13.5 125.2,12.5 125.7,9.4 126.3,8.0 126.8,5.7 127.3,4.0 127.9,5.7 128.4,9.1 128.9,12.5 129.5,14.9 130.0,18.9 130.5,19.8 131.1,18.6 131.6,19.7 132.1,20.1 132.7,19.7 133.2,20.1 133.7,20.6 134.3,19.6 134.8,19.7 135.3,19.9 135.9,20.0 136.4,20.2 136.9,20.3 137.5,19.0 138.0,20.7 138.0,24"/><polyline points="2.0,11.5 2.5,14.1 3.1,19.4 3.6,20.0 4.1,20.6 4.7,19.7 5.2,20.0 5.7,20.0 6.3,19.9 6.8,19.5 7.3,20.1 7.9,19.9 8.4,20.1 8.9,19.9 9.5,19.9 10.0,20.3 10.5,20.1 11.1,19.7 11.6,20.4 12.1,20.2 12.7,20.2 13.2,19.9 13.7,20.1 14.3,20.1 14.8,20.1 15.3,20.2 15.9,19.9 16.4,19.7 16.9,20.2 17.5,19.1 18.0,19.3 18.5,20.2 19.1,20.2 19.6,19.7 20.1,20.1 20.7,20.3 21.2,19.9 21.7,19.1 22.3,20.8 22.8,20.0 23.3,20.5 23.9,20.6 24.4,19.6 24.9,19.6 25.5,20.3 26.0,19.9 26.5,20.1 27.1,19.9 27.6,20.6 28.1,20.1 28.7,19.4 29.2,20.2 29.7,19.9 30.3,19.6 30.8,20.0 31.3,19.6 31.9,20.8 32.4,19.6 32.9,20.4 33.5,19.4 34.0,20.4 34.5,19.9 35.1,19.9 35.6,20.2 36.1,19.5 36.7,20.2 37.2,20.0 37.7,19.9 38.3,20.2 38.8,20.2 39.3,20.0 39.9,19.9 40.4,20.6 40.9,20.5 41.5,20.2 42.0,19.4 42.5,20.8 43.1,18.7 43.6,20.1 44.1,19.0 44.7,20.7 45.2,19.7 45.7,19.6 46.3,20.0 46.8,19.8 47.3,19.6 47.9,19.5 48.4,19.5 48.9,20.1 49.5,19.1 50.0,19.3 50.5,20.0 51.1,20.1 51.6,19.6 52.1,17.2 52.7,18.4 53.2,18.7 53.7,18.2 54.3,17.9 54.8,18.1 55.3,16.7 55.9,15.3 56.4,14.8 56.9,13.5 57.5,12.0 58.0,9.5 58.5,6.3 59.1,5.9 59.6,4.8 60.1,7.0 60.7,8.9 61.2,13.9 61.7,15.5 62.3,17.9 62.8,19.6 63.3,20.5 63.9,19.7 64.4,20.0 64.9,20.0 65.5,20.4 66.0,19.9 66.5,20.8 67.1,19.0 67.6,20.3 68.1,20.1 68.7,20.3 69.2,21.0 69.7,19.8 70.3,20.0 70.8,20.2 71.3,19.9 71.9,19.8 72.4,19.1 72.9,20.5 73.5,19.4 74.0,20.3 74.5,19.6 75.1,20.6 75.6,20.7 76.1,19.9 76.7,20.4 77.2,20.3 77.7,20.0 78.3,20.1 78.8,19.9 79.3,20.3 79.9,19.6 80.4,20.2 80.9,19.8 81.5,20.1 82.0,19.5 82.5,20.6 83.1,20.1 83.6,20.1 84.1,19.5 84.7,19.8 85.2,20.0 85.7,19.4 86.3,20.0 86.8,20.0 87.3,20.4 87.9,19.4 88.4,19.6 88.9,20.6 89.5,20.1 90.0,20.1 90.5,19.8 91.1,19.6 91.6,19.9 92.1,19.1 92.7,20.3 93.2,20.3 93.7,19.9 94.3,19.7 94.8,19.5 95.3,20.3 95.9,19.7 96.4,20.7 96.9,19.8 97.5,20.2 98.0,20.5 98.5,19.8 99.1,19.1 99.6,20.3 100.1,20.4 100.7,20.6 101.2,20.3 101.7,19.9 102.3,20.3 102.8,20.3 103.3,20.0 103.9,20.0 104.4,20.8 104.9,20.7 105.5,19.3 106.0,20.0 106.5,20.3 107.1,20.3 107.6,19.2 108.1,19.9 108.7,19.7 109.2,19.0 109.7,19.6 110.3,19.3 110.8,20.4 111.3,19.6 111.9,19.6 112.4,19.5 112.9,19.5 113.5,19.7 114.0,19.0 114.5,19.2 115.1,19.9 115.6,19.3 116.1,20.1 116.7,20.1 117.2,19.3 117.7,20.2 118.3,19.7 118.8,19.8 119.3,19.1 119.9,18.6 120.4,18.4 120.9,18.1 121.5,18.1 122.0,18.4 122.5,16.9 123.1,17.8 123.6,16.0 124.1,15.7 124.7,13.5 125.2,12.5 125.7,9.4 126.3,8.0 126.8,5.7 127.3,4.0 127.9,5.7 128.4,9.1 128.9,12.5 129.5,14.9 130.0,18.9 130.5,19.8 131.1,18.6 131.6,19.7 132.1,20.1 132.7,19.7 133.2,20.1 133.7,20.6 134.3,19.6 134.8,19.7 135.3,19.9 135.9,20.0 136.4,20.2 136.9,20.3 137.5,19.0 138.0,20.7"/><line class="trace-base" x1="0" y1="24" x2="140" y2="24"/></svg></span></div><div class="how-regime"><p class="regime-label">runaway</p><p class="how-val">0.600</p><span class="how-spark trace"><svg viewBox="0 0 140 26" role="img" aria-label="trace"><polygon class="trace-area" points="2,24 2.0,4.0 2.5,7.1 3.1,16.0 3.6,17.7 4.1,20.3 4.7,19.1 5.2,19.6 5.7,19.5 6.3,19.3 6.8,18.8 7.3,19.6 7.9,19.4 8.4,19.7 8.9,19.4 9.5,19.2 10.0,19.9 10.5,19.6 11.1,18.9 11.6,20.2 12.1,19.8 12.7,19.8 13.2,19.3 13.7,19.6 14.3,19.7 14.8,19.7 15.3,19.9 15.9,19.3 16.4,19.1 16.9,19.8 17.5,18.2 18.0,18.4 18.5,19.7 19.1,19.9 19.6,19.1 20.1,19.7 20.7,20.0 21.2,19.4 21.7,18.1 22.3,20.6 22.8,19.5 23.3,20.2 23.9,20.3 24.4,18.9 24.9,18.8 25.5,19.9 26.0,19.4 26.5,19.7 27.1,19.3 27.6,20.5 28.1,19.6 28.7,18.6 29.2,19.8 29.7,19.2 30.3,18.8 30.8,19.4 31.3,18.7 31.9,20.6 32.4,19.0 32.9,20.0 33.5,18.5 34.0,20.0 34.5,19.3 35.1,19.2 35.6,19.5 36.1,18.6 36.7,19.7 37.2,19.0 37.7,19.2 38.3,19.5 38.8,19.5 39.3,19.0 39.9,19.1 40.4,20.0 40.9,20.3 41.5,19.7 42.0,18.3 42.5,20.3 43.1,17.1 43.6,19.6 44.1,16.7 44.7,19.8 45.2,17.5 45.7,17.7 46.3,17.8 46.8,17.7 47.3,16.9 47.9,16.8 48.4,16.6 48.9,15.7 49.5,14.6 50.0,13.4 50.5,13.4 51.1,13.9 51.6,11.1 52.1,6.4 52.7,6.5 53.2,6.6 53.7,5.4 54.3,5.9 54.8,8.4 55.3,9.4 55.9,11.2 56.4,14.9 56.9,16.7 57.5,18.6 58.0,18.7 58.5,18.7 59.1,19.7 59.6,20.4 60.1,20.8 60.7,20.5 61.2,20.2 61.7,19.0 62.3,19.3 62.8,20.5 63.3,20.3 63.9,19.0 64.4,19.6 64.9,19.6 65.5,20.1 66.0,19.3 66.5,20.7 67.1,18.0 67.6,19.9 68.1,19.6 68.7,19.9 69.2,21.0 69.7,19.2 70.3,19.5 70.8,19.7 71.3,19.3 71.9,19.2 72.4,18.0 72.9,20.2 73.5,18.6 74.0,20.0 74.5,18.8 75.1,20.5 75.6,20.6 76.1,19.3 76.7,20.2 77.2,20.0 77.7,19.5 78.3,19.6 78.8,19.4 79.3,19.9 79.9,18.9 80.4,19.9 80.9,19.2 81.5,19.6 82.0,18.7 82.5,20.2 83.1,19.6 83.6,19.7 84.1,18.8 84.7,19.2 85.2,19.4 85.7,18.6 86.3,19.4 86.8,19.5 87.3,20.0 87.9,18.6 88.4,18.9 88.9,20.3 89.5,19.7 90.0,19.7 90.5,19.2 91.1,18.9 91.6,19.2 92.1,18.2 92.7,20.0 93.2,19.9 93.7,19.1 94.3,18.9 94.8,18.8 95.3,20.0 95.9,19.0 96.4,20.4 96.9,19.1 97.5,19.8 98.0,20.1 98.5,19.3 99.1,18.1 99.6,19.7 100.1,19.7 100.7,20.4 101.2,19.9 101.7,19.1 102.3,19.9 102.8,19.9 103.3,19.1 103.9,19.4 104.4,20.6 104.9,20.5 105.5,18.3 106.0,19.5 106.5,19.8 107.1,19.7 107.6,18.2 108.1,18.9 108.7,18.7 109.2,17.8 109.7,18.8 110.3,17.6 110.8,19.7 111.3,18.5 111.9,18.3 112.4,17.5 112.9,18.2 113.5,17.2 114.0,17.0 114.5,16.5 115.1,16.7 115.6,16.4 116.1,16.7 116.7,15.7 117.2,13.6 117.7,14.6 118.3,12.8 118.8,12.3 119.3,11.2 119.9,7.8 120.4,6.3 120.9,5.1 121.5,5.5 122.0,7.4 122.5,7.3 123.1,11.8 123.6,12.6 124.1,16.0 124.7,16.3 125.2,18.3 125.7,18.1 126.3,19.5 126.8,18.2 127.3,18.4 127.9,19.9 128.4,20.0 128.9,19.3 129.5,19.1 130.0,19.7 130.5,19.6 131.1,18.4 131.6,19.2 132.1,19.6 132.7,19.1 133.2,19.7 133.7,20.3 134.3,18.9 134.8,19.1 135.3,19.4 135.9,19.5 136.4,19.8 136.9,19.9 137.5,17.9 138.0,20.5 138.0,24"/><polyline points="2.0,4.0 2.5,7.1 3.1,16.0 3.6,17.7 4.1,20.3 4.7,19.1 5.2,19.6 5.7,19.5 6.3,19.3 6.8,18.8 7.3,19.6 7.9,19.4 8.4,19.7 8.9,19.4 9.5,19.2 10.0,19.9 10.5,19.6 11.1,18.9 11.6,20.2 12.1,19.8 12.7,19.8 13.2,19.3 13.7,19.6 14.3,19.7 14.8,19.7 15.3,19.9 15.9,19.3 16.4,19.1 16.9,19.8 17.5,18.2 18.0,18.4 18.5,19.7 19.1,19.9 19.6,19.1 20.1,19.7 20.7,20.0 21.2,19.4 21.7,18.1 22.3,20.6 22.8,19.5 23.3,20.2 23.9,20.3 24.4,18.9 24.9,18.8 25.5,19.9 26.0,19.4 26.5,19.7 27.1,19.3 27.6,20.5 28.1,19.6 28.7,18.6 29.2,19.8 29.7,19.2 30.3,18.8 30.8,19.4 31.3,18.7 31.9,20.6 32.4,19.0 32.9,20.0 33.5,18.5 34.0,20.0 34.5,19.3 35.1,19.2 35.6,19.5 36.1,18.6 36.7,19.7 37.2,19.0 37.7,19.2 38.3,19.5 38.8,19.5 39.3,19.0 39.9,19.1 40.4,20.0 40.9,20.3 41.5,19.7 42.0,18.3 42.5,20.3 43.1,17.1 43.6,19.6 44.1,16.7 44.7,19.8 45.2,17.5 45.7,17.7 46.3,17.8 46.8,17.7 47.3,16.9 47.9,16.8 48.4,16.6 48.9,15.7 49.5,14.6 50.0,13.4 50.5,13.4 51.1,13.9 51.6,11.1 52.1,6.4 52.7,6.5 53.2,6.6 53.7,5.4 54.3,5.9 54.8,8.4 55.3,9.4 55.9,11.2 56.4,14.9 56.9,16.7 57.5,18.6 58.0,18.7 58.5,18.7 59.1,19.7 59.6,20.4 60.1,20.8 60.7,20.5 61.2,20.2 61.7,19.0 62.3,19.3 62.8,20.5 63.3,20.3 63.9,19.0 64.4,19.6 64.9,19.6 65.5,20.1 66.0,19.3 66.5,20.7 67.1,18.0 67.6,19.9 68.1,19.6 68.7,19.9 69.2,21.0 69.7,19.2 70.3,19.5 70.8,19.7 71.3,19.3 71.9,19.2 72.4,18.0 72.9,20.2 73.5,18.6 74.0,20.0 74.5,18.8 75.1,20.5 75.6,20.6 76.1,19.3 76.7,20.2 77.2,20.0 77.7,19.5 78.3,19.6 78.8,19.4 79.3,19.9 79.9,18.9 80.4,19.9 80.9,19.2 81.5,19.6 82.0,18.7 82.5,20.2 83.1,19.6 83.6,19.7 84.1,18.8 84.7,19.2 85.2,19.4 85.7,18.6 86.3,19.4 86.8,19.5 87.3,20.0 87.9,18.6 88.4,18.9 88.9,20.3 89.5,19.7 90.0,19.7 90.5,19.2 91.1,18.9 91.6,19.2 92.1,18.2 92.7,20.0 93.2,19.9 93.7,19.1 94.3,18.9 94.8,18.8 95.3,20.0 95.9,19.0 96.4,20.4 96.9,19.1 97.5,19.8 98.0,20.1 98.5,19.3 99.1,18.1 99.6,19.7 100.1,19.7 100.7,20.4 101.2,19.9 101.7,19.1 102.3,19.9 102.8,19.9 103.3,19.1 103.9,19.4 104.4,20.6 104.9,20.5 105.5,18.3 106.0,19.5 106.5,19.8 107.1,19.7 107.6,18.2 108.1,18.9 108.7,18.7 109.2,17.8 109.7,18.8 110.3,17.6 110.8,19.7 111.3,18.5 111.9,18.3 112.4,17.5 112.9,18.2 113.5,17.2 114.0,17.0 114.5,16.5 115.1,16.7 115.6,16.4 116.1,16.7 116.7,15.7 117.2,13.6 117.7,14.6 118.3,12.8 118.8,12.3 119.3,11.2 119.9,7.8 120.4,6.3 120.9,5.1 121.5,5.5 122.0,7.4 122.5,7.3 123.1,11.8 123.6,12.6 124.1,16.0 124.7,16.3 125.2,18.3 125.7,18.1 126.3,19.5 126.8,18.2 127.3,18.4 127.9,19.9 128.4,20.0 128.9,19.3 129.5,19.1 130.0,19.7 130.5,19.6 131.1,18.4 131.6,19.2 132.1,19.6 132.7,19.1 133.2,19.7 133.7,20.3 134.3,18.9 134.8,19.1 135.3,19.4 135.9,19.5 136.4,19.8 136.9,19.9 137.5,17.9 138.0,20.5"/><line class="trace-base" x1="0" y1="24" x2="140" y2="24"/></svg></span></div></div>
+<p class="micro">the same rule under the fold_depth knob · one seed each</p></li>
+<li class="how-step"><span class="how-num">03</span>
+<h3>The 21-number fingerprint</h3>
+<dl class="how-facts"><div><dt>Activity mean</dt><dd>0.549</dd></div><div><dt>Lag-1 autocorrelation</dt><dd>0.979</dd></div><div><dt>Hurst (DFA)</dt><dd>1.463</dd></div><div><dt>Concentration mean</dt><dd>0.949</dd></div></dl>
+<p class="micro">four families · <a href="glossary.html#numbers">all 21 numbers →</a></p></li>
+<li class="how-step"><span class="how-num">04</span>
+<h3>Compared with the nulls</h3>
+<div class="null-chips"><span class="null-chip is-distinct"><b>N5 Fractional-Gaussian long memory (trading time)</b><span>distance 0.294 · band 0.087</span><span class="state">distinct</span></span><span class="null-chip is-distinct"><b>N6 Neutral drift (ecology)</b><span>distance 0.460 · band 0.068</span><span class="state">distinct</span></span></div>
+<p class="micro">inside a band is not a finding</p></li>
+</ol>
+<figcaption class="caveat">A display example: M01 Regime shifts and hysteresis, seed 0.
+The fingerprint is a description of one run; the <a href="matrix.html">discrimination
+matrix</a> is the comparison.</figcaption>
+</figure>
 </section>
 
 <section id="lineup">
@@ -445,26 +561,15 @@ the low, middle, and high setting of its control knob, side by side.</li>
 its traces; <em>All 21 numbers</em> opens the full table, and the null chips say whether
 the fingerprint is distinguishable from the baseline.</li>
 </ol>
-</section>
-
-<section id="terms">
-<h2>The terms you need</h2>
-<div class="glossary"><div class="gloss"><dl><dt id="term-mechanism">Mechanism</dt><dd>A candidate rule that could make attention move. It is a hypothesis about how a shift happens, not a claim that it happened in a real market.<span class="misread">Don’t conclude: A mechanism that fits the lab is not evidence about real retail.</span></dd><dt id="term-control-knob">Control knob <span>(Control parameter)</span></dt><dd>The one setting the experiment turns up and down to put a mechanism in a calm, critical, or extreme situation.<span class="high-low">Low is the quiescent regime; high is the runaway regime.</span><span class="misread">Don’t conclude: The knob is a comparison device, not a calibrated policy lever.</span></dd><dt id="term-regime">Regime</dt><dd>One setting of the control knob. The lab uses three: quiescent, critical, and runaway.<span class="high-low">Quiescent is calm, critical is near a transition, runaway is the extreme case.</span><span class="misread">Don’t conclude: The three regimes are chosen for comparison; they are not a forecast.</span></dd><dt id="term-signature">Signature <span>(Signature vector)</span></dt><dd>A 21-number fingerprint of one run: how much happened, how it moved, how fat the tails were, and how attention was arranged.<span class="misread">Don’t conclude: A fingerprint describes a trace; it is not a verdict or a probability.</span></dd><dt id="term-family">Family <span>(Signature family)</span></dt><dd>A group of statistics that answer the same kind of question: level, memory, tail, or structure.<span class="misread">Don’t conclude: Families are averaged with equal weight; no family is a headline.</span></dd><dt id="term-null">Null <span>(Discrimination null)</span></dt><dd>A deliberately boring baseline. N5 is a pure memory process; N6 is neutral drift. If a mechanism&#x27;s fingerprint falls inside a null&#x27;s seed band, it is not distinguishable from that baseline.<span class="misread">Don’t conclude: Passing a null does not make a mechanism true; it only means it is not the null.</span></dd><dt id="term-seed-band">Seed Band <span>(Seed-variation band)</span></dt><dd>The run-to-run spread of a fingerprint when only the random seed changes. It is the noise floor for comparison.<span class="high-low">A distance below the band is not meaningful; above it, it may be.</span><span class="misread">Don’t conclude: The band is not a confidence interval and the seeds are not a sample.</span></dd><dt id="term-dead-knob">Dead Knob</dt><dd>A control that does not change the fingerprint beyond the seed noise. The regimes look different, but the measurement cannot tell them apart.<span class="misread">Don’t conclude: A dead knob is a result, not a bug; it is reported, not quietly tuned.</span></dd><dt id="term-redundancy">Redundancy <span>(Redundant mechanism)</span></dt><dd>Two mechanisms whose fingerprints sit inside each other&#x27;s seed bands. The lab cannot tell them apart, so the more expensive one earns its place only if it predicts something the other cannot.<span class="misread">Don’t conclude: Redundancy is a statement about this signature, not about the world.</span></dd><dt id="term-activity-time">Activity Time</dt><dd>A clock that advances when something is happening, not when a calendar day passes. Quiet periods count for less.<span class="misread">Don’t conclude: Activity time makes runs comparable; it does not make them causal.</span></dd><dt id="term-one-seed">One Seed <span>(Single path)</span></dt><dd>One seed is one possible path, not an ensemble. The views page is where the seed fan and the 10–90% band live.<span class="misread">Don’t conclude: A single trace can look compelling and still be noise.</span></dd><dt id="term-evidence">Evidence <span>(Not evidence)</span></dt><dd>The lab is not evidence. It produces hypotheses and comparisons below the evidence line; a real claim needs a pre-registered moment and a new ADR.<span class="misread">Don’t conclude: Do not put a lab number in a committee result or a gate artifact.</span></dd><dt id="term-discrimination">Discrimination</dt><dd>The job of the lab: can two mechanisms be told apart by their fingerprints, or is the difference smaller than the seed noise?<span class="misread">Don’t conclude: Discrimination is not prediction and not significance testing.</span></dd><dt id="term-view-model">View vs model <span>(View versus model)</span></dt><dd>A view only redraws an existing run. A model has its own dynamics. The lab is a model; the atlas pages are views.<span class="misread">Don’t conclude: A second model cannot be presented as a view of the first.</span></dd></dl></div></div>
-</section>
-
-<section id="numbers">
-<h2>The 21 numbers</h2>
-<p class="meta">Each number answers one kind of question. The families are averaged with
-equal weight, so no single headline number decides a comparison. A masked value is
-undefined for that run, not zero.</p>
-<div class="glossary"><div class="gloss"><h3>Level</h3><dl><dt id="stat-activity-mean">activity mean <span>(Mean activity)</span></dt><dd>The average amount of activity in the run.<span class="high-low">High means a busy regime; low means a quiet one. It is a scale, not a score.</span><span class="misread">Don’t conclude: A high average is not automatically a crisis.</span></dd><dt id="stat-activity-cv">activity cv <span>(Coefficient of variation)</span></dt><dd>How uneven activity is: its standard deviation divided by its mean.<span class="high-low">High means bursty; low means steady.</span><span class="misread">Don’t conclude: Burstiness is not the same as a trend.</span></dd><dt id="stat-concentration-mean">concentration mean <span>(Herfindahl index)</span></dt><dd>How lopsided attention is on average. One divided by the number of units is perfectly spread; one means everything on one unit.<span class="high-low">High means a few units hold the attention; low means it is spread.</span><span class="misread">Don’t conclude: High concentration is not automatically bad — it is fragile.</span></dd><dt id="stat-concentration-vol">concentration vol <span>(Concentration volatility)</span></dt><dd>How much the lopsidedness moves over the run.<span class="high-low">High means the allocation keeps changing shape; low means it is stable.</span><span class="misread">Don’t conclude: A stable concentration can still hide units swapping underneath.</span></dd></dl></div><div class="gloss"><h3>Memory</h3><dl><dt id="stat-hurst-activity">hurst activity <span>(Hurst exponent (DFA))</span></dt><dd>A memory estimate. 0.5 is no memory; above 0.5 is persistent; below 0.5 is anti-persistent.<span class="high-low">Higher means shocks leave a longer shadow; lower means they alternate.</span><span class="misread">Don’t conclude: It is not identifiable on short episode windows; the lab returns masked below 64.</span></dd><dt id="stat-ac1-activity">ac1 activity <span>(Lag-1 autocorrelation)</span></dt><dd>The correlation between activity at one step and the next.<span class="high-low">High is momentum; near zero is memoryless; negative alternates.</span><span class="misread">Don’t conclude: One-step memory is not the same as long memory.</span></dd><dt id="stat-dwell-mean">dwell mean <span>(Mean dwell)</span></dt><dd>The average length of the dwell events recorded by the engine.<span class="high-low">High means sticky states; low means fleeting ones.</span><span class="misread">Don’t conclude: It describes recorded events, not every unit&#x27;s private state.</span></dd><dt id="stat-dwell-cv">dwell cv <span>(Dwell coefficient of variation)</span></dt><dd>How uneven the dwell times are.<span class="high-low">High means a mix of very short and very long stays.</span><span class="misread">Don’t conclude: A high average can hide a few very long events.</span></dd><dt id="stat-recovery-time">recovery time <span>(Half-recovery time)</span></dt><dd>How long it takes to recover half of a drawdown.<span class="high-low">High means slow recovery; low means quick.</span><span class="misread">Don’t conclude: A quick price recovery does not mean depth recovered.</span></dd><dt id="stat-median-crossing-rate">median crossing rate <span>(Median-crossing rate)</span></dt><dd>How often activity crosses its own median.<span class="high-low">High means flicker; low means long excursions.</span><span class="misread">Don’t conclude: A crossing rate is not a cycle length.</span></dd><dt id="stat-hysteresis-width">hysteresis width <span>(Hysteresis width)</span></dt><dd>How far the control must be pushed back before the state flips back. Wide means sticky; zero means reversible.<span class="high-low">High means exit and re-entry happen at different settings.</span><span class="misread">Don’t conclude: It is only meaningful when the run actually traces a loop.</span></dd></dl></div><div class="gloss"><h3>Tail</h3><dl><dt id="stat-tail-index">tail index <span>(Hill tail index)</span></dt><dd>How fat the return tail is, estimated from the largest moves.<span class="high-low">Low means a fatter tail; high means a thinner one.</span><span class="misread">Don’t conclude: It needs enough observations; otherwise it is masked.</span></dd><dt id="stat-jump-intensity">jump intensity <span>(Jump intensity)</span></dt><dd>The share of returns that are jumps beyond a robust threshold.<span class="high-low">High means a jumpier path.</span><span class="misread">Don’t conclude: A jump in one path can be a one-off, not a rate.</span></dd><dt id="stat-excess-kurtosis">excess kurtosis <span>(Excess kurtosis)</span></dt><dd>How much more peaked and fat-tailed the returns are than a normal distribution.<span class="high-low">High means more extreme moves than a bell curve would allow.</span><span class="misread">Don’t conclude: It says nothing about memory; a jumpy but independent series can have it.</span></dd><dt id="stat-avalanche-exponent">avalanche exponent <span>(Avalanche exponent)</span></dt><dd>The power-law slope of cascade sizes: how quickly big cascades become rare.<span class="high-low">Lower means more large cascades in the tail.</span><span class="misread">Don’t conclude: It needs at least 20 avalanches; otherwise it is masked.</span></dd></dl></div><div class="gloss"><h3>Structure</h3><dl><dt id="stat-share-turnover">share turnover <span>(Share turnover)</span></dt><dd>How much the attention vector moves per unit of activity time.<span class="high-low">High means fast reallocation.</span><span class="misread">Don’t conclude: Movement can be proportional rescaling, not a change of leader.</span></dd><dt id="stat-coherence">coherence <span>(Coherence)</span></dt><dd>How similarly the units move together.<span class="high-low">High means synchronized; low means independent.</span><span class="misread">Don’t conclude: Synchrony can be common cause, not contagion.</span></dd><dt id="stat-max-share">max share <span>(Maximum share)</span></dt><dd>The largest single-unit attention share reached at any point.<span class="high-low">High means at least one unit dominated for a while.</span><span class="misread">Don’t conclude: A maximum is not a typical level.</span></dd><dt id="stat-share-entropy">share entropy <span>(Normalized share entropy)</span></dt><dd>How evenly attention is spread. One is perfectly even; zero is all on one unit.<span class="high-low">High means spread; low means concentrated.</span><span class="misread">Don’t conclude: Entropy is the mirror of concentration, not an independent finding.</span></dd><dt id="stat-rank-rotation">rank rotation <span>(Rank rotation)</span></dt><dd>How often the ordering of units changes. Zero means the ranking never reorders; one means a complete reversal.<span class="high-low">High means churn in the leaderboard, even if total turnover is low.</span><span class="misread">Don’t conclude: It needs at least three units; otherwise it is masked.</span></dd><dt id="stat-dominant-persistence">dominant persistence <span>(Dominant-unit persistence)</span></dt><dd>How long the same unit stays the largest share, as a fraction of the run.<span class="high-low">High means a durable leader; low means leaders rotate.</span><span class="misread">Don’t conclude: It needs at least two units; otherwise it is masked.</span></dd></dl></div></div>
+<p class="micro">The terms and the 21 numbers have their own page:
+<a href="glossary.html">glossary →</a></p>
 </section>
 
 <section id="suspects">
 <h2>The nineteen suspects</h2>
 <p class="meta">Every mechanism has a page with its plain-English block, three regime
 cards, and its fingerprint.</p>
-<ul class="start-list"><li id="mechanism-regime-shifts"><span class="mech-rank">M01</span><a href="regime-shifts.html#plain">Regime shifts and hysteresis</a></li><li id="mechanism-homeostasis-kindling"><span class="mech-rank">M02</span><a href="homeostasis-kindling.html#plain">Homeostasis, kindling, and hormesis</a></li><li id="mechanism-imprinting"><span class="mech-rank">M03</span><a href="imprinting.html#plain">Immune imprinting (original antigenic sin)</a></li><li id="mechanism-coupled-networks"><span class="mech-rank">M04</span><a href="coupled-networks.html#plain">Interdependent networks</a></li><li id="mechanism-thundering-herd"><span class="mech-rank">M05</span><a href="thundering-herd.html#plain">Thundering herd and retry storms</a></li><li id="mechanism-volunteer-dilemma"><span class="mech-rank">M07</span><a href="volunteer-dilemma.html#plain">Volunteer&#x27;s dilemma in liquidity provision</a></li><li id="mechanism-slot-minority"><span class="mech-rank">M08</span><a href="slot-minority.html#plain">Attention slots and the minority game</a></li><li id="mechanism-higher-order"><span class="mech-rank">M09</span><a href="higher-order.html#plain">Higher-order interactions</a></li><li id="mechanism-barkhausen"><span class="mech-rank">M10</span><a href="barkhausen.html#plain">Barkhausen and crackling noise</a></li><li id="mechanism-dormancy-seedbank"><span class="mech-rank">M11</span><a href="dormancy-seedbank.html#plain">Dormancy and the seed bank</a></li><li id="mechanism-dormancy-return"><span class="mech-rank">M11b</span><a href="dormancy-return.html#plain">Return laws of attention</a></li><li id="mechanism-thresholds-contagion"><span class="mech-rank">M12</span><a href="thresholds-contagion.html#plain">Threshold heterogeneity and complex contagion</a></li><li id="mechanism-network-signaling"><span class="mech-rank">M13</span><a href="network-signaling.html#plain">Network signalling and the landscape of fear</a></li><li id="mechanism-excitation-inhibition-delay"><span class="mech-rank">M14</span><a href="excitation-inhibition-delay.html#plain">Excitation, inhibition, and delay</a></li><li id="mechanism-stigmergy-physarum"><span class="mech-rank">M15</span><a href="stigmergy-physarum.html#plain">Stigmergy and adaptive transport networks</a></li><li id="mechanism-metapopulation-allee"><span class="mech-rank">M16</span><a href="metapopulation-allee.html#plain">Metapopulation, Allee effect, and rescue</a></li><li id="mechanism-disturbance-diversity"><span class="mech-rank">M17</span><a href="disturbance-diversity.html#plain">Disturbance regime and diversity</a></li><li id="mechanism-cultural-transmission"><span class="mech-rank">M18</span><a href="cultural-transmission.html#plain">Cultural transmission and trickle-down</a></li><li id="mechanism-consumer-resource-enrichment"><span class="mech-rank">M19</span><a href="consumer-resource-enrichment.html#plain">Consumer-resource dynamics and enrichment</a></li></ul>
+<ul class="suspect-grid"><li id="mechanism-regime-shifts" class="suspect"><span class="mech-rank">M01</span><a href="regime-shifts.html#plain">Regime shifts and hysteresis</a></li><li id="mechanism-homeostasis-kindling" class="suspect"><span class="mech-rank">M02</span><a href="homeostasis-kindling.html#plain">Homeostasis, kindling, and hormesis</a></li><li id="mechanism-imprinting" class="suspect"><span class="mech-rank">M03</span><a href="imprinting.html#plain">Immune imprinting (original antigenic sin)</a></li><li id="mechanism-coupled-networks" class="suspect"><span class="mech-rank">M04</span><a href="coupled-networks.html#plain">Interdependent networks</a></li><li id="mechanism-thundering-herd" class="suspect"><span class="mech-rank">M05</span><a href="thundering-herd.html#plain">Thundering herd and retry storms</a></li><li id="mechanism-volunteer-dilemma" class="suspect"><span class="mech-rank">M07</span><a href="volunteer-dilemma.html#plain">Volunteer&#x27;s dilemma in liquidity provision</a></li><li id="mechanism-slot-minority" class="suspect"><span class="mech-rank">M08</span><a href="slot-minority.html#plain">Attention slots and the minority game</a></li><li id="mechanism-higher-order" class="suspect"><span class="mech-rank">M09</span><a href="higher-order.html#plain">Higher-order interactions</a></li><li id="mechanism-barkhausen" class="suspect"><span class="mech-rank">M10</span><a href="barkhausen.html#plain">Barkhausen and crackling noise</a></li><li id="mechanism-dormancy-seedbank" class="suspect"><span class="mech-rank">M11</span><a href="dormancy-seedbank.html#plain">Dormancy and the seed bank</a></li><li id="mechanism-dormancy-return" class="suspect"><span class="mech-rank">M11b</span><a href="dormancy-return.html#plain">Return laws of attention</a></li><li id="mechanism-thresholds-contagion" class="suspect"><span class="mech-rank">M12</span><a href="thresholds-contagion.html#plain">Threshold heterogeneity and complex contagion</a></li><li id="mechanism-network-signaling" class="suspect"><span class="mech-rank">M13</span><a href="network-signaling.html#plain">Network signalling and the landscape of fear</a></li><li id="mechanism-excitation-inhibition-delay" class="suspect"><span class="mech-rank">M14</span><a href="excitation-inhibition-delay.html#plain">Excitation, inhibition, and delay</a></li><li id="mechanism-stigmergy-physarum" class="suspect"><span class="mech-rank">M15</span><a href="stigmergy-physarum.html#plain">Stigmergy and adaptive transport networks</a></li><li id="mechanism-metapopulation-allee" class="suspect"><span class="mech-rank">M16</span><a href="metapopulation-allee.html#plain">Metapopulation, Allee effect, and rescue</a></li><li id="mechanism-disturbance-diversity" class="suspect"><span class="mech-rank">M17</span><a href="disturbance-diversity.html#plain">Disturbance regime and diversity</a></li><li id="mechanism-cultural-transmission" class="suspect"><span class="mech-rank">M18</span><a href="cultural-transmission.html#plain">Cultural transmission and trickle-down</a></li><li id="mechanism-consumer-resource-enrichment" class="suspect"><span class="mech-rank">M19</span><a href="consumer-resource-enrichment.html#plain">Consumer-resource dynamics and enrichment</a></li></ul>
 </section>
 
 <section id="next">
@@ -481,13 +586,12 @@ band that shows how wide one seed's path really is.</p>
 foragers evolve against patches.</p><p><a class="textlink" href="alife.html">open ecosystem →</a></p></article>
 <article class="card"><h3>Two algorithms, one shock</h3><p>The paired A/B ensemble across
 16 seeds, with median traces and bands.</p><p><a class="textlink" href="alife-ab.html">open A/B ensemble →</a></p></article>
-<article class="card"><h3>The evidence-model bridge</h3><p>Node-level attention versus
-traded volume in the observatory. Build it with
-<code>python -m raln.cli observatory build</code>.</p></article>
 </div>
 <p class="meta">The live A/B instrument is at
 <a href="../index.html#live">../index.html#live</a> after
-<code>make alife-live</code>.</p>
+<code>make alife-live</code>. The evidence-model bridge — node-level attention versus
+traded volume — is the observatory: build it with
+<code>python -m raln.cli observatory build</code>.</p>
 </section>
 
 <section id="not">
@@ -499,5 +603,5 @@ artifact or a committee result.</div>
 </section>
 
 </main>
-<footer>INTERNAL RESEARCH INSTRUMENT — NOT EVIDENCE · registry 4f800370d845 · signature 2 · code 0.1.0 · 504 runs · generated 2026-12-16 01:32 UTC<br>Not a view of the evidence model. Not a gate artifact. Not a probability.</footer>
+<footer>INTERNAL RESEARCH INSTRUMENT — NOT EVIDENCE · registry 4f800370d845 · signature 2 · code 0.1.0 · 504 runs · generated 2026-12-16 07:02 UTC<br>Not a view of the evidence model. Not a gate artifact. Not a probability.</footer>
 </body></html>

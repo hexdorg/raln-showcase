@@ -1,0 +1,508 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Glossary — mechanism lab</title><style>:root {
+  --paper: #f7f4ee;
+  --paper-deep: #f1ece2;
+  --paper-card: #fffdf8;
+  --ink: #101318;
+  --ink-soft: #252a33;
+  --muted: #5e6570;
+  --muted-soft: #7d838d;
+  --line: #d9d1c1;
+  --line-strong: #bdb3a0;
+  --signal: #c2410c;
+  --signal-bright: #ff7a45;
+  --signal-soft: #f6e2d7;
+  --blue: #2f6bff;
+  --blue-soft: #dce6ff;
+  --amber: #b45309;
+  --amber-bright: #f5a524;
+  --dark: #0b1220;
+  --dark-2: #0e1728;
+  --dark-3: #101a2b;
+  --dark-line: #22304a;
+  --dark-ink: #e9eef6;
+  --dark-muted: #9aaac2;
+  --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+  --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --max: 1240px;
+  --gutter: clamp(20px, 4vw, 48px);
+}
+
+* { box-sizing: border-box; }
+html { background: var(--paper); -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--paper); color: var(--ink);
+  font: 17px/1.65 var(--sans); -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility; overflow-x: hidden; }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: 560px; z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(900px 420px at 14% -12%, rgb(246 226 215 / 75%), transparent 70%),
+    radial-gradient(760px 400px at 88% -18%, rgb(220 230 255 / 60%), transparent 70%); }
+::selection { background: var(--signal); color: var(--paper); }
+:focus-visible { outline: 2px solid var(--signal-bright); outline-offset: 3px; }
+a { color: inherit; text-decoration: none; }
+a:hover { color: var(--signal); }
+h1, h2, h3, h4, p, ul, ol, dl, dd, dt, figure { margin: 0; }
+p { margin: 0 0 14px; max-width: 72ch; }
+ul, ol { margin: 0 0 14px; padding-left: 1.15em; max-width: 72ch; }
+li { margin: 0 0 6px; }
+code { font: 0.86em var(--mono); background: var(--paper-deep); padding: 1px 5px;
+  border-radius: 2px; }
+svg { display: block; max-width: 100%; height: auto; }
+
+header, main, footer { max-width: var(--max); margin: 0 auto; padding: 0 var(--gutter); }
+
+/* Header ------------------------------------------------------------------ */
+
+.site-head { display: flex; align-items: center; gap: 26px; flex-wrap: wrap;
+  padding: 20px 0 16px; border-bottom: 1px solid var(--line); }
+.wordmark { font: 700 18px/1 var(--sans); letter-spacing: .1em; white-space: nowrap; }
+.wordmark span { color: var(--signal); }
+.site-nav { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; }
+.site-nav a { font: 600 10.5px/1 var(--mono); letter-spacing: .13em; text-transform: uppercase;
+  color: var(--muted); padding: 6px 0; border-bottom: 1px solid transparent; }
+.site-nav a:hover { color: var(--signal); }
+.site-nav a[aria-current="page"] { color: var(--ink); border-bottom-color: var(--signal); }
+.status-chip { margin-left: auto; font: 600 9.5px/1 var(--mono); letter-spacing: .12em;
+  text-transform: uppercase; color: var(--muted); border: 1px solid var(--line-strong);
+  border-radius: 999px; padding: 8px 11px; white-space: nowrap; }
+
+.page-head { padding: clamp(34px, 5vw, 58px) 0 30px; }
+.eyebrow { font: 600 10.5px/1.4 var(--mono); letter-spacing: .16em; text-transform: uppercase;
+  color: var(--signal); }
+.page-head h1 { margin-top: 16px; font: 400 clamp(34px, 4.6vw, 54px)/1.04 var(--serif);
+  letter-spacing: -.015em; text-wrap: balance; }
+.lede { margin-top: 18px; font: 400 clamp(19px, 1.5vw, 22px)/1.5 var(--serif);
+  color: var(--muted); max-width: 62ch; text-wrap: pretty; }
+.page-head .micro { margin-top: 18px; }
+
+h2 { margin: 48px 0 18px; padding-top: 14px; border-top: 1px solid var(--ink);
+  font: 600 11px/1.4 var(--mono); letter-spacing: .14em; text-transform: uppercase;
+  color: var(--ink); }
+h3 { font: 600 10.5px/1.4 var(--mono); letter-spacing: .11em; text-transform: uppercase;
+  color: var(--muted); margin-bottom: 8px; }
+
+.micro, .meta, .muted { font: 400 12px/1.55 var(--mono); color: var(--muted); }
+.micro { font-size: 10.5px; letter-spacing: .08em; text-transform: uppercase; }
+.claim { font: italic 400 17px/1.5 var(--serif); color: var(--ink-soft); max-width: 62ch; }
+.caveat { margin-top: 22px; padding-left: 14px; border-left: 2px solid var(--signal);
+  font: 400 12.5px/1.6 var(--mono); color: var(--muted); max-width: 74ch; }
+.textlink { display: inline-block; font: 600 11px/1.4 var(--mono); letter-spacing: .06em;
+  text-transform: uppercase; color: var(--signal); border-bottom: 1px solid currentColor;
+  padding-bottom: 3px; }
+.textlink:hover { color: var(--ink); }
+
+.note { margin: 18px 0; padding-left: 14px; border-left: 2px solid var(--signal);
+  font: 400 13px/1.65 var(--sans); color: var(--ink-soft); max-width: 74ch; }
+.note p { margin-bottom: 8px; }
+.warn { margin: 18px 0; padding: 12px 14px; border-left: 2px solid #b91c1c;
+  background: rgb(185 28 28 / 5%); font: 400 12.5px/1.6 var(--mono); color: var(--ink-soft); }
+
+/* Stat rows --------------------------------------------------------------- */
+
+.statrow { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 22px; margin-top: 34px; padding-top: 20px; border-top: 1px solid var(--line); }
+.statrow div { min-width: 0; }
+.statrow dt { font: 600 9.5px/1.4 var(--mono); letter-spacing: .11em; text-transform: uppercase;
+  color: var(--muted); margin-bottom: 8px; }
+.statrow dd { font: 500 clamp(26px, 2.4vw, 34px)/1 var(--mono); letter-spacing: -.04em;
+  color: var(--ink); font-variant-numeric: tabular-nums; }
+.statrow small { display: block; margin-top: 8px; font: 400 11.5px/1.45 var(--mono);
+  color: var(--muted); }
+
+/* Signature map ----------------------------------------------------------- */
+
+.map { margin-top: 40px; border: 1px solid var(--line); background: var(--paper-card);
+  border-radius: 2px; padding: clamp(18px, 2.4vw, 30px); }
+.map__head { display: flex; align-items: baseline; justify-content: space-between;
+  gap: 12px 24px; flex-wrap: wrap; }
+.map__legend { display: flex; gap: 16px; flex-wrap: wrap; }
+.map__legend span { display: inline-flex; align-items: center; gap: 7px;
+  font: 600 9.5px/1 var(--mono); letter-spacing: .11em; text-transform: uppercase;
+  color: var(--muted); }
+.map__legend i { width: 8px; height: 8px; border-radius: 50%; background: var(--ink); }
+.map__legend i.point--memoryless { background: var(--blue); }
+.map__legend i.point--short { background: var(--amber-bright); }
+.map__legend i.point--long { background: var(--signal); }
+.map__legend i.point--structural { background: var(--ink); }
+.map__legend i.is-null { background: transparent; box-shadow: inset 0 0 0 1.5px var(--muted); }
+.map svg { margin-top: 14px; width: 100%; }
+.map .grid-line { stroke: var(--line); stroke-width: 1; }
+.map .point { fill: var(--ink); }
+.map .point--memoryless { fill: var(--blue); }
+.map .point--short { fill: var(--amber-bright); }
+.map .point--long { fill: var(--signal); }
+.map .point--structural { fill: var(--ink); }
+.map .point--null { fill: var(--paper-card); stroke: var(--muted); stroke-width: 1.5; }
+.map .label { font: 500 11px var(--mono); fill: var(--ink-soft); }
+.map .label--null { fill: var(--muted); }
+.map .halo { fill: none; stroke: var(--line); stroke-width: 1; }
+
+/* Lineup ------------------------------------------------------------------ */
+
+.lineup-group { margin-top: 46px; }
+.lineup-group__head { display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap;
+  padding-top: 14px; border-top: 1px solid var(--ink); }
+.lineup-group__head h2 { margin: 0; padding: 0; border: 0; }
+.lineup-group__head p { font: 400 12.5px/1.5 var(--mono); color: var(--muted); margin: 0; }
+
+.mech-row { position: relative; display: grid;
+  grid-template-columns: 34px minmax(0, 1.7fr) minmax(0, 1fr) 170px 104px;
+  gap: 22px; align-items: center; padding: 18px 0; border-bottom: 1px solid var(--line);
+  margin-inline: calc(var(--gutter) * -1); padding-inline: var(--gutter);
+  transition: background-color .15s ease; }
+.mech-row:hover { background: rgb(16 19 24 / 3.5%); }
+.mech-rank { font: 500 11px/1 var(--mono); color: var(--muted-soft);
+  font-variant-numeric: tabular-nums; }
+.mech-name strong { display: block; font: 600 17px/1.3 var(--sans); letter-spacing: -.01em; }
+.mech-name .mech-link::after { content: ""; position: absolute; inset: 0; }
+.mech-claim { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;
+  overflow: hidden; margin-top: 5px; font: italic 400 14px/1.5 var(--serif); color: var(--muted); }
+.mech-meta { display: flex; flex-direction: column; gap: 7px; align-items: flex-start; }
+.mech-control { font: 400 11px/1.5 var(--mono); color: var(--muted); }
+.mech-spark { color: var(--signal); }
+.mech-spark svg { width: 100%; height: auto; overflow: visible; }
+.mech-plain { position: relative; z-index: 1; justify-self: end; font: 600 10px/1.4 var(--mono);
+  letter-spacing: .08em; text-transform: uppercase; color: var(--muted); white-space: nowrap; }
+.mech-plain:hover { color: var(--signal); }
+
+.badge { display: inline-block; border: 1px solid var(--line-strong); border-radius: 999px;
+  padding: 4px 8px; font: 600 8.5px/1 var(--mono); letter-spacing: .08em;
+  text-transform: uppercase; color: var(--muted); white-space: nowrap; }
+.badge.implemented { color: #166534; border-color: rgb(22 101 52 / 30%);
+  background: rgb(22 101 52 / 6%); }
+.badge.planned { color: var(--amber); border-color: rgb(180 83 9 / 30%);
+  background: rgb(180 83 9 / 6%); }
+.badge.retired { color: #9a3412; border-color: rgb(154 52 18 / 30%);
+  background: rgb(154 52 18 / 6%); }
+
+/* Mechanism page ---------------------------------------------------------- */
+
+.plain-block { margin-top: 18px; padding: 4px 0 22px; border-bottom: 1px solid var(--line);
+  display: grid; gap: 14px; max-width: 74ch; }
+.plain-block p { font: 400 14.5px/1.65 var(--sans); color: var(--ink-soft); margin: 0; }
+.plain-block strong { display: block; margin-bottom: 4px; font: 600 9.5px/1.4 var(--mono);
+  letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+
+.null-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.null-chip { display: inline-flex; align-items: baseline; gap: 8px; border: 1px solid var(--line);
+  background: var(--paper-card); border-radius: 999px; padding: 7px 12px;
+  font: 400 11.5px/1.4 var(--mono); color: var(--muted); }
+.null-chip b { font-weight: 600; color: var(--ink); }
+.null-chip .state { font-weight: 600; letter-spacing: .06em; text-transform: uppercase;
+  font-size: 9.5px; }
+.null-chip.is-distinct .state { color: #166534; }
+.null-chip.is-inside .state { color: var(--signal); }
+
+.regime-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.regime-card { border: 1px solid var(--line); background: var(--paper-card); border-radius: 2px;
+  padding: 16px; display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.regime-label { font: 600 9.5px/1.4 var(--mono); letter-spacing: .14em;
+  text-transform: uppercase; color: var(--signal); }
+.regime-value { margin-top: 4px; font: 500 22px/1.2 var(--mono); letter-spacing: -.02em;
+  color: var(--ink); font-variant-numeric: tabular-nums; }
+.regime-value span { display: block; margin-bottom: 6px; font: 600 9.5px/1.4 var(--mono);
+  letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+
+.trace { color: var(--signal); }
+.trace--concentration { color: var(--ink-soft); }
+.trace--returns { color: var(--blue); }
+.trace figcaption { font: 600 8.5px/1.4 var(--mono); letter-spacing: .12em;
+  text-transform: uppercase; color: var(--muted); margin-bottom: 4px; }
+.trace svg, .mech-spark svg { width: 100%; height: auto; overflow: visible; }
+.trace polyline, .mech-spark polyline { fill: none; stroke: currentColor; stroke-width: 1.5;
+  stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+.trace .trace-area, .mech-spark .trace-area { stroke: none; fill: url(#fill-signal); }
+.trace--concentration .trace-area { fill: url(#fill-ink); }
+.trace--returns .trace-area { fill: url(#fill-blue); }
+.trace .trace-base, .mech-spark .trace-base { stroke: var(--line); stroke-width: 1;
+  vector-effect: non-scaling-stroke; }
+
+.detail-stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px;
+  background: var(--line); border: 1px solid var(--line); }
+.detail-stats div { background: var(--paper); padding: 10px 12px; min-width: 0; }
+.detail-stats dt { font: 600 8.5px/1.4 var(--mono); letter-spacing: .08em;
+  text-transform: uppercase; color: var(--muted); }
+.detail-stats dd { margin-top: 4px; font: 500 15px/1 var(--mono); color: var(--ink);
+  font-variant-numeric: tabular-nums; }
+
+.data-table { border-top: 1px solid var(--line); padding-top: 12px; }
+.data-table summary { cursor: pointer; font: 600 10px/1.5 var(--mono); letter-spacing: .08em;
+  text-transform: uppercase; color: var(--muted); }
+.data-table summary:hover { color: var(--signal); }
+.data-table[open] summary { color: var(--ink); }
+.data-table table { width: 100%; border-collapse: collapse; margin-top: 12px; border: 0;
+  background: transparent; }
+.data-table th, .data-table td { text-align: left; padding: 5px 4px; border-bottom: 1px solid var(--line);
+  font: 400 11px/1.4 var(--mono); }
+.data-table th { font-weight: 600; color: var(--muted); font-size: 9px; letter-spacing: .1em;
+  text-transform: uppercase; }
+.data-table td.num { text-align: right; font-variant-numeric: tabular-nums; }
+.data-table td.masked { color: var(--muted-soft); }
+.data-table a { border-bottom: 1px solid var(--line-strong); }
+
+/* Discrimination matrix ---------------------------------------------------- */
+
+.matrix-scale { display: flex; align-items: center; gap: 12px; margin: 22px 0 10px;
+  flex-wrap: wrap; }
+.matrix-scale__bar { flex: 1 1 220px; max-width: 320px; height: 10px;
+  border: 1px solid var(--line); }
+.matrix { width: auto; border: 0; background: transparent; }
+.matrix th, .matrix td { padding: 5px 4px; font: 400 10.5px/1.3 var(--mono);
+  text-align: right; border: 0; white-space: nowrap; text-transform: none;
+  letter-spacing: 0; }
+.matrix thead th { font-size: 9px; letter-spacing: .06em; color: var(--muted);
+  font-weight: 600; padding-bottom: 8px; }
+.matrix tbody th { position: sticky; left: 0; z-index: 1; text-align: left;
+  padding-right: 12px; font-weight: 600; color: var(--ink); background: var(--paper-card); }
+.matrix tbody td { border: 1px solid var(--paper-card); font-variant-numeric: tabular-nums; }
+.matrix tbody td.muted { color: var(--muted-soft); }
+.matrix-legend { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 6px 22px; margin-top: 20px; }
+.matrix-legend div { display: flex; gap: 10px; align-items: baseline; min-width: 0; }
+.matrix-legend dt { font: 600 10.5px/1.4 var(--mono); color: var(--signal); }
+.matrix-legend dd { margin: 0; font: 400 12px/1.45 var(--sans); color: var(--ink-soft); }
+
+/* Tables, cards, panels --------------------------------------------------- */
+
+table { border-collapse: collapse; width: 100%; background: var(--paper-card);
+  border: 1px solid var(--line); }
+th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line);
+  font-size: 12.5px; }
+th { background: transparent; font: 600 9.5px/1.4 var(--mono); letter-spacing: .1em;
+  text-transform: uppercase; color: var(--muted); border-bottom: 1px solid var(--line-strong); }
+td.num { font: 12px var(--mono); font-variant-numeric: tabular-nums; }
+td.masked { color: var(--muted-soft); }
+.table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: thin;
+  border: 1px solid var(--line); background: var(--paper-card); }
+.table-scroll table { border: 0; }
+.table-scroll th, .table-scroll td { white-space: nowrap; }
+
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 14px; }
+.card, .panel { background: var(--paper-card); border: 1px solid var(--line); border-radius: 2px;
+  padding: 16px; }
+.panel { margin: 12px 0; }
+.card-head { display: flex; align-items: baseline; gap: 8px; }
+.rank { font: 600 11px var(--mono); color: var(--muted-soft); }
+.regime { margin: 26px 0; }
+.control { font: 400 11px var(--mono); color: var(--muted); margin-left: 10px;
+  text-transform: none; letter-spacing: 0; }
+
+.gloss-jump { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 18px;
+  margin: 24px 0 4px; padding: 12px 0; border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line); }
+.gloss-jump .micro { font-size: 9px; letter-spacing: .12em; margin-left: 8px; }
+.gloss-jump .micro:first-child { margin-left: 0; }
+.gloss-jump a { font: 600 11px/1.4 var(--mono); letter-spacing: .02em; color: var(--ink);
+  border-bottom: 1px solid var(--line-strong); padding-bottom: 2px; }
+.gloss-jump a:hover { color: var(--signal); border-color: var(--signal); }
+
+.gloss-groups { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px 56px; align-items: start; margin-top: 6px; }
+.gloss-group { min-width: 0; }
+.gloss-group > h3 { margin: 0; padding: 12px 0 4px; border-top: 1px solid var(--ink);
+  font: 600 10.5px/1.4 var(--mono); letter-spacing: .14em; text-transform: uppercase;
+  color: var(--ink); }
+.gloss-group dl { margin: 0; }
+.gloss-entry { padding: 14px 0 15px; border-bottom: 1px solid var(--line);
+  scroll-margin-top: 24px; }
+.gloss-entry:last-child { border-bottom: 0; }
+.gloss-entry dt { font: 600 13.5px/1.45 var(--sans); color: var(--ink); }
+.gloss-entry dt span { font: 400 13px var(--sans); color: var(--muted); }
+.gloss-entry dd { margin: 4px 0 0; color: var(--ink-soft); font: 400 13px/1.6 var(--sans); }
+.gloss-entry .high-low { display: block; color: var(--muted); font-style: italic; margin-top: 3px; }
+.gloss-entry .misread { display: block; color: var(--muted); margin-top: 4px; }
+.gloss-entry .misread b { font-weight: 600; color: var(--ink-soft); }
+.gloss-entry:target { background: var(--signal-soft); outline: 6px solid var(--signal-soft); }
+
+.family-block { margin-top: 30px; }
+.family-head { display: flex; align-items: baseline; gap: 12px; padding: 12px 0 4px;
+  border-top: 1px solid var(--ink); }
+.family-head h3 { margin: 0; font: 600 10.5px/1.4 var(--mono); letter-spacing: .14em;
+  text-transform: uppercase; color: var(--ink); }
+.family-head .micro { margin-left: auto; font-size: 9px; }
+.family-head .to-top { font: 600 9.5px/1.4 var(--mono); letter-spacing: .08em;
+  text-transform: uppercase; color: var(--muted); }
+.family-head .to-top:hover { color: var(--signal); }
+.family-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 46px; align-items: start; margin: 0; }
+
+.start-actions { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 12px; margin: 14px 0; }
+.start-actions .card p { font-size: 13px; }
+
+.toc { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 22px; margin-top: 26px;
+  padding: 14px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.toc a { font: 600 10.5px/1.4 var(--mono); letter-spacing: .1em; text-transform: uppercase;
+  color: var(--muted); }
+.toc a:hover { color: var(--signal); }
+.toc a.toc-ref { margin-left: auto; color: var(--signal); border-bottom: 1px solid currentColor;
+  padding-bottom: 2px; }
+
+.how { margin: 18px 0 8px; border: 1px solid var(--line); background: var(--paper-card);
+  border-radius: 2px; padding: clamp(18px, 2.4vw, 30px); }
+.how-steps { display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.45fr) minmax(0, 1fr) minmax(0, 1fr); gap: 0;
+  list-style: none; margin: 0; padding: 0; }
+.how-step { min-width: 0; margin: 0; padding: 0 20px 0 0; }
+.how-step + .how-step { padding-left: 20px; border-left: 1px solid var(--line); }
+.how-num { display: block; font: 600 10px/1 var(--mono); letter-spacing: .12em;
+  color: var(--signal); margin-bottom: 10px; }
+.how-step h3 { margin: 0 0 6px; font: 600 10px/1.4 var(--mono); letter-spacing: .12em;
+  text-transform: uppercase; color: var(--ink); }
+.how-step p { margin: 0 0 8px; font: 400 12.5px/1.55 var(--sans); color: var(--ink-soft);
+  max-width: none; }
+.how-step p b { color: var(--ink); }
+.how-step .micro { font-size: 9.5px; }
+.how-regimes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px;
+  margin-bottom: 8px; }
+.how-regime { border: 1px solid var(--line); background: var(--paper); padding: 6px;
+  min-width: 0; }
+.how-regime .regime-label { font-size: 8px; letter-spacing: .08em; }
+.how-val { margin: 3px 0 4px; font: 500 12px/1.1 var(--mono); color: var(--ink); }
+.how-spark { display: block; color: var(--signal); }
+.how-spark svg { width: 100%; height: auto; }
+.how-facts { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 10px; margin: 0 0 8px; }
+.how-facts div { border-top: 1px solid var(--line); padding-top: 5px; min-width: 0; }
+.how-facts dt { font: 600 8px/1.3 var(--mono); letter-spacing: .08em; text-transform: uppercase;
+  color: var(--muted); }
+.how-facts dd { margin-top: 3px; font: 500 12px/1.1 var(--mono); color: var(--ink); }
+.how .null-chips { flex-direction: column; align-items: stretch; margin-top: 0; }
+.how .null-chip { flex-wrap: wrap; border-radius: 2px; font-size: 10.5px; padding: 6px 8px; }
+.how figcaption { margin-top: 20px; }
+
+.suspect-grid { list-style: none; padding: 0; margin: 18px 0 0; display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 48px; }
+.suspect { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 8px;
+  align-items: baseline; margin: 0; padding: 9px 0; border-bottom: 1px solid var(--line); }
+.suspect .mech-rank { font: 500 10.5px/1.4 var(--mono); color: var(--muted-soft); }
+.suspect a { font: 600 14px/1.45 var(--sans); color: var(--ink); }
+.suspect a:hover { color: var(--signal); }
+
+/* View layer --------------------------------------------------------------- */
+
+.view-tabs { display: inline-flex; gap: 2px; padding: 3px; border: 1px solid var(--line);
+  border-radius: 2px; background: var(--paper-deep); flex-wrap: wrap; margin: 18px 0 14px; }
+.view-tabs button { border: 0; background: transparent; color: var(--muted); border-radius: 2px;
+  padding: 8px 12px; font: 600 10px/1 var(--mono); letter-spacing: .06em; text-transform: uppercase;
+  cursor: pointer; }
+.view-tabs button:hover { color: var(--ink); }
+.view-tabs button.active { background: var(--ink); color: var(--paper); }
+.view-controls { display: flex; gap: 12px; align-items: center; margin: 10px 0 16px; flex-wrap: wrap; }
+.view-controls label { font: 600 10px/1 var(--mono); letter-spacing: .12em; text-transform: uppercase;
+  color: var(--muted); }
+.view-panel { display: none; }
+.view-panel.active { display: block; }
+.view-note { color: var(--muted); font: 400 13px/1.6 var(--sans); margin: 0 0 12px; max-width: 74ch; }
+.view-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.view-grid canvas, .view-wide canvas { width: 100%; height: auto; border: 1px solid var(--line);
+  border-radius: 2px; background: var(--paper-card); }
+.view-wide { margin: 10px 0 20px; }
+@media (max-width: 900px) { .view-grid { grid-template-columns: 1fr; } }
+
+/* Static ecosystem page ---------------------------------------------------- */
+
+body:not(.live) .alife-head label, body:not(.live) .alife-controls label,
+body:not(.live) .ab-controls label { font: 600 10px/1 var(--mono); letter-spacing: .12em;
+  text-transform: uppercase; color: var(--muted); }
+body:not(.live) .alife-head select { font: 600 13px var(--sans); padding: 9px 12px;
+  border: 1px solid var(--line-strong); border-radius: 2px; background: var(--paper-card);
+  color: var(--ink); }
+body:not(.live) .alife-controls button, body:not(.live) .alife-controls select,
+body:not(.live) .ab-controls button, body:not(.live) .ab-controls select {
+  font: 600 10.5px/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; padding: 10px 14px;
+  border: 1px solid var(--line-strong); border-radius: 999px; background: var(--paper-card);
+  color: var(--ink); cursor: pointer; }
+body:not(.live) .alife-controls input[type=range] { accent-color: var(--signal); }
+body:not(.live) .alife-world canvas, body:not(.live) .ab-world canvas { border-radius: 2px;
+  background: var(--paper-card); }
+body:not(.live) .ab-card, body:not(.live) .ab-algo, body:not(.live) .ab-read,
+body:not(.live) .ab-drawer, body:not(.live) .ab-timeline, body:not(.live) .investor-lens {
+  border-radius: 2px; background: var(--paper-card); }
+body:not(.live) .ab-read { border-left-color: var(--signal); }
+body:not(.live) .ab-badge { background: var(--ink); }
+body:not(.live) .ab-h2 { font: 600 11px/1.4 var(--mono); letter-spacing: .14em;
+  text-transform: uppercase; color: var(--ink); margin: 30px 0 10px; }
+
+/* Film -------------------------------------------------------------------- */
+
+.film-head { display: flex; gap: 14px; align-items: center; margin: 14px 0; flex-wrap: wrap; }
+.film-head label, .film-controls span { font: 600 10px/1 var(--mono); letter-spacing: .12em;
+  text-transform: uppercase; color: var(--muted); }
+.film-head select, .view-controls select { font: 600 13px var(--sans); padding: 9px 12px;
+  border: 1px solid var(--line-strong); border-radius: 2px; background: var(--paper-card);
+  color: var(--ink); }
+.film-controls { display: flex; gap: 14px; align-items: center; margin: 12px 0 18px;
+  flex-wrap: wrap; }
+.film-controls input[type=range] { flex: 1; min-width: 240px; max-width: 520px;
+  accent-color: var(--signal); }
+.film-controls button { font: 600 10.5px/1 var(--mono); letter-spacing: .1em;
+  text-transform: uppercase; padding: 10px 14px; border: 1px solid var(--line-strong);
+  border-radius: 999px; background: var(--paper-card); color: var(--ink); cursor: pointer; }
+.film-controls button:hover { border-color: var(--signal); color: var(--signal); }
+.film-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.film-grid canvas { width: 100%; height: auto; border: 1px solid var(--line); border-radius: 2px;
+  background: var(--paper-card); }
+
+footer { color: var(--muted); font: 400 11px/1.7 var(--mono); padding: 34px var(--gutter) 56px;
+  margin-top: 56px; border-top: 1px solid var(--line); max-width: var(--max); }
+
+@media (max-width: 1080px) {
+  .mech-row { grid-template-columns: 30px minmax(0, 1fr) 150px; }
+  .mech-meta, .mech-plain { grid-column: 2 / -1; justify-self: start; }
+  .mech-spark { grid-column: 3; grid-row: 1; }
+}
+@media (max-width: 900px) {
+  .regime-grid, .film-grid, .gloss-groups { grid-template-columns: 1fr; }
+  .suspect-grid { grid-template-columns: 1fr; }
+  .how-steps { grid-template-columns: 1fr 1fr; gap: 20px 0; }
+  .how-step, .how-step + .how-step { padding: 0; border-left: 0; }
+  .how-step:nth-child(even) { padding-left: 20px; border-left: 1px solid var(--line); }
+  .table-scroll table { min-width: 900px; }
+  .site-nav { gap: 14px; }
+  .status-chip { margin-left: 0; }
+}
+@media (max-width: 560px) {
+  .family-list, .gloss-groups, .how-steps, .suspect-grid { grid-template-columns: 1fr; }
+  .how-steps { gap: 20px; }
+  .how-step:nth-child(even) { padding-left: 0; border-left: 0; }
+  .mech-row { grid-template-columns: 26px minmax(0, 1fr); gap: 12px; }
+  .mech-spark { grid-column: 1 / -1; grid-row: auto; }
+}
+@media (prefers-reduced-motion: reduce) { .mech-row { transition: none; } }
+</style></head>
+<body><div class="showcase-bar" style="background:#f7f4ee;border-bottom:1px solid #d9d1c1"><div style="max-width:1240px;margin:0 auto;padding:12px clamp(20px, 4vw, 48px);display:flex;align-items:center;gap:14px;font:600 10px/1.4 ui-monospace,Menlo,monospace;letter-spacing:.08em;text-transform:uppercase"><a class="showcase-return" href="../index.html" style="color:#101318;text-decoration:none">RALN.</a><span style="color:#5e6570">Research appendix</span><a class="showcase-return" href="../index.html" style="margin-left:auto;color:#c2410c;text-decoration:none">← Showcase</a></div></div>
+<svg width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute"><linearGradient id="fill-signal" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c2410c" stop-opacity="0.24"/><stop offset="1" stop-color="#c2410c" stop-opacity="0"/></linearGradient><linearGradient id="fill-ink" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#252a33" stop-opacity="0.14"/><stop offset="1" stop-color="#252a33" stop-opacity="0"/></linearGradient><linearGradient id="fill-blue" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2f6bff" stop-opacity="0.20"/><stop offset="1" stop-color="#2f6bff" stop-opacity="0"/></linearGradient></svg>
+<header class="site-head" id="top">
+<a class="wordmark" href="index.html">RALN<span>.</span></a>
+<nav class="site-nav" aria-label="Atlas sections"><a href="start.html">start here</a><a href="glossary.html" aria-current="page">glossary</a><a href="index.html">mechanism lab</a><a href="matrix.html">matrix</a><a href="film.html">films</a><a href="views.html">views</a><a href="alife.html">ecosystem</a><a href="alife-ab.html">A/B ensemble</a></nav>
+<span class="status-chip">INTERNAL RESEARCH INSTRUMENT — NOT EVIDENCE</span>
+</header>
+<main>
+<div class="page-head">
+<p class="eyebrow">Reference</p>
+<h1>Glossary</h1>
+<p class="lede">The terms the lab uses and the 21 numbers in the fingerprint. The orientation guide is Start here.</p>
+
+</div>
+
+<nav class="gloss-jump" aria-label="Glossary index"><span class="micro">terms</span><a href="#terms-how">How the lab works</a><a href="#terms-result">What a result means</a><span class="micro">the 21 numbers</span><a href="#family-level">Level · 4</a><a href="#family-memory">Memory · 7</a><a href="#family-tail">Tail · 4</a><a href="#family-structure">Structure · 6</a></nav>
+<section id="terms">
+<h2>The terms you need</h2>
+<div class="gloss-groups"><div class="gloss-group" id="terms-how"><h3>How the lab works</h3><dl><div class="gloss-entry" id="term-mechanism"><dt>Mechanism</dt><dd>A candidate rule that could make attention move. It is a hypothesis about how a shift happens, not a claim that it happened in a real market.<span class="misread"><b>Don’t conclude:</b> A mechanism that fits the lab is not evidence about real retail.</span></dd></div><div class="gloss-entry" id="term-control-knob"><dt>Control knob <span>(Control parameter)</span></dt><dd>The one setting the experiment turns up and down to put a mechanism in a calm, critical, or extreme situation.<span class="high-low">Low is the quiescent regime; high is the runaway regime.</span><span class="misread"><b>Don’t conclude:</b> The knob is a comparison device, not a calibrated policy lever.</span></dd></div><div class="gloss-entry" id="term-regime"><dt>Regime</dt><dd>One setting of the control knob. The lab uses three: quiescent, critical, and runaway.<span class="high-low">Quiescent is calm, critical is near a transition, runaway is the extreme case.</span><span class="misread"><b>Don’t conclude:</b> The three regimes are chosen for comparison; they are not a forecast.</span></dd></div><div class="gloss-entry" id="term-signature"><dt>Signature <span>(Signature vector)</span></dt><dd>A 21-number fingerprint of one run: how much happened, how it moved, how fat the tails were, and how attention was arranged.<span class="misread"><b>Don’t conclude:</b> A fingerprint describes a trace; it is not a verdict or a probability.</span></dd></div><div class="gloss-entry" id="term-family"><dt>Family <span>(Signature family)</span></dt><dd>A group of statistics that answer the same kind of question: level, memory, tail, or structure.<span class="misread"><b>Don’t conclude:</b> Families are averaged with equal weight; no family is a headline.</span></dd></div><div class="gloss-entry" id="term-null"><dt>Null <span>(Discrimination null)</span></dt><dd>A deliberately boring baseline. N5 is a pure memory process; N6 is neutral drift. If a mechanism&#x27;s fingerprint falls inside a null&#x27;s seed band, it is not distinguishable from that baseline.<span class="misread"><b>Don’t conclude:</b> Passing a null does not make a mechanism true; it only means it is not the null.</span></dd></div><div class="gloss-entry" id="term-seed-band"><dt>Seed Band <span>(Seed-variation band)</span></dt><dd>The run-to-run spread of a fingerprint when only the random seed changes. It is the noise floor for comparison.<span class="high-low">A distance below the band is not meaningful; above it, it may be.</span><span class="misread"><b>Don’t conclude:</b> The band is not a confidence interval and the seeds are not a sample.</span></dd></div><div class="gloss-entry" id="term-activity-time"><dt>Activity Time</dt><dd>A clock that advances when something is happening, not when a calendar day passes. Quiet periods count for less.<span class="misread"><b>Don’t conclude:</b> Activity time makes runs comparable; it does not make them causal.</span></dd></div></dl></div><div class="gloss-group" id="terms-result"><h3>What a result means</h3><dl><div class="gloss-entry" id="term-dead-knob"><dt>Dead Knob</dt><dd>A control that does not change the fingerprint beyond the seed noise. The regimes look different, but the measurement cannot tell them apart.<span class="misread"><b>Don’t conclude:</b> A dead knob is a result, not a bug; it is reported, not quietly tuned.</span></dd></div><div class="gloss-entry" id="term-redundancy"><dt>Redundancy <span>(Redundant mechanism)</span></dt><dd>Two mechanisms whose fingerprints sit inside each other&#x27;s seed bands. The lab cannot tell them apart, so the more expensive one earns its place only if it predicts something the other cannot.<span class="misread"><b>Don’t conclude:</b> Redundancy is a statement about this signature, not about the world.</span></dd></div><div class="gloss-entry" id="term-one-seed"><dt>One Seed <span>(Single path)</span></dt><dd>One seed is one possible path, not an ensemble. The views page is where the seed fan and the 10–90% band live.<span class="misread"><b>Don’t conclude:</b> A single trace can look compelling and still be noise.</span></dd></div><div class="gloss-entry" id="term-evidence"><dt>Evidence <span>(Not evidence)</span></dt><dd>The lab is not evidence. It produces hypotheses and comparisons below the evidence line; a real claim needs a pre-registered moment and a new ADR.<span class="misread"><b>Don’t conclude:</b> Do not put a lab number in a committee result or a gate artifact.</span></dd></div><div class="gloss-entry" id="term-discrimination"><dt>Discrimination</dt><dd>The job of the lab: can two mechanisms be told apart by their fingerprints, or is the difference smaller than the seed noise?<span class="misread"><b>Don’t conclude:</b> Discrimination is not prediction and not significance testing.</span></dd></div><div class="gloss-entry" id="term-view-model"><dt>View vs model <span>(View versus model)</span></dt><dd>A view only redraws an existing run. A model has its own dynamics. The lab is a model; the atlas pages are views.<span class="misread"><b>Don’t conclude:</b> A second model cannot be presented as a view of the first.</span></dd></div></dl></div></div>
+</section>
+
+<section id="numbers">
+<h2>The 21 numbers</h2>
+<p class="meta">Each number answers one kind of question. The families are averaged with
+equal weight, so no single headline number decides a comparison. A masked value is
+undefined for that run, not zero.</p>
+<div class="family-block" id="family-level"><div class="family-head"><h3>Level</h3><span class="micro">4 statistics</span><a class="to-top" href="#top">↑ top</a></div><dl class="family-list"><div class="gloss-entry" id="stat-activity-mean"><dt>activity mean <span>(Mean activity)</span></dt><dd>The average amount of activity in the run.<span class="high-low">High means a busy regime; low means a quiet one. It is a scale, not a score.</span><span class="misread"><b>Don’t conclude:</b> A high average is not automatically a crisis.</span></dd></div><div class="gloss-entry" id="stat-activity-cv"><dt>activity cv <span>(Coefficient of variation)</span></dt><dd>How uneven activity is: its standard deviation divided by its mean.<span class="high-low">High means bursty; low means steady.</span><span class="misread"><b>Don’t conclude:</b> Burstiness is not the same as a trend.</span></dd></div><div class="gloss-entry" id="stat-concentration-mean"><dt>concentration mean <span>(Herfindahl index)</span></dt><dd>How lopsided attention is on average. One divided by the number of units is perfectly spread; one means everything on one unit.<span class="high-low">High means a few units hold the attention; low means it is spread.</span><span class="misread"><b>Don’t conclude:</b> High concentration is not automatically bad — it is fragile.</span></dd></div><div class="gloss-entry" id="stat-concentration-vol"><dt>concentration vol <span>(Concentration volatility)</span></dt><dd>How much the lopsidedness moves over the run.<span class="high-low">High means the allocation keeps changing shape; low means it is stable.</span><span class="misread"><b>Don’t conclude:</b> A stable concentration can still hide units swapping underneath.</span></dd></div></dl></div><div class="family-block" id="family-memory"><div class="family-head"><h3>Memory</h3><span class="micro">7 statistics</span><a class="to-top" href="#top">↑ top</a></div><dl class="family-list"><div class="gloss-entry" id="stat-hurst-activity"><dt>hurst activity <span>(Hurst exponent (DFA))</span></dt><dd>A memory estimate. 0.5 is no memory; above 0.5 is persistent; below 0.5 is anti-persistent.<span class="high-low">Higher means shocks leave a longer shadow; lower means they alternate.</span><span class="misread"><b>Don’t conclude:</b> It is not identifiable on short episode windows; the lab returns masked below 64.</span></dd></div><div class="gloss-entry" id="stat-ac1-activity"><dt>ac1 activity <span>(Lag-1 autocorrelation)</span></dt><dd>The correlation between activity at one step and the next.<span class="high-low">High is momentum; near zero is memoryless; negative alternates.</span><span class="misread"><b>Don’t conclude:</b> One-step memory is not the same as long memory.</span></dd></div><div class="gloss-entry" id="stat-dwell-mean"><dt>dwell mean <span>(Mean dwell)</span></dt><dd>The average length of the dwell events recorded by the engine.<span class="high-low">High means sticky states; low means fleeting ones.</span><span class="misread"><b>Don’t conclude:</b> It describes recorded events, not every unit&#x27;s private state.</span></dd></div><div class="gloss-entry" id="stat-dwell-cv"><dt>dwell cv <span>(Dwell coefficient of variation)</span></dt><dd>How uneven the dwell times are.<span class="high-low">High means a mix of very short and very long stays.</span><span class="misread"><b>Don’t conclude:</b> A high average can hide a few very long events.</span></dd></div><div class="gloss-entry" id="stat-recovery-time"><dt>recovery time <span>(Half-recovery time)</span></dt><dd>How long it takes to recover half of a drawdown.<span class="high-low">High means slow recovery; low means quick.</span><span class="misread"><b>Don’t conclude:</b> A quick price recovery does not mean depth recovered.</span></dd></div><div class="gloss-entry" id="stat-median-crossing-rate"><dt>median crossing rate <span>(Median-crossing rate)</span></dt><dd>How often activity crosses its own median.<span class="high-low">High means flicker; low means long excursions.</span><span class="misread"><b>Don’t conclude:</b> A crossing rate is not a cycle length.</span></dd></div><div class="gloss-entry" id="stat-hysteresis-width"><dt>hysteresis width <span>(Hysteresis width)</span></dt><dd>How far the control must be pushed back before the state flips back. Wide means sticky; zero means reversible.<span class="high-low">High means exit and re-entry happen at different settings.</span><span class="misread"><b>Don’t conclude:</b> It is only meaningful when the run actually traces a loop.</span></dd></div></dl></div><div class="family-block" id="family-tail"><div class="family-head"><h3>Tail</h3><span class="micro">4 statistics</span><a class="to-top" href="#top">↑ top</a></div><dl class="family-list"><div class="gloss-entry" id="stat-tail-index"><dt>tail index <span>(Hill tail index)</span></dt><dd>How fat the return tail is, estimated from the largest moves.<span class="high-low">Low means a fatter tail; high means a thinner one.</span><span class="misread"><b>Don’t conclude:</b> It needs enough observations; otherwise it is masked.</span></dd></div><div class="gloss-entry" id="stat-jump-intensity"><dt>jump intensity <span>(Jump intensity)</span></dt><dd>The share of returns that are jumps beyond a robust threshold.<span class="high-low">High means a jumpier path.</span><span class="misread"><b>Don’t conclude:</b> A jump in one path can be a one-off, not a rate.</span></dd></div><div class="gloss-entry" id="stat-excess-kurtosis"><dt>excess kurtosis <span>(Excess kurtosis)</span></dt><dd>How much more peaked and fat-tailed the returns are than a normal distribution.<span class="high-low">High means more extreme moves than a bell curve would allow.</span><span class="misread"><b>Don’t conclude:</b> It says nothing about memory; a jumpy but independent series can have it.</span></dd></div><div class="gloss-entry" id="stat-avalanche-exponent"><dt>avalanche exponent <span>(Avalanche exponent)</span></dt><dd>The power-law slope of cascade sizes: how quickly big cascades become rare.<span class="high-low">Lower means more large cascades in the tail.</span><span class="misread"><b>Don’t conclude:</b> It needs at least 20 avalanches; otherwise it is masked.</span></dd></div></dl></div><div class="family-block" id="family-structure"><div class="family-head"><h3>Structure</h3><span class="micro">6 statistics</span><a class="to-top" href="#top">↑ top</a></div><dl class="family-list"><div class="gloss-entry" id="stat-share-turnover"><dt>share turnover <span>(Share turnover)</span></dt><dd>How much the attention vector moves per unit of activity time.<span class="high-low">High means fast reallocation.</span><span class="misread"><b>Don’t conclude:</b> Movement can be proportional rescaling, not a change of leader.</span></dd></div><div class="gloss-entry" id="stat-coherence"><dt>coherence <span>(Coherence)</span></dt><dd>How similarly the units move together.<span class="high-low">High means synchronized; low means independent.</span><span class="misread"><b>Don’t conclude:</b> Synchrony can be common cause, not contagion.</span></dd></div><div class="gloss-entry" id="stat-max-share"><dt>max share <span>(Maximum share)</span></dt><dd>The largest single-unit attention share reached at any point.<span class="high-low">High means at least one unit dominated for a while.</span><span class="misread"><b>Don’t conclude:</b> A maximum is not a typical level.</span></dd></div><div class="gloss-entry" id="stat-share-entropy"><dt>share entropy <span>(Normalized share entropy)</span></dt><dd>How evenly attention is spread. One is perfectly even; zero is all on one unit.<span class="high-low">High means spread; low means concentrated.</span><span class="misread"><b>Don’t conclude:</b> Entropy is the mirror of concentration, not an independent finding.</span></dd></div><div class="gloss-entry" id="stat-rank-rotation"><dt>rank rotation <span>(Rank rotation)</span></dt><dd>How often the ordering of units changes. Zero means the ranking never reorders; one means a complete reversal.<span class="high-low">High means churn in the leaderboard, even if total turnover is low.</span><span class="misread"><b>Don’t conclude:</b> It needs at least three units; otherwise it is masked.</span></dd></div><div class="gloss-entry" id="stat-dominant-persistence"><dt>dominant persistence <span>(Dominant-unit persistence)</span></dt><dd>How long the same unit stays the largest share, as a fraction of the run.<span class="high-low">High means a durable leader; low means leaders rotate.</span><span class="misread"><b>Don’t conclude:</b> It needs at least two units; otherwise it is masked.</span></dd></div></dl></div>
+</section>
+
+</main>
+<footer>INTERNAL RESEARCH INSTRUMENT — NOT EVIDENCE · registry 4f800370d845 · signature 2 · code 0.1.0 · 504 runs · generated 2026-12-16 07:02 UTC<br>Not a view of the evidence model. Not a gate artifact. Not a probability.</footer>
+</body></html>
