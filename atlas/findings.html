@@ -1,0 +1,627 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Findings — mechanism lab</title><style>:root {
+  --paper: #f7f4ee;
+  --paper-deep: #f1ece2;
+  --paper-card: #fffdf8;
+  --ink: #101318;
+  --ink-soft: #252a33;
+  --muted: #5e6570;
+  --muted-soft: #7d838d;
+  --line: #d9d1c1;
+  --line-strong: #bdb3a0;
+  --signal: #c2410c;
+  --signal-bright: #ff7a45;
+  --signal-soft: #f6e2d7;
+  --blue: #2f6bff;
+  --blue-soft: #dce6ff;
+  --amber: #b45309;
+  --amber-bright: #f5a524;
+  --dark: #0b1220;
+  --dark-2: #0e1728;
+  --dark-3: #101a2b;
+  --dark-line: #22304a;
+  --dark-ink: #e9eef6;
+  --dark-muted: #9aaac2;
+  --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+  --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --max: 1240px;
+  --gutter: clamp(20px, 4vw, 48px);
+}
+
+* { box-sizing: border-box; }
+html { background: var(--paper); -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--paper); color: var(--ink);
+  font: 17px/1.65 var(--sans); -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility; overflow-x: hidden; }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: 560px; z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(900px 420px at 14% -12%, rgb(246 226 215 / 75%), transparent 70%),
+    radial-gradient(760px 400px at 88% -18%, rgb(220 230 255 / 60%), transparent 70%); }
+::selection { background: var(--signal); color: var(--paper); }
+:focus-visible { outline: 2px solid var(--signal-bright); outline-offset: 3px; }
+a { color: inherit; text-decoration: none; }
+a:hover { color: var(--signal); }
+h1, h2, h3, h4, p, ul, ol, dl, dd, dt, figure { margin: 0; }
+p { margin: 0 0 14px; max-width: 72ch; }
+ul, ol { margin: 0 0 14px; padding-left: 1.15em; max-width: 72ch; }
+li { margin: 0 0 6px; }
+code { font: 0.86em var(--mono); background: var(--paper-deep); padding: 1px 5px;
+  border-radius: 2px; }
+svg { display: block; max-width: 100%; height: auto; }
+
+header, main, footer { max-width: var(--max); margin: 0 auto; padding: 0 var(--gutter); }
+
+/* Header ------------------------------------------------------------------ */
+
+.site-head { display: flex; align-items: center; gap: 26px; flex-wrap: wrap;
+  padding: 20px 0 16px; border-bottom: 1px solid var(--line); }
+.wordmark { font: 700 18px/1 var(--sans); letter-spacing: .1em; white-space: nowrap; }
+.wordmark span { color: var(--signal); }
+.site-nav { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; }
+.site-nav a { font: 600 10.5px/1 var(--mono); letter-spacing: .13em; text-transform: uppercase;
+  color: var(--muted); padding: 6px 0; border-bottom: 1px solid transparent; }
+.site-nav a:hover { color: var(--signal); }
+.site-nav a[aria-current="page"] { color: var(--ink); border-bottom-color: var(--signal); }
+.record-nav { display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
+  padding-left: 14px; border-left: 1px solid var(--line); }
+.record-nav .record-label { font: 600 8.5px/1 var(--mono); letter-spacing: .12em;
+  text-transform: uppercase; color: var(--muted-soft); }
+.record-nav a { font: 600 9.5px/1 var(--mono); letter-spacing: .11em; text-transform: uppercase;
+  color: var(--muted); padding-bottom: 3px; border-bottom: 1px solid transparent;
+  white-space: nowrap; }
+.record-nav a:hover { color: var(--signal); }
+.record-nav a[aria-current="page"] { color: var(--ink); border-bottom-color: var(--signal); }
+.appendix-back { font: 600 10px/1 var(--mono); letter-spacing: .1em; text-transform: uppercase;
+  color: var(--signal); text-decoration: none; white-space: nowrap;
+  border-bottom: 1px solid currentColor; padding-bottom: 3px; }
+.appendix-back:hover { color: var(--ink); }
+.status-chip { margin-left: auto; font: 600 9.5px/1 var(--mono); letter-spacing: .12em;
+  text-transform: uppercase; color: var(--muted); border: 1px solid var(--line-strong);
+  border-radius: 999px; padding: 8px 11px; white-space: nowrap; }
+
+.page-head { padding: clamp(34px, 5vw, 58px) 0 30px; }
+.eyebrow { font: 600 10.5px/1.4 var(--mono); letter-spacing: .16em; text-transform: uppercase;
+  color: var(--signal); }
+.page-head h1 { margin-top: 16px; font: 400 clamp(34px, 4.6vw, 54px)/1.04 var(--serif);
+  letter-spacing: -.015em; text-wrap: balance; }
+.lede { margin-top: 18px; font: 400 clamp(19px, 1.5vw, 22px)/1.5 var(--serif);
+  color: var(--muted); max-width: 62ch; text-wrap: pretty; }
+.page-head .micro { margin-top: 18px; }
+
+h2 { margin: 48px 0 18px; padding-top: 14px; border-top: 1px solid var(--ink);
+  font: 600 11px/1.4 var(--mono); letter-spacing: .14em; text-transform: uppercase;
+  color: var(--ink); }
+h3 { font: 600 10.5px/1.4 var(--mono); letter-spacing: .11em; text-transform: uppercase;
+  color: var(--muted); margin-bottom: 8px; }
+
+.micro, .meta, .muted { font: 400 12px/1.55 var(--mono); color: var(--muted); }
+.micro { font-size: 10.5px; letter-spacing: .08em; text-transform: uppercase; }
+.claim { font: italic 400 17px/1.5 var(--serif); color: var(--ink-soft); max-width: 62ch; }
+.caveat { margin-top: 22px; padding-left: 14px; border-left: 2px solid var(--signal);
+  font: 400 12.5px/1.6 var(--mono); color: var(--muted); max-width: 74ch; }
+.textlink { display: inline-block; font: 600 11px/1.4 var(--mono); letter-spacing: .06em;
+  text-transform: uppercase; color: var(--signal); border-bottom: 1px solid currentColor;
+  padding-bottom: 3px; }
+.textlink:hover { color: var(--ink); }
+
+.note { margin: 18px 0; padding-left: 14px; border-left: 2px solid var(--signal);
+  font: 400 13px/1.65 var(--sans); color: var(--ink-soft); max-width: 74ch; }
+.note p { margin-bottom: 8px; }
+.warn { margin: 18px 0; padding: 12px 14px; border-left: 2px solid #b91c1c;
+  background: rgb(185 28 28 / 5%); font: 400 12.5px/1.6 var(--mono); color: var(--ink-soft); }
+
+/* Stat rows --------------------------------------------------------------- */
+
+.statrow { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 22px; margin-top: 34px; padding-top: 20px; border-top: 1px solid var(--line); }
+.statrow div { min-width: 0; }
+.statrow dt { font: 600 9.5px/1.4 var(--mono); letter-spacing: .11em; text-transform: uppercase;
+  color: var(--muted); margin-bottom: 8px; }
+.statrow dd { font: 500 clamp(26px, 2.4vw, 34px)/1 var(--mono); letter-spacing: -.04em;
+  color: var(--ink); font-variant-numeric: tabular-nums; }
+.statrow small { display: block; margin-top: 8px; font: 400 11.5px/1.45 var(--mono);
+  color: var(--muted); }
+
+/* Signature map ----------------------------------------------------------- */
+
+.map { margin-top: 40px; border: 1px solid var(--line); background: var(--paper-card);
+  border-radius: 2px; padding: clamp(18px, 2.4vw, 30px); }
+.map__head { display: flex; align-items: baseline; justify-content: space-between;
+  gap: 12px 24px; flex-wrap: wrap; }
+.map__legend { display: flex; gap: 16px; flex-wrap: wrap; }
+.map__legend span { display: inline-flex; align-items: center; gap: 7px;
+  font: 600 9.5px/1 var(--mono); letter-spacing: .11em; text-transform: uppercase;
+  color: var(--muted); }
+.map__legend i { width: 8px; height: 8px; border-radius: 50%; background: var(--ink); }
+.map__legend i.point--memoryless { background: var(--blue); }
+.map__legend i.point--short { background: var(--amber-bright); }
+.map__legend i.point--long { background: var(--signal); }
+.map__legend i.point--structural { background: var(--ink); }
+.map__legend i.is-null { background: transparent; box-shadow: inset 0 0 0 1.5px var(--muted); }
+.map svg { margin-top: 14px; width: 100%; }
+.map .grid-line { stroke: var(--line); stroke-width: 1; }
+.map .point { fill: var(--ink); }
+.map .point--memoryless { fill: var(--blue); }
+.map .point--short { fill: var(--amber-bright); }
+.map .point--long { fill: var(--signal); }
+.map .point--structural { fill: var(--ink); }
+.map .point--null { fill: var(--paper-card); stroke: var(--muted); stroke-width: 1.5; }
+.map .label { font: 500 11px var(--mono); fill: var(--ink-soft); }
+.map .label--null { fill: var(--muted); }
+.map .halo { fill: none; stroke: var(--line); stroke-width: 1; }
+
+/* Lineup ------------------------------------------------------------------ */
+
+.lineup-group { margin-top: 46px; }
+.lineup-group__head { display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap;
+  padding-top: 14px; border-top: 1px solid var(--ink); }
+.lineup-group__head h2 { margin: 0; padding: 0; border: 0; }
+.lineup-group__head p { font: 400 12.5px/1.5 var(--mono); color: var(--muted); margin: 0; }
+
+.mech-row { position: relative; display: grid;
+  grid-template-columns: 34px minmax(0, 1.7fr) minmax(0, 1fr) 170px 104px;
+  gap: 22px; align-items: center; padding: 18px 0; border-bottom: 1px solid var(--line);
+  margin-inline: calc(var(--gutter) * -1); padding-inline: var(--gutter);
+  transition: background-color .15s ease; }
+.mech-row:hover { background: rgb(16 19 24 / 3.5%); }
+.mech-rank { font: 500 11px/1 var(--mono); color: var(--muted-soft);
+  font-variant-numeric: tabular-nums; }
+.mech-name strong { display: block; font: 600 17px/1.3 var(--sans); letter-spacing: -.01em; }
+.mech-name .mech-link::after { content: ""; position: absolute; inset: 0; }
+.mech-claim { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;
+  overflow: hidden; margin-top: 5px; font: italic 400 14px/1.5 var(--serif); color: var(--muted); }
+.mech-meta { display: flex; flex-direction: column; gap: 7px; align-items: flex-start; }
+.mech-control { font: 400 11px/1.5 var(--mono); color: var(--muted); }
+.mech-spark { color: var(--signal); }
+.mech-spark svg { width: 100%; height: auto; overflow: visible; }
+.mech-plain { position: relative; z-index: 1; justify-self: end; font: 600 10px/1.4 var(--mono);
+  letter-spacing: .08em; text-transform: uppercase; color: var(--muted); white-space: nowrap; }
+.mech-plain:hover { color: var(--signal); }
+
+.badge { display: inline-block; border: 1px solid var(--line-strong); border-radius: 999px;
+  padding: 4px 8px; font: 600 8.5px/1 var(--mono); letter-spacing: .08em;
+  text-transform: uppercase; color: var(--muted); white-space: nowrap; }
+.badge.implemented { color: #166534; border-color: rgb(22 101 52 / 30%);
+  background: rgb(22 101 52 / 6%); }
+.badge.planned { color: var(--amber); border-color: rgb(180 83 9 / 30%);
+  background: rgb(180 83 9 / 6%); }
+.badge.retired { color: #9a3412; border-color: rgb(154 52 18 / 30%);
+  background: rgb(154 52 18 / 6%); }
+
+/* Mechanism page ---------------------------------------------------------- */
+
+.plain-block { margin-top: 18px; padding: 4px 0 22px; border-bottom: 1px solid var(--line);
+  display: grid; gap: 14px; max-width: 74ch; }
+.plain-block p { font: 400 14.5px/1.65 var(--sans); color: var(--ink-soft); margin: 0; }
+.plain-block strong { display: block; margin-bottom: 4px; font: 600 9.5px/1.4 var(--mono);
+  letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+
+.null-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.null-chip { display: inline-flex; align-items: baseline; gap: 8px; border: 1px solid var(--line);
+  background: var(--paper-card); border-radius: 999px; padding: 7px 12px;
+  font: 400 11.5px/1.4 var(--mono); color: var(--muted); }
+.null-chip b { font-weight: 600; color: var(--ink); }
+.null-chip .state { font-weight: 600; letter-spacing: .06em; text-transform: uppercase;
+  font-size: 9.5px; }
+.null-chip.is-distinct .state { color: #166534; }
+.null-chip.is-inside .state { color: var(--signal); }
+
+.regime-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.regime-card { border: 1px solid var(--line); background: var(--paper-card); border-radius: 2px;
+  padding: 16px; display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.regime-label { font: 600 9.5px/1.4 var(--mono); letter-spacing: .14em;
+  text-transform: uppercase; color: var(--signal); }
+.regime-value { margin-top: 4px; font: 500 22px/1.2 var(--mono); letter-spacing: -.02em;
+  color: var(--ink); font-variant-numeric: tabular-nums; }
+.regime-value span { display: block; margin-bottom: 6px; font: 600 9.5px/1.4 var(--mono);
+  letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+
+.trace { color: var(--signal); }
+.trace--concentration { color: var(--ink-soft); }
+.trace--returns { color: var(--blue); }
+.trace figcaption { font: 600 8.5px/1.4 var(--mono); letter-spacing: .12em;
+  text-transform: uppercase; color: var(--muted); margin-bottom: 4px; }
+.trace svg, .mech-spark svg { width: 100%; height: auto; overflow: visible; }
+.trace polyline, .mech-spark polyline { fill: none; stroke: currentColor; stroke-width: 1.5;
+  stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+.trace .trace-area, .mech-spark .trace-area { stroke: none; fill: url(#fill-signal); }
+.trace--concentration .trace-area { fill: url(#fill-ink); }
+.trace--returns .trace-area { fill: url(#fill-blue); }
+.trace .trace-base, .mech-spark .trace-base { stroke: var(--line); stroke-width: 1;
+  vector-effect: non-scaling-stroke; }
+
+.detail-stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px;
+  background: var(--line); border: 1px solid var(--line); }
+.detail-stats div { background: var(--paper); padding: 10px 12px; min-width: 0; }
+.detail-stats dt { font: 600 8.5px/1.4 var(--mono); letter-spacing: .08em;
+  text-transform: uppercase; color: var(--muted); }
+.detail-stats dd { margin-top: 4px; font: 500 15px/1 var(--mono); color: var(--ink);
+  font-variant-numeric: tabular-nums; }
+
+.data-table { border-top: 1px solid var(--line); padding-top: 12px; }
+.data-table summary { cursor: pointer; font: 600 10px/1.5 var(--mono); letter-spacing: .08em;
+  text-transform: uppercase; color: var(--muted); }
+.data-table summary:hover { color: var(--signal); }
+.data-table[open] summary { color: var(--ink); }
+.data-table table { width: 100%; border-collapse: collapse; margin-top: 12px; border: 0;
+  background: transparent; }
+.data-table th, .data-table td { text-align: left; padding: 5px 4px; border-bottom: 1px solid var(--line);
+  font: 400 11px/1.4 var(--mono); }
+.data-table th { font-weight: 600; color: var(--muted); font-size: 9px; letter-spacing: .1em;
+  text-transform: uppercase; }
+.data-table td.num { text-align: right; font-variant-numeric: tabular-nums; }
+.data-table td.masked { color: var(--muted-soft); }
+.data-table a { border-bottom: 1px solid var(--line-strong); }
+
+/* Discrimination matrix ---------------------------------------------------- */
+
+.matrix-scale { display: flex; align-items: center; gap: 12px; margin: 22px 0 10px;
+  flex-wrap: wrap; }
+.matrix-scale__bar { flex: 1 1 220px; max-width: 320px; height: 10px;
+  border: 1px solid var(--line); }
+.matrix { width: auto; border: 0; background: transparent; }
+.matrix th, .matrix td { padding: 5px 4px; font: 400 10.5px/1.3 var(--mono);
+  text-align: right; border: 0; white-space: nowrap; text-transform: none;
+  letter-spacing: 0; }
+.matrix thead th { font-size: 9px; letter-spacing: .06em; color: var(--muted);
+  font-weight: 600; padding-bottom: 8px; }
+.matrix tbody th { position: sticky; left: 0; z-index: 1; text-align: left;
+  padding-right: 12px; font-weight: 600; color: var(--ink); background: var(--paper-card); }
+.matrix tbody td { border: 1px solid var(--paper-card); font-variant-numeric: tabular-nums; }
+.matrix tbody td.muted { color: var(--muted-soft); }
+.matrix-legend { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 6px 22px; margin-top: 20px; }
+.matrix-legend div { display: flex; gap: 10px; align-items: baseline; min-width: 0; }
+.matrix-legend dt { font: 600 10.5px/1.4 var(--mono); color: var(--signal); }
+.matrix-legend dd { margin: 0; font: 400 12px/1.45 var(--sans); color: var(--ink-soft); }
+
+/* Tables, cards, panels --------------------------------------------------- */
+
+table { border-collapse: collapse; width: 100%; background: var(--paper-card);
+  border: 1px solid var(--line); }
+th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line);
+  font-size: 12.5px; }
+th { background: transparent; font: 600 9.5px/1.4 var(--mono); letter-spacing: .1em;
+  text-transform: uppercase; color: var(--muted); border-bottom: 1px solid var(--line-strong); }
+td.num { font: 12px var(--mono); font-variant-numeric: tabular-nums; }
+td.masked { color: var(--muted-soft); }
+.table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: thin;
+  border: 1px solid var(--line); background: var(--paper-card); }
+.table-scroll table { border: 0; }
+.table-scroll th, .table-scroll td { white-space: nowrap; }
+
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 14px; }
+.card, .panel { background: var(--paper-card); border: 1px solid var(--line); border-radius: 2px;
+  padding: 16px; }
+.panel { margin: 12px 0; }
+.card-head { display: flex; align-items: baseline; gap: 8px; }
+.rank { font: 600 11px var(--mono); color: var(--muted-soft); }
+.regime { margin: 26px 0; }
+.control { font: 400 11px var(--mono); color: var(--muted); margin-left: 10px;
+  text-transform: none; letter-spacing: 0; }
+
+.gloss-jump { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 18px;
+  margin: 24px 0 4px; padding: 12px 0; border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line); }
+.gloss-jump .micro { font-size: 9px; letter-spacing: .12em; margin-left: 8px; }
+.gloss-jump .micro:first-child { margin-left: 0; }
+.gloss-jump a { font: 600 11px/1.4 var(--mono); letter-spacing: .02em; color: var(--ink);
+  border-bottom: 1px solid var(--line-strong); padding-bottom: 2px; }
+.gloss-jump a:hover { color: var(--signal); border-color: var(--signal); }
+
+.gloss-groups { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px 56px; align-items: start; margin-top: 6px; }
+.gloss-group { min-width: 0; }
+.gloss-group > h3 { margin: 0; padding: 12px 0 4px; border-top: 1px solid var(--ink);
+  font: 600 10.5px/1.4 var(--mono); letter-spacing: .14em; text-transform: uppercase;
+  color: var(--ink); }
+.gloss-group dl { margin: 0; }
+.gloss-entry { padding: 14px 0 15px; border-bottom: 1px solid var(--line);
+  scroll-margin-top: 24px; }
+.gloss-entry:last-child { border-bottom: 0; }
+.gloss-entry dt { font: 600 13.5px/1.45 var(--sans); color: var(--ink); }
+.gloss-entry dt span { font: 400 13px var(--sans); color: var(--muted); }
+.gloss-entry dd { margin: 4px 0 0; color: var(--ink-soft); font: 400 13px/1.6 var(--sans); }
+.gloss-entry .high-low { display: block; color: var(--muted); font-style: italic; margin-top: 3px; }
+.gloss-entry .misread { display: block; color: var(--muted); margin-top: 4px; }
+.gloss-entry .misread b { font-weight: 600; color: var(--ink-soft); }
+.gloss-entry:target { background: var(--signal-soft); outline: 6px solid var(--signal-soft); }
+
+.family-block { margin-top: 30px; }
+.family-head { display: flex; align-items: baseline; gap: 12px; padding: 12px 0 4px;
+  border-top: 1px solid var(--ink); }
+.family-head h3 { margin: 0; font: 600 10.5px/1.4 var(--mono); letter-spacing: .14em;
+  text-transform: uppercase; color: var(--ink); }
+.family-head .micro { margin-left: auto; font-size: 9px; }
+.family-head .to-top { font: 600 9.5px/1.4 var(--mono); letter-spacing: .08em;
+  text-transform: uppercase; color: var(--muted); }
+.family-head .to-top:hover { color: var(--signal); }
+.family-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 46px; align-items: start; margin: 0; }
+
+.start-actions { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px; margin: 14px 0; }
+.start-actions .card p { font-size: 13px; }
+
+.toc { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 22px; margin-top: 26px;
+  padding: 14px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.toc a { font: 600 10.5px/1.4 var(--mono); letter-spacing: .1em; text-transform: uppercase;
+  color: var(--muted); }
+.toc a:hover { color: var(--signal); }
+.toc a.toc-ref { margin-left: auto; color: var(--signal); border-bottom: 1px solid currentColor;
+  padding-bottom: 2px; }
+
+.how { margin: 18px 0 8px; border: 1px solid var(--line); background: var(--paper-card);
+  border-radius: 2px; padding: clamp(18px, 2.4vw, 30px); }
+.how-steps { display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.45fr) minmax(0, 1fr) minmax(0, 1fr); gap: 0;
+  list-style: none; margin: 0; padding: 0; }
+.how-step { min-width: 0; margin: 0; padding: 0 20px 0 0; }
+.how-step + .how-step { padding-left: 20px; border-left: 1px solid var(--line); }
+.how-num { display: block; font: 600 10px/1 var(--mono); letter-spacing: .12em;
+  color: var(--signal); margin-bottom: 10px; }
+.how-step h3 { margin: 0 0 6px; font: 600 10px/1.4 var(--mono); letter-spacing: .12em;
+  text-transform: uppercase; color: var(--ink); }
+.how-step p { margin: 0 0 8px; font: 400 12.5px/1.55 var(--sans); color: var(--ink-soft);
+  max-width: none; }
+.how-step p b { color: var(--ink); }
+.how-step .micro { font-size: 9.5px; }
+.how-regimes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px;
+  margin-bottom: 8px; }
+.how-regime { border: 1px solid var(--line); background: var(--paper); padding: 6px;
+  min-width: 0; }
+.how-regime .regime-label { font-size: 8px; letter-spacing: .08em; }
+.how-val { margin: 3px 0 4px; font: 500 12px/1.1 var(--mono); color: var(--ink); }
+.how-spark { display: block; color: var(--signal); }
+.how-spark svg { width: 100%; height: auto; }
+.how-facts { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 10px; margin: 0 0 8px; }
+.how-facts div { border-top: 1px solid var(--line); padding-top: 5px; min-width: 0; }
+.how-facts dt { font: 600 8px/1.3 var(--mono); letter-spacing: .08em; text-transform: uppercase;
+  color: var(--muted); }
+.how-facts dd { margin-top: 3px; font: 500 12px/1.1 var(--mono); color: var(--ink); }
+.how .null-chips { flex-direction: column; align-items: stretch; margin-top: 0; }
+.how .null-chip { flex-wrap: wrap; border-radius: 2px; font-size: 10.5px; padding: 6px 8px; }
+.how figcaption { margin-top: 20px; }
+
+.suspect-grid { list-style: none; padding: 0; margin: 18px 0 0; display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 48px; }
+.suspect { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 8px;
+  align-items: baseline; margin: 0; padding: 9px 0; border-bottom: 1px solid var(--line); }
+.suspect .mech-rank { font: 500 10.5px/1.4 var(--mono); color: var(--muted-soft); }
+.suspect a { font: 600 14px/1.45 var(--sans); color: var(--ink); }
+.suspect a:hover { color: var(--signal); }
+
+/* Sandbox ---------------------------------------------------------------- */
+
+.knob-bar { display: flex; flex-wrap: wrap; gap: 14px 28px; align-items: flex-end;
+  margin: 22px 0 16px; padding: 14px 0; border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line); }
+.knob-field { display: flex; flex-direction: column; gap: 7px; max-width: 100%; }
+.knob-field select { font: 600 13px var(--sans); padding: 9px 12px; border: 1px solid var(--line-strong);
+  border-radius: 2px; background: var(--paper-card); color: var(--ink); min-width: 230px; }
+.segmented { display: inline-flex; gap: 2px; padding: 3px; border: 1px solid var(--line);
+  border-radius: 999px; background: var(--paper-deep); }
+.segmented button { border: 0; background: transparent; color: var(--muted); border-radius: 999px;
+  padding: 7px 12px; font: 600 10px/1 var(--mono); letter-spacing: .03em; cursor: pointer; }
+.segmented button:hover { color: var(--ink); }
+.segmented button.is-active { background: var(--ink); color: var(--paper); }
+.knob-control { margin: 8px 0 6px; }
+.knob-head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; }
+.knob-value { font: 500 clamp(20px, 2vw, 28px)/1 var(--mono); letter-spacing: -.02em;
+  color: var(--ink); font-variant-numeric: tabular-nums; }
+.knob-control input[type=range] { width: 100%; margin: 14px 0 4px; accent-color: var(--signal); }
+.knob-scale { display: flex; justify-content: space-between; }
+.knob-regimes { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+.knob-regimes button { font: 600 10px/1.2 var(--mono); letter-spacing: .08em; text-transform: uppercase;
+  padding: 7px 10px; border: 1px solid var(--line-strong); border-radius: 999px;
+  background: var(--paper-card); color: var(--muted); cursor: pointer; }
+.knob-regimes button:hover { border-color: var(--signal); color: var(--signal); }
+.knob-regimes button.is-active { border-color: var(--ink); color: var(--ink);
+  background: var(--paper-deep); }
+.knob-traces { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px;
+  margin: 22px 0 18px; }
+.knob-traces .trace { margin: 0; }
+.knob-traces canvas { width: 100%; height: auto; border: 1px solid var(--line); border-radius: 2px;
+  background: var(--paper-card); display: block; }
+.knob-all { margin: 16px 0 8px; }
+
+.sb-form { display: flex; flex-wrap: wrap; gap: 14px 22px; align-items: flex-end;
+  margin: 22px 0 16px; padding: 14px 0; border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line); }
+.sb-form label { display: flex; flex-direction: column; gap: 7px; max-width: 100%; }
+.sb-form select, .knob-field select { max-width: 100%; }
+.sb-form input[type=number], .sb-form select { font: 600 13px var(--sans); padding: 9px 11px;
+  border: 1px solid var(--line-strong); border-radius: 2px; background: var(--paper-card);
+  color: var(--ink); }
+.sb-form input[type=number] { width: 86px; }
+.sb-run { font: 600 10.5px/1 var(--mono); letter-spacing: .1em; text-transform: uppercase;
+  padding: 11px 16px; border: 1px solid var(--ink); border-radius: 999px; background: var(--ink);
+  color: var(--paper); cursor: pointer; }
+.sb-run:hover { background: var(--signal); border-color: var(--signal); }
+.sb-run:disabled { opacity: .55; cursor: wait; }
+
+/* View layer --------------------------------------------------------------- */
+
+.view-tabs { display: inline-flex; gap: 2px; padding: 3px; border: 1px solid var(--line);
+  border-radius: 2px; background: var(--paper-deep); flex-wrap: wrap; margin: 18px 0 14px; }
+.view-tabs button { border: 0; background: transparent; color: var(--muted); border-radius: 2px;
+  padding: 8px 12px; font: 600 10px/1 var(--mono); letter-spacing: .06em; text-transform: uppercase;
+  cursor: pointer; }
+.view-tabs button:hover { color: var(--ink); }
+.view-tabs button.active { background: var(--ink); color: var(--paper); }
+.view-controls { display: flex; gap: 12px; align-items: center; margin: 10px 0 16px; flex-wrap: wrap; }
+.view-controls label { font: 600 10px/1 var(--mono); letter-spacing: .12em; text-transform: uppercase;
+  color: var(--muted); }
+.view-panel { display: none; }
+.view-panel.active { display: block; }
+.view-note { color: var(--muted); font: 400 13px/1.6 var(--sans); margin: 0 0 12px; max-width: 74ch; }
+.view-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.view-grid canvas, .view-wide canvas { width: 100%; height: auto; border: 1px solid var(--line);
+  border-radius: 2px; background: var(--paper-card); }
+.view-wide { margin: 10px 0 20px; }
+@media (max-width: 900px) { .view-grid { grid-template-columns: 1fr; } }
+
+/* Static ecosystem page ---------------------------------------------------- */
+
+body:not(.live) .alife-head label, body:not(.live) .alife-controls label,
+body:not(.live) .ab-controls label { font: 600 10px/1 var(--mono); letter-spacing: .12em;
+  text-transform: uppercase; color: var(--muted); }
+body:not(.live) .alife-head select { font: 600 13px var(--sans); padding: 9px 12px;
+  border: 1px solid var(--line-strong); border-radius: 2px; background: var(--paper-card);
+  color: var(--ink); }
+body:not(.live) .alife-controls button, body:not(.live) .alife-controls select,
+body:not(.live) .ab-controls button, body:not(.live) .ab-controls select {
+  font: 600 10.5px/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; padding: 10px 14px;
+  border: 1px solid var(--line-strong); border-radius: 999px; background: var(--paper-card);
+  color: var(--ink); cursor: pointer; }
+body:not(.live) .alife-controls input[type=range] { accent-color: var(--signal); }
+body:not(.live) .alife-world canvas, body:not(.live) .ab-world canvas { border-radius: 2px;
+  background: var(--paper-card); }
+body:not(.live) .ab-card, body:not(.live) .ab-algo, body:not(.live) .ab-read,
+body:not(.live) .ab-drawer, body:not(.live) .ab-timeline, body:not(.live) .investor-lens {
+  border-radius: 2px; background: var(--paper-card); }
+body:not(.live) .ab-read { border-left-color: var(--signal); }
+body:not(.live) .ab-badge { background: var(--ink); }
+body:not(.live) .ab-h2 { font: 600 11px/1.4 var(--mono); letter-spacing: .14em;
+  text-transform: uppercase; color: var(--ink); margin: 30px 0 10px; }
+
+/* Film -------------------------------------------------------------------- */
+
+.film-head { display: flex; gap: 14px; align-items: center; margin: 14px 0; flex-wrap: wrap; }
+.film-head label, .film-controls span { font: 600 10px/1 var(--mono); letter-spacing: .12em;
+  text-transform: uppercase; color: var(--muted); }
+.film-head select, .view-controls select { font: 600 13px var(--sans); padding: 9px 12px;
+  border: 1px solid var(--line-strong); border-radius: 2px; background: var(--paper-card);
+  color: var(--ink); }
+.film-controls { display: flex; gap: 14px; align-items: center; margin: 12px 0 18px;
+  flex-wrap: wrap; }
+.film-controls input[type=range] { flex: 1; min-width: 240px; max-width: 520px;
+  accent-color: var(--signal); }
+.film-controls button { font: 600 10.5px/1 var(--mono); letter-spacing: .1em;
+  text-transform: uppercase; padding: 10px 14px; border: 1px solid var(--line-strong);
+  border-radius: 999px; background: var(--paper-card); color: var(--ink); cursor: pointer; }
+.film-controls button:hover { border-color: var(--signal); color: var(--signal); }
+.film-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.film-grid canvas { width: 100%; height: auto; border: 1px solid var(--line); border-radius: 2px;
+  background: var(--paper-card); }
+
+footer { color: var(--muted); font: 400 11px/1.7 var(--mono); padding: 34px var(--gutter) 56px;
+  margin-top: 56px; border-top: 1px solid var(--line); max-width: var(--max); }
+.footer-links { display: flex; flex-wrap: wrap; gap: 8px 16px; margin-top: 10px;
+  font: 600 9.5px/1.4 var(--mono); letter-spacing: .08em; text-transform: uppercase; }
+.footer-links a { color: var(--muted); padding-bottom: 2px; border-bottom: 1px solid transparent; }
+.footer-links a:hover { color: var(--signal); }
+.footer-links a[aria-current="page"] { color: var(--ink); border-bottom-color: var(--signal); }
+
+@media (max-width: 1080px) {
+  .mech-row { grid-template-columns: 30px minmax(0, 1fr) 150px; }
+  .mech-meta, .mech-plain { grid-column: 2 / -1; justify-self: start; }
+  .mech-spark { grid-column: 3; grid-row: 1; }
+}
+@media (max-width: 900px) {
+  .regime-grid, .film-grid, .gloss-groups, .knob-traces { grid-template-columns: 1fr; }
+  .start-actions { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .suspect-grid { grid-template-columns: 1fr; }
+  .how-steps { grid-template-columns: 1fr 1fr; gap: 20px 0; }
+  .how-step, .how-step + .how-step { padding: 0; border-left: 0; }
+  .how-step:nth-child(even) { padding-left: 20px; border-left: 1px solid var(--line); }
+  .table-scroll table { min-width: 900px; }
+  .site-nav { gap: 14px; }
+  .status-chip { margin-left: 0; }
+}
+@media (max-width: 560px) {
+  .family-list, .gloss-groups, .how-steps, .suspect-grid, .start-actions { grid-template-columns: 1fr; }
+  .sb-form label, .knob-field { width: 100%; }
+  .sb-form select, .knob-field select { width: 100%; min-width: 0; }
+  .how-steps { gap: 20px; }
+  .how-step:nth-child(even) { padding-left: 0; border-left: 0; }
+  .mech-row { grid-template-columns: 26px minmax(0, 1fr); gap: 12px; }
+  .mech-spark { grid-column: 1 / -1; grid-row: auto; }
+}
+@media (prefers-reduced-motion: reduce) { .mech-row { transition: none; } }
+
+/* Interpretation surfaces (ADR-036) -------------------------------------- */
+
+.claim-check { margin: 12px 0; padding: 8px 0; font: 400 13px/1.6 var(--sans);
+  color: var(--ink-soft); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.claim-check strong { display: inline-block; margin-right: 8px; font: 600 9.5px/1.4 var(--mono);
+  letter-spacing: .11em; text-transform: uppercase; color: var(--muted); }
+.badge.fail { color: #9a3412; border-color: rgb(154 52 18 / 30%); }
+.case-steps { list-style: none; padding: 0; margin: 24px 0 0; counter-reset: none; }
+.case-steps > li { padding: 0 0 28px; margin: 0 0 28px; border-bottom: 1px solid var(--line); }
+.case-steps > li:last-child { border-bottom: 0; }
+.case-steps h2 { margin-top: 0; }
+.case-steps pre { overflow-x: auto; padding: 14px; background: var(--paper-card);
+  border: 1px solid var(--line); border-radius: 2px; font: 400 11px/1.55 var(--mono); }
+details.data-table pre { white-space: pre; }
+</style></head>
+<body>
+<svg width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute"><linearGradient id="fill-signal" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c2410c" stop-opacity="0.24"/><stop offset="1" stop-color="#c2410c" stop-opacity="0"/></linearGradient><linearGradient id="fill-ink" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#252a33" stop-opacity="0.14"/><stop offset="1" stop-color="#252a33" stop-opacity="0"/></linearGradient><linearGradient id="fill-blue" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2f6bff" stop-opacity="0.20"/><stop offset="1" stop-color="#2f6bff" stop-opacity="0"/></linearGradient></svg>
+<header class="site-head" id="top">
+<a class="wordmark" href="index.html">RALN<span>.</span></a>
+<nav class="site-nav" aria-label="Atlas sections"><a href="start.html">start here</a><a href="findings.html" aria-current="page">findings</a><a href="glossary.html">glossary</a><a href="index.html">mechanism lab</a><a href="matrix.html">matrix</a><a href="film.html">films</a><a href="views.html">views</a><a href="sandbox.html">sandbox</a><a href="alife.html">ecosystem</a><a href="alife-ab.html">A/B ensemble</a></nav>
+<nav class="record-nav" aria-label="Research record"><span class="record-label">Record</span><a href="../method.html">Method</a><a href="start.html" aria-current="page">Mechanism lab</a><a href="../observatory/index.html">Observatory</a></nav>
+<span class="status-chip">INTERNAL RESEARCH INSTRUMENT — NOT EVIDENCE</span>
+<a class="showcase-return appendix-back" href="../index.html#lineup">← Showcase</a>
+</header>
+<main>
+<div class="page-head">
+<p class="eyebrow">What we learned</p>
+<h1>Findings</h1>
+<p class="lede">What the lab&#x27;s verdicts say at the current seed count — screening only, not evidence.</p>
+
+</div>
+
+<p class="note"><strong>What this page is.</strong> The lab's verdicts at 8 seeds,
+translated into what they mean for the evidence-model core. Lab discrimination is screening only. It is not evidence and cannot be cited in a gate artifact or committee result; promotion still requires SPEC §10.8.</p>
+<dl class="statrow"><div><dt>Proposal candidates</dt><dd>16</dd><small>clear of both null bands</small></div><div><dt>Dead knobs</dt><dd>3</dd><small>control does not move the fingerprint</small></div><div><dt>Null-indistinguishable</dt><dd>0</dd><small>inside a null seed band</small></div><div><dt>Redundancy reviews</dt><dd>0</dd><small>0 pair(s)</small></div><div><dt>Claim checks</dt><dd>21/21</dd><small>rows passing their declared contrast</small></div></dl>
+
+<section id="established">
+<h2>What the lab established</h2>
+<ul><li>At 8 seeds, 16 of 19 mechanism rows are clear of both null bands with no dead-knob or redundancy verdict.</li><li>Dead knobs at this seed count: <a href="dormancy-return.html">M11b Return laws of attention</a>, <a href="network-signaling.html">M13 Network signalling and the landscape of fear</a>, <a href="cultural-transmission.html">M18 Cultural transmission and trickle-down</a>. Their control does not move the 21-number fingerprint beyond seed noise.</li><li>No mechanism sits inside a null band at this seed count.</li><li>No redundant pair survives the both-seed-band rule at this seed count.</li></ul>
+</section>
+
+<section id="verdicts">
+<h2>Verdicts and what they mean for the core</h2>
+<p class="meta">One line per verdict, with what it means for the evidence-model core.</p><ul><li><strong>dead knob</strong> M18 — distance 0.010, band 0.114. Screened out of the proposal shortlist: changing the control does not move the 21-number fingerprint beyond seed noise. Owner decision: retire the row or re-regime it.</li><li><strong>dead knob</strong> M11b — distance 0.056, band 0.076. Screened out of the proposal shortlist: changing the control does not move the 21-number fingerprint beyond seed noise. Owner decision: retire the row or re-regime it.</li><li><strong>dead knob</strong> M13 — distance 0.032, band 0.033. Screened out of the proposal shortlist: changing the control does not move the 21-number fingerprint beyond seed noise. Owner decision: retire the row or re-regime it.</li></ul>
+</section>
+
+<section id="status">
+<h2>The mechanism rows at a glance</h2>
+<p class="meta">Status is a screening description at 8 seeds. A proposal candidate is
+still not evidence; a dead knob is an owner decision, not a bug.</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Mechanism screening status">
+<table><thead><tr><th>Mechanism</th><th>Screening status</th><th>Claim check</th>
+<th>Dead-knob margin</th></tr></thead><tbody><tr><td><a href="regime-shifts.html"><strong>M01</strong> Regime shifts and hysteresis</a></td><td><span class="badge implemented">proposal candidate</span><br><span class="micro">Proposal candidate: clear of both null bands and no dead-knob or redundancy verdict at this seed count. It may be drafted for §10.8 screening — not promoted.</span></td><td><span class="badge pass">PASS</span> <span class="micro">hysteresis_width above 0 in every regime (q=1.280 c=0.760 r=0.360)</span></td><td>+0.082 [+0.079, +0.088] · same verdict 0%</td></tr><tr><td><a href="homeostasis-kindling.html"><strong>M02</strong> Homeostasis, kindling, and hormesis</a></td><td><span class="badge implemented">proposal candidate</span><br><span class="micro">Proposal candidate: clear of both null bands and no dead-knob or redundancy verdict at this seed count. It may be drafted for §10.8 screening — not promoted.</span></td><td><span class="badge pass">PASS</span> <span class="micro">activity_mean decreasing across regimes (q=0.278 c=0.114 r=0.081)</span></td><td>+0.165 [+0.159, +0.187] · same verdict 0%</td></tr><tr><td><a href="imprinting.html"><strong>M03</strong> Immune imprinting (original antigenic sin)</a></td><td><span class="badge implemented">proposal candidate</span><br><span class="micro">Proposal candidate: clear of both null bands and no dead-knob or redundancy verdict at this seed count. It may be drafted for §10.8 screening — not promoted.</span></td><td><span class="badge pass">PASS</span> <span class="micro">dominant_persistence increasing across regimes (q=0.002 c=1.000 r=1.000)</span></td><td>+0.058 [+0.051, +0.090] · same verdict 0%</td></tr><tr><td><a href="coupled-networks.html"><strong>M04</strong> Interdependent networks</a></td><td><span class="badge implemented">proposal candidate</span><br><span class="micro">Proposal candidate: clear of both null bands and no dead-knob or redundancy verdict at this seed count. It may be drafted for §10.8 screening — not promoted.</span></td><td><span class="badge pass">PASS</span> <span class="micro">concentration_mean increasing across regimes (q=0.500 c=1.000 r=1.000)</span></td><td>+0.202 [+0.202, +0.202] · same verdict 0%</td></tr><tr><td><a href="thundering-herd.html"><strong>M05</strong> Thundering herd and retry storms</a></td><td><span class="badge implemented">proposal candidate</span><br><span class="micro">Proposal candidate: clear of both null bands and no dead-knob or redundancy verdict at this seed count. It may be drafted for §10.8 screening — not promoted.</span></td><td><span class="badge pass">PASS</span> <span class="micro">activity_mean increasing across regimes (q=2.688 c=54.209 r=89.049)</span></td><td>+0.311 [+0.302, +0.328] · same verdict 0%</td></tr><tr><td><a href="volunteer-dilemma.html"><strong>M07</strong> Volunteer&#x27;s dilemma in liquidity provision</a></td><td><span class="badge implemented">proposal candidate</span><br><span class="micro">Proposal candidate: clear of both null bands and no dead-knob or redundancy verdict at this seed count. It may be drafted for §10.8 screening — not promoted.</span></td><td><span class="badge pass">PASS</span> <span class="micro">meta:mean_depth decreasing across regimes (q=1.198 c=1.056 r=0.985)</span></td><td>+0.064 [+0.047, +0.097] · same verdict 0%</td></tr><tr><td><a href="slot-minority.html"><strong>M08</strong> Attention slots and the minority game</a></td><td><span class="badge implemented">proposal candidate</span><br><span class="micro">Proposal candidate: clear of both null bands and no dead-knob or redundancy verdict at this seed count. It may be drafted for §10.8 screening — not promoted.</span></td><td><span class="badge pass">PASS</span> <span class="micro">concentration_mean decreasing across regimes (q=0.612 c=0.298 r=0.152)</span></td><td>+0.115 [+0.098, +0.129] · same verdict 0%</td></tr><tr><td><a href="higher-order.html"><strong>M09</strong> Higher-order interactions</a></td><td><span class="badge implemented">proposal candidate</span><br><span class="micro">Proposal candidate: clear of both null bands and no dead-knob or redundancy verdict at this seed count. It may be drafted for §10.8 screening — not promoted.</span></td><td><span class="badge pass">PASS</span> <span class="micro">meta:global_cascade increasing across regimes (q=0.000 c=1.000 r=1.000)</span></td><td>+0.105 [+0.105, +0.105] · same verdict 0%</td></tr><tr><td><a href="barkhausen.html"><strong>M10</strong> Barkhausen and crackling noise</a></td><td><span class="badge implemented">proposal candidate</span><br><span class="micro">Proposal candidate: clear of both null bands and no dead-knob or redundancy verdict at this seed count. It may be drafted for §10.8 screening — not promoted.</span></td><td><span class="badge pass">PASS</span> <span class="micro">activity_mean increasing across regimes (q=1.617 c=69.798 r=2000.000)</span></td><td>+0.150 [+0.065, +0.239] · same verdict 0%</td></tr><tr><td><a href="dormancy-seedbank.html"><strong>M11</strong> Dormancy and the seed bank</a></td><td><span class="badge implemented">proposal candidate</span><br><span class="micro">Proposal candidate: clear of both null bands and no dead-knob or redundancy verdict at this seed count. It may be drafted for §10.8 screening — not promoted.</span></td><td><span class="badge pass">PASS</span> <span class="micro">activity_mean increasing across regimes (q=0.719 c=5.171 r=6.166)</span></td><td>+0.055 [+0.051, +0.062] · same verdict 0%</td></tr><tr><td><a href="dormancy-return.html"><strong>M11b</strong> Return laws of attention</a></td><td><span class="badge retired">dead knob</span><br><span class="micro">Screened out of the proposal shortlist: changing the control does not move the 21-number fingerprint beyond seed noise. Owner decision: retire the row or re-regime it.</span></td><td><span class="badge pass">PASS</span> <span class="micro">meta:mean_return_age increasing across regimes (q=11.230 c=15.808 r=18.034)</span></td><td>-0.020 [-0.032, +0.014] · same verdict 84%</td></tr><tr><td><a href="thresholds-contagion.html"><strong>M12</strong> Threshold heterogeneity and complex contagion</a></td><td><span class="badge implemented">proposal candidate</span><br><span class="micro">Proposal candidate: clear of both null bands and no dead-knob or redundancy verdict at this seed count. It may be drafted for §10.8 screening — not promoted.</span></td><td><span class="badge pass">PASS</span> <span class="micro">activity_mean increasing across regimes (q=1.242 c=11.660 r=15.152)</span></td><td>+0.045 [-0.074, +0.182] · same verdict 26%</td></tr><tr><td><a href="network-signaling.html"><strong>M13</strong> Network signalling and the landscape of fear</a></td><td><span class="badge retired">dead knob</span><br><span class="micro">Screened out of the proposal shortlist: changing the control does not move the 21-number fingerprint beyond seed noise. Owner decision: retire the row or re-regime it.</span></td><td><span class="badge pass">PASS</span> <span class="micro">meta:terminal_depth decreasing across regimes (q=0.979 c=0.970 r=0.889)</span></td><td>-0.001 [-0.013, +0.023] · same verdict 46%</td></tr><tr><td><a href="excitation-inhibition-delay.html"><strong>M14</strong> Excitation, inhibition, and delay</a></td><td><span class="badge implemented">proposal candidate</span><br><span class="micro">Proposal candidate: clear of both null bands and no dead-knob or redundancy verdict at this seed count. It may be drafted for §10.8 screening — not promoted.</span></td><td><span class="badge pass">PASS</span> <span class="micro">activity_cv increasing across regimes (q=0.044 c=0.121 r=0.383)</span></td><td>+0.031 [+0.020, +0.066] · same verdict 0%</td></tr><tr><td><a href="stigmergy-physarum.html"><strong>M15</strong> Stigmergy and adaptive transport networks</a></td><td><span class="badge implemented">proposal candidate</span><br><span class="micro">Proposal candidate: clear of both null bands and no dead-knob or redundancy verdict at this seed count. It may be drafted for §10.8 screening — not promoted.</span></td><td><span class="badge pass">PASS</span> <span class="micro">concentration_mean increasing across regimes (q=0.500 c=1.000 r=1.000)</span></td><td>+0.262 [+0.261, +0.262] · same verdict 0%</td></tr><tr><td><a href="metapopulation-allee.html"><strong>M16</strong> Metapopulation, Allee effect, and rescue</a></td><td><span class="badge implemented">proposal candidate</span><br><span class="micro">Proposal candidate: clear of both null bands and no dead-knob or redundancy verdict at this seed count. It may be drafted for §10.8 screening — not promoted.</span></td><td><span class="badge pass">PASS</span> <span class="micro">meta:terminal_occupancy increasing across regimes (q=0.000 c=0.983 r=0.984)</span></td><td>+0.182 [+0.158, +0.209] · same verdict 0%</td></tr><tr><td><a href="disturbance-diversity.html"><strong>M17</strong> Disturbance regime and diversity</a></td><td><span class="badge implemented">proposal candidate</span><br><span class="micro">Proposal candidate: clear of both null bands and no dead-knob or redundancy verdict at this seed count. It may be drafted for §10.8 screening — not promoted.</span></td><td><span class="badge pass">PASS</span> <span class="micro">share_entropy peaks at critical (q=0.182 c=0.957 r=0.852)</span></td><td>+0.279 [+0.249, +0.313] · same verdict 0%</td></tr><tr><td><a href="cultural-transmission.html"><strong>M18</strong> Cultural transmission and trickle-down</a></td><td><span class="badge retired">dead knob</span><br><span class="micro">Screened out of the proposal shortlist: changing the control does not move the 21-number fingerprint beyond seed noise. Owner decision: retire the row or re-regime it.</span></td><td><span class="badge pass">PASS</span> <span class="micro">meta:post_exit_drop increasing across regimes (q=0.115 c=0.218 r=0.269)</span></td><td>-0.105 [-0.105, -0.046] · same verdict 100%</td></tr><tr><td><a href="consumer-resource-enrichment.html"><strong>M19</strong> Consumer-resource dynamics and enrichment</a></td><td><span class="badge implemented">proposal candidate</span><br><span class="micro">Proposal candidate: clear of both null bands and no dead-knob or redundancy verdict at this seed count. It may be drafted for §10.8 screening — not promoted.</span></td><td><span class="badge pass">PASS</span> <span class="micro">activity_cv increasing across regimes (q=0.002 c=0.051 r=0.193)</span></td><td>+0.028 [+0.011, +0.076] · same verdict 0%</td></tr></tbody></table></div>
+</section>
+
+<section id="stability">
+<h2>Verdict stability</h2>
+<p class="meta">Seed-count sensitivity recomputes the verdicts on seed subsets. A verdict
+that appears at 4 seeds and disappears at 8 is not a stable finding; one that survives the
+bootstrap margin band is more robust, though still a description of this trace set.</p>
+<h3>By seed count</h3>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Seed-count sensitivity"><table><thead><tr><th>Seeds</th><th>Dead knob</th><th>Null inside</th><th>Redundant</th><th>Verdicts</th></tr></thead><tbody><tr><td>4</td><td>3</td><td>1</td><td>0</td><td>M18 dead knob; M11b dead knob; M13 dead knob; M18 null indistinguishable ↔ N5</td></tr><tr><td>8</td><td>3</td><td>0</td><td>0</td><td>M18 dead knob; M11b dead knob; M13 dead knob</td></tr></tbody></table></div>
+<h3>Bootstrap margin bands for current verdicts</h3>
+<p class="meta">Bootstrap: 200 resamples of seeds within each row-regime, fixed RNG seed 20261230. Margin is distance minus band; a negative margin means the verdict applies. This is a stability band, not a p-value.</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Verdict margin stability"><table><thead><tr><th>Verdict</th><th>Subject</th><th>Margin [95% band] · same verdict</th></tr></thead><tbody><tr><td>dead knob</td><td>M18</td><td>-0.105 [-0.105, -0.046] · same verdict 100%</td></tr><tr><td>dead knob</td><td>M11b</td><td>-0.020 [-0.032, +0.014] · same verdict 84%</td></tr><tr><td>dead knob</td><td>M13</td><td>-0.001 [-0.013, +0.023] · same verdict 46%</td></tr></tbody></table></div>
+</section>
+
+<section id="next">
+<h2>Where this leads</h2>
+<ul>
+<li><a href="case-study.html">The worked M01 funnel</a> — from claim and regime contrast to
+the proposal packet a promotion would require.</li>
+<li><a href="matrix.html">The discrimination matrix</a> — distances, null bands, and seed
+bands.</li>
+<li><a href="glossary.html">Glossary</a> — the terms and the 21 numbers.</li>
+</ul>
+</section>
+
+</main>
+<footer>INTERNAL RESEARCH INSTRUMENT — NOT EVIDENCE · registry 59b197b3793c · signature 2 · code 0.1.0 · 504 runs · generated 2026-12-30 17:27 UTC<br>Not a view of the evidence model. Not a gate artifact. Not a probability.<nav class="footer-links" aria-label="Research record"><a href="../method.html">Method</a><a href="start.html" aria-current="page">Mechanism lab</a><a href="../observatory/index.html">Observatory</a></nav></footer>
+</body></html>

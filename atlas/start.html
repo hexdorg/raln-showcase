@@ -543,12 +543,27 @@ footer { color: var(--muted); font: 400 11px/1.7 var(--mono); padding: 34px var(
   .mech-spark { grid-column: 1 / -1; grid-row: auto; }
 }
 @media (prefers-reduced-motion: reduce) { .mech-row { transition: none; } }
+
+/* Interpretation surfaces (ADR-036) -------------------------------------- */
+
+.claim-check { margin: 12px 0; padding: 8px 0; font: 400 13px/1.6 var(--sans);
+  color: var(--ink-soft); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.claim-check strong { display: inline-block; margin-right: 8px; font: 600 9.5px/1.4 var(--mono);
+  letter-spacing: .11em; text-transform: uppercase; color: var(--muted); }
+.badge.fail { color: #9a3412; border-color: rgb(154 52 18 / 30%); }
+.case-steps { list-style: none; padding: 0; margin: 24px 0 0; counter-reset: none; }
+.case-steps > li { padding: 0 0 28px; margin: 0 0 28px; border-bottom: 1px solid var(--line); }
+.case-steps > li:last-child { border-bottom: 0; }
+.case-steps h2 { margin-top: 0; }
+.case-steps pre { overflow-x: auto; padding: 14px; background: var(--paper-card);
+  border: 1px solid var(--line); border-radius: 2px; font: 400 11px/1.55 var(--mono); }
+details.data-table pre { white-space: pre; }
 </style></head>
 <body>
 <svg width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute"><linearGradient id="fill-signal" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c2410c" stop-opacity="0.24"/><stop offset="1" stop-color="#c2410c" stop-opacity="0"/></linearGradient><linearGradient id="fill-ink" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#252a33" stop-opacity="0.14"/><stop offset="1" stop-color="#252a33" stop-opacity="0"/></linearGradient><linearGradient id="fill-blue" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2f6bff" stop-opacity="0.20"/><stop offset="1" stop-color="#2f6bff" stop-opacity="0"/></linearGradient></svg>
 <header class="site-head" id="top">
 <a class="wordmark" href="index.html">RALN<span>.</span></a>
-<nav class="site-nav" aria-label="Atlas sections"><a href="start.html" aria-current="page">start here</a><a href="glossary.html">glossary</a><a href="index.html">mechanism lab</a><a href="matrix.html">matrix</a><a href="film.html">films</a><a href="views.html">views</a><a href="sandbox.html">sandbox</a><a href="alife.html">ecosystem</a><a href="alife-ab.html">A/B ensemble</a></nav>
+<nav class="site-nav" aria-label="Atlas sections"><a href="start.html" aria-current="page">start here</a><a href="findings.html">findings</a><a href="glossary.html">glossary</a><a href="index.html">mechanism lab</a><a href="matrix.html">matrix</a><a href="film.html">films</a><a href="views.html">views</a><a href="sandbox.html">sandbox</a><a href="alife.html">ecosystem</a><a href="alife-ab.html">A/B ensemble</a></nav>
 <nav class="record-nav" aria-label="Research record"><span class="record-label">Record</span><a href="../method.html">Method</a><a href="start.html" aria-current="page">Mechanism lab</a><a href="../observatory/index.html">Observatory</a></nav>
 <span class="status-chip">INTERNAL RESEARCH INSTRUMENT — NOT EVIDENCE</span>
 <a class="showcase-return appendix-back" href="../index.html#lineup">← Showcase</a>
@@ -576,6 +591,9 @@ footer { color: var(--muted); font: 400 11px/1.7 var(--mono); padding: 34px var(
 <p class="note">A research instrument that compares candidate rules for
 attentional-liquidity shifts. It asks which mechanisms produce distinguishable
 dynamics — not what the market will do. It is display-only and not evidence.</p>
+<p class="note"><strong>What has the lab found so far?</strong>
+<a href="findings.html">The findings summary</a> gathers the verdicts, executable claim
+checks, and seed stability in one page — screening only, not evidence.</p>
 </section>
 
 <section id="how">
@@ -676,5 +694,5 @@ artifact or a committee result.</div>
 </section>
 
 </main>
-<footer>INTERNAL RESEARCH INSTRUMENT — NOT EVIDENCE · registry 4f800370d845 · signature 2 · code 0.1.0 · 504 runs · generated 2026-12-22 14:37 UTC<br>Not a view of the evidence model. Not a gate artifact. Not a probability.<nav class="footer-links" aria-label="Research record"><a href="../method.html">Method</a><a href="start.html" aria-current="page">Mechanism lab</a><a href="../observatory/index.html">Observatory</a></nav></footer>
+<footer>INTERNAL RESEARCH INSTRUMENT — NOT EVIDENCE · registry 59b197b3793c · signature 2 · code 0.1.0 · 504 runs · generated 2026-12-30 17:27 UTC<br>Not a view of the evidence model. Not a gate artifact. Not a probability.<nav class="footer-links" aria-label="Research record"><a href="../method.html">Method</a><a href="start.html" aria-current="page">Mechanism lab</a><a href="../observatory/index.html">Observatory</a></nav></footer>
 </body></html>
